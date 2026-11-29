@@ -3,6 +3,24 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/personal-branding-for-women-executives",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/personal-branding-for-women-executives/index.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/crowned-stories/amy-lacey/index.html",
       "headers": [
         {
@@ -305,6 +323,11 @@
     {
       "source": "/retreat-waitlist",
       "destination": "/discover",
+      "permanent": true
+    },
+    {
+      "source": "/personal-branding-for-women-executives/index.html",
+      "destination": "/personal-branding-for-women-executives",
       "permanent": true
     }
   ],
