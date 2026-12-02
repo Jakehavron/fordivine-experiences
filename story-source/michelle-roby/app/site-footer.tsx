@@ -16,5 +16,5 @@ export default function SiteFooter(){return (<footer className="fd-site-footer">
     <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
     <a href="/terms-of-use" target="_blank" rel="noopener">Terms of Service</a>
   </div>
-  <p className="fd-footer-disclaimer">Emily Ford and FORDIVINE™'s results are not typical and are not a guarantee of your success. Your results will vary depending on your effort, application, experience, and background. We do not give investment, tax, or other professional advice. The information contained within this website is the property of Fortitude LLC. Any use of the images, content, or ideas expressed herein without the express written consent of Fortitude LLC is prohibited. Copyright © 2025 FORDIVINE™. All Rights Reserved.</p>
-</footer>);}
+  <p className="fd-footer-disclaimer">Emily Ford and FORDIVINE™'s results are not typical and are not a guarantee of your success. Your results will vary depending on your effort, application, experience, and background. We do not give investment, tax, or other professional advice. The information contained within this website is the property of Fortitude LLC. Any use of the images, content, or ideas expressed herein without the express written consent of Fortitude LLC is prohibited. Copyright © <span className="fd-year">2026</span> FORDIVINE™. All Rights Reserved.</p>
+<script src="/shared/footer-year.js" defer></script></footer>);}
