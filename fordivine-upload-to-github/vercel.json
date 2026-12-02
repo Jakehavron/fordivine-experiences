@@ -3,15 +3,6 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/resources/signs-your-business-has-outgrown-your-brand",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
       "source": "/crowned-stories/amy-lacey/index.html",
       "headers": [
         {
