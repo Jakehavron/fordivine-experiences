@@ -18,10 +18,15 @@
   <link rel="dns-prefetch" href="//script.hotjar.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 
+  <script>
+    // FD: keep the iClosed redirect parameters before any script rewrites the URL.
+    window.__fdIclosedParams = window.location.search;
+  </script>
+
   <script src="/attribution.js?v=20260823-1"></script>
 
   <script>
-    (function(w,d,s,u,id){
+    (function(w,d,s,u){
       if (w.fbq) return;
       var n = w.fbq = function(){ n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
       if (!w._fbq) w._fbq = n;
@@ -34,7 +39,7 @@
       t.src = u;
       var first = d.getElementsByTagName(s)[0];
       first.parentNode.insertBefore(t, first);
-    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js', '958874110071928');
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     function fdGetMetaAdvancedMatchingData() {
       var params = new URLSearchParams(window.location.search);
       var data = {};
@@ -114,36 +119,116 @@
       window.history.replaceState({}, document.title, fdBuildSafeThankYouUrl());
     }
 
-    fbq('init', '958874110071928', fdMetaAdvancedMatchingData);
+    fbq('init', '4129701783827047', fdMetaAdvancedMatchingData);
     fbq('track', 'PageView');
-    // The authoritative Meta booking event is sent once by iClosed when the
-    // call is created. Do not fire a second booking event from this page,
-    // because page reloads would inflate booked-call reporting.
+
+    // One browser booking event, sent to every initialised pixel. The event
+    // name matches the existing booking event. eventID is the iClosed call id
+    // when the redirect has one, otherwise one id stored for this session, so
+    // a later Conversions API event can dedupe and a reload does not create a
+    // second booking.
+    (function () {
+      var key = 'fd_meta_event_id';
+      var params = new URLSearchParams(window.__fdIclosedParams || '');
+      var callId = (params.get('previewId') || '').trim();
+      var id = /^[A-Za-z0-9_-]{1,64}$/.test(callId) ? callId : '';
+      if (!id) {
+        try { id = window.sessionStorage.getItem(key) || ''; } catch (e) {}
+      }
+      if (!id) {
+        id = (window.crypto && typeof window.crypto.randomUUID === 'function')
+          ? window.crypto.randomUUID()
+          : 'fd.' + Date.now().toString(36) + '.' + Math.random().toString(36).slice(2, 12);
+      }
+      try { window.sessionStorage.setItem(key, id); } catch (e2) {}
+      fbq('trackCustom', 'discovery_call_booked', {
+        content_name: 'Discovery Call',
+        content_category: 'Discovery Funnel'
+      }, { eventID: id });
+    })();
   </script>
 
   <script src="/shared/ga4.js" data-fd-ga4-when="immediate"></script>
   <script>
-    var fdBookingEvent = {
+(function () {
+  var AW_SEND_TO = 'AW-18105449390/s9GICPCyosAdEK73rLlD';
+  var BOOKING_VALUE = 400;
+  var DISCOVERY_EVENT_ID = '34452';
+  var DISCOVERY_LINK_PREFIX = 'jakehavron/discovery-call';
+
+  var p = new URLSearchParams(window.__fdIclosedParams || '');
+  var callId = (p.get('previewId') || '').trim();
+  var eventId = (p.get('event_type_uuid') || '').trim();
+  var linkPrefix = (p.get('link_prefix') || '').trim();
+  var host = window.location.hostname;
+
+  // Fire only for a real Discovery Call booking redirect on the live domain.
+  var isLiveHost = host === 'www.fordivine.com' || host === 'fordivine.com';
+  var isDiscovery = eventId === DISCOVERY_EVENT_ID || linkPrefix === DISCOVERY_LINK_PREFIX;
+  if (!isLiveHost || !isDiscovery || !/^[A-Za-z0-9_-]{1,64}$/.test(callId)) return;
+
+  // One conversion per iClosed call, even across reloads and new sessions.
+  var guardKey = 'fd_booking_sent_' + callId;
+  try { if (window.localStorage.getItem(guardKey) === '1') return; } catch (e) {}
+
+  function normEmail(v) {
+    v = (v || '').trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return '';
+    var parts = v.split('@');
+    if (parts[1] === 'gmail.com' || parts[1] === 'googlemail.com') {
+      parts[0] = parts[0].replace(/\./g, '');
+    }
+    return parts.join('@');
+  }
+  function normPhone(v) {
+    var raw = (v || '').trim();
+    var d = raw.replace(/[^0-9]/g, '');
+    if (d.length === 10) return '+1' + d;                         // US number without country code
+    if (d.length === 11 && d.charAt(0) === '1') return '+' + d;   // US number with 1
+    if (raw.charAt(0) === '+' && d.length >= 8 && d.length <= 15) return '+' + d;
+    return '';
+  }
+  function sha256(s) {
+    if (!s || !window.crypto || !window.crypto.subtle || !window.TextEncoder) return Promise.resolve('');
+    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ('0' + b.toString(16)).slice(-2);
+      }).join('');
+    }).catch(function () { return ''; });
+  }
+
+  var email = normEmail(p.get('Invitee_email') || p.get('invitee_email'));
+  var phone = normPhone(p.get('text_reminder_number'));
+
+  Promise.all([sha256(email), sha256(phone)]).then(function (h) {
+    // Enhanced conversions: hashed in the browser, never sent in clear text.
+    var userData = {};
+    if (h[0]) userData.sha256_email_address = h[0];
+    if (h[1]) userData.sha256_phone_number = h[1];
+    if (h[0] || h[1]) gtag('set', 'user_data', userData);
+
+    gtag('event', 'conversion', {
+      send_to: AW_SEND_TO,
+      value: BOOKING_VALUE,
+      currency: 'USD',
+      transaction_id: callId
+    });
+
+    var ga = {
+      send_to: 'G-Q8TH5MKKZ0',
+      value: BOOKING_VALUE,
+      currency: 'USD',
+      transaction_id: callId,
+      booking_id: callId,
       event_category: 'booking',
-      event_label: 'discover_thank_you_page',
-      page_location: 'https://www.fordivine.com/discover/thank-you',
-      page_path: '/discover/thank-you',
-      send_to: 'G-Q8TH5MKKZ0'
+      event_label: 'discover_thank_you_page'
     };
-    if (window.FDAttribution) {
-      Object.assign(fdBookingEvent, window.FDAttribution.gaParams());
-    }
-    var fdBookingGuardKey = 'fd_discovery_call_booked';
-    var alreadySent = false;
-    try {
-      alreadySent = window.sessionStorage.getItem(fdBookingGuardKey) === '1';
-    } catch (e) {}
-    if (!alreadySent) {
-      gtag('event', 'discovery_call_booked', fdBookingEvent);
-      try {
-        window.sessionStorage.setItem(fdBookingGuardKey, '1');
-      } catch (e) {}
-    }
+    if (window.FDAttribution) Object.assign(ga, window.FDAttribution.gaParams());
+    gtag('event', 'discovery_call_booked', ga);
+
+    try { window.localStorage.setItem(guardKey, '1'); } catch (e) {}
+  });
+})();
   </script>
 
   <script src="/shared/hotjar.js"></script>
