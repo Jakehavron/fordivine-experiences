@@ -179,7 +179,30 @@
     if (window.FDAttribution && typeof window.FDAttribution.decorateSchedulerUrl === 'function') {
       url = window.FDAttribution.decorateSchedulerUrl(url);
     }
-    return url;
+    return appendClientUserAgent(url);
+  }
+
+  // iClosed stores extra embed query keys on the call's utm list. fd_client_ua
+  // is unused by attribution, so the booking user agent can be read later
+  // without replacing utm_source, utm_campaign, or utm_content.
+  function appendClientUserAgent(url) {
+    var parsed;
+    try {
+      parsed = new URL(url);
+    } catch (error) {
+      return url;
+    }
+    if (parsed.searchParams.has('fd_client_ua')) return parsed.toString();
+    var agent = '';
+    try {
+      agent = String(window.navigator && window.navigator.userAgent || '');
+    } catch (error) {
+      agent = '';
+    }
+    agent = agent.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 250);
+    if (!agent) return parsed.toString();
+    // iClosed documents %20 for spaces. URLSearchParams would write "+" instead.
+    return parsed.toString() + (parsed.search ? '&' : '?') + 'fd_client_ua=' + encodeURIComponent(agent);
   }
 
   function loadScheduler() {
