@@ -120,10 +120,33 @@
     }
 
     fbq('init', '958874110071928', fdMetaAdvancedMatchingData);
+    fbq('init', '4129701783827047', fdMetaAdvancedMatchingData);
     fbq('track', 'PageView');
-    // The authoritative Meta booking event is sent once by iClosed when the
-    // call is created. Do not fire a second booking event from this page,
-    // because page reloads would inflate booked-call reporting.
+
+    // One browser booking event, sent to every initialised pixel. The event
+    // name matches the existing booking event. eventID is the iClosed call id
+    // when the redirect has one, otherwise one id stored for this session, so
+    // a later Conversions API event can dedupe and a reload does not create a
+    // second booking.
+    (function () {
+      var key = 'fd_meta_event_id';
+      var params = new URLSearchParams(window.__fdIclosedParams || '');
+      var callId = (params.get('previewId') || '').trim();
+      var id = /^[A-Za-z0-9_-]{1,64}$/.test(callId) ? callId : '';
+      if (!id) {
+        try { id = window.sessionStorage.getItem(key) || ''; } catch (e) {}
+      }
+      if (!id) {
+        id = (window.crypto && typeof window.crypto.randomUUID === 'function')
+          ? window.crypto.randomUUID()
+          : 'fd.' + Date.now().toString(36) + '.' + Math.random().toString(36).slice(2, 12);
+      }
+      try { window.sessionStorage.setItem(key, id); } catch (e2) {}
+      fbq('trackCustom', 'discovery_call_booked', {
+        content_name: 'Discovery Call',
+        content_category: 'Discovery Funnel'
+      }, { eventID: id });
+    })();
   </script>
 
   <script src="/shared/ga4.js" data-fd-ga4-when="immediate"></script>
