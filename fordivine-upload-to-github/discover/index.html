@@ -40,6 +40,8 @@
 <script src="/attribution.js?v=20260905-1" defer></script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=958874110071928&ev=PageView&noscript=1"
+/><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4129701783827047&ev=PageView&noscript=1"
 /></noscript>
 <title>Personal Branding Agency for Women Entrepreneurs | FORDIVINE</title>
 
@@ -1795,6 +1797,7 @@ function fdGetMetaAdvancedMatchingData() {
 
 var fdMetaAdvancedMatchingData = fdGetMetaAdvancedMatchingData();
 fbq('init', '958874110071928', fdMetaAdvancedMatchingData);
+fbq('init', '4129701783827047', fdMetaAdvancedMatchingData);
 fbq('track', 'PageView');
 </script>
 <!-- End Meta Pixel Code -->
@@ -1804,6 +1807,27 @@ fbq('track', 'PageView');
 (function() {
   // Guard: only fire if fbq is loaded
   if (typeof fbq === 'undefined') return;
+
+  // One id per session so a later Conversions API event can dedupe this lead.
+  // An iClosed booking id wins when the redirect includes one.
+  function fdStableMetaEventId() {
+    var key = 'fd_meta_event_id';
+    var params = new URLSearchParams(window.location.search);
+    var callId = (params.get('previewId') || '').trim();
+    if (/^[A-Za-z0-9_-]{1,64}$/.test(callId)) {
+      try { window.sessionStorage.setItem(key, callId); } catch (e) {}
+      return callId;
+    }
+    try {
+      var existing = window.sessionStorage.getItem(key);
+      if (existing) return existing;
+    } catch (e) {}
+    var id = (window.crypto && typeof window.crypto.randomUUID === 'function')
+      ? window.crypto.randomUUID()
+      : 'fd.' + Date.now().toString(36) + '.' + Math.random().toString(36).slice(2, 12);
+    try { window.sessionStorage.setItem(key, id); } catch (e2) {}
+    return id;
+  }
 
   // ─── 1. SCROLLED PAST HERO (ViewContent) ───
   // Fires once when the below-video section becomes visible,
@@ -1883,7 +1907,7 @@ fbq('track', 'PageView');
         fbq('trackCustom', 'fd_schedule_cta_click', {
           content_name: label,
           content_category: 'Discovery Funnel'
-        });
+        }, { eventID: fdStableMetaEventId() });
       }
     });
   });
@@ -1946,7 +1970,7 @@ fbq('track', 'PageView');
       fbq('trackCustom', 'SchedulerEngaged', {
         content_name: 'iClosed Scheduler Clicked',
         content_category: 'Discovery Funnel'
-      });
+      }, { eventID: fdStableMetaEventId() });
     }
   }
   // Poll for iframe focus since we can't add click listeners inside cross-origin iframes
