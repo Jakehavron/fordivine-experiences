@@ -1,4 +1,4 @@
-/* Report page. Shares the resources article system and adds the research layout. */
+/* Page-specific layout for the statistics report. Shared article chrome comes from assets/article.css. */
 body {
   font-family: FDGlassInter, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -18,17 +18,13 @@ body {
   transform: none;
 }
 
-.article-hero,
 .article-hero:has(.article-headline--extra-long) {
-  display: block;
-  min-height: 0;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: auto;
 }
 .article-hero .hero-copy,
 .article-hero:has(.article-headline--extra-long) .hero-copy {
   max-width: 980px;
-  padding-top: 36px;
-  padding-bottom: 48px;
 }
 .report-eyebrow {
   margin: 0 0 18px;
@@ -39,17 +35,42 @@ body {
   line-height: 1.4;
   text-transform: uppercase;
 }
-.hero-copy .lead {
-  max-width: 760px;
-  margin: 8px 0 0;
-  color: #302e29;
-  font-size: clamp(18px, 1.5vw, 22px);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.55;
+.download-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.download-row .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.download-row .button:hover,
+.download-row .button:focus-visible {
+  background: var(--ink);
+  color: #fff;
+}
+.download-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 0.02em;
 }
 
-.article-body h2 {
+.article-body > h2 {
   margin: 72px 0 22px;
   color: var(--ink);
   font-size: clamp(30px, 3vw, 40px);
@@ -58,7 +79,7 @@ body {
   line-height: 1.08;
   scroll-margin-top: 120px;
 }
-.article-body h3 {
+.article-body > h3 {
   margin: 40px 0 14px;
   color: var(--ink);
   font-size: clamp(22px, 2vw, 28px);
@@ -66,16 +87,6 @@ body {
   letter-spacing: -0.03em;
   line-height: 1.2;
   scroll-margin-top: 120px;
-}
-.article-body .byline,
-.article-body .downloads,
-.article-body .stat-source {
-  color: #454138;
-}
-.article-body .byline {
-  margin-top: 0;
-  font-size: 16px;
-  line-height: 1.6;
 }
 
 .author-box {
@@ -110,34 +121,6 @@ body {
   line-height: 1.65;
 }
 
-.methods-box {
-  margin: 8px 0 48px;
-  padding: clamp(22px, 3vw, 36px);
-  border: 1px solid var(--line);
-  background: #f6f3ed;
-}
-.methods-box p {
-  margin: 0 0 16px;
-  font-size: 16px;
-  line-height: 1.7;
-}
-.methods-box p:last-child {
-  margin-bottom: 0;
-}
-.methods-label {
-  margin: 22px 0 8px;
-}
-.methods-box .methods-label:first-child {
-  margin-top: 0;
-}
-.methods-label strong {
-  color: var(--ink);
-  font-size: 18px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
-}
-
 .article-body ol.findings {
   margin: 0 0 12px;
   padding: 0 0 0 1.3em;
@@ -169,7 +152,7 @@ body {
   margin: 0 0 10px;
   color: var(--ink);
   font-size: 18px;
-  font-weight: 680;
+  font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.35;
 }
@@ -199,7 +182,6 @@ body {
 
 .article-body blockquote.pull-quote {
   margin: 36px 0 28px;
-  padding: 8px 0 8px 0;
 }
 .article-body blockquote.pull-quote p {
   margin: 0;
@@ -213,9 +195,42 @@ body {
   line-height: 1.4;
 }
 
+.report-figure {
+  margin: 28px 0 20px;
+}
+.report-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.report-figure .fig-label,
+.report-figure .fig-value {
+  fill: #171714;
+  font-family: FDGlassInter, Inter, sans-serif;
+  font-size: 14px;
+}
+.report-figure .fig-bar,
+.report-figure .tier-low {
+  fill: #171714;
+}
+.report-figure .tier-avg {
+  fill: #a8926a;
+}
+.report-figure .tier-strong {
+  fill: #d9d3c7;
+}
+.report-figure figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
 .table-wrap {
   margin: 12px 0 20px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .article-body table {
   width: 100%;
@@ -251,10 +266,27 @@ body {
   min-width: 280px;
 }
 
+#appendix {
+  margin: 28px 0 8px;
+  border-top: 1px solid var(--line);
+}
+#appendix summary {
+  padding: 16px 0;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+.sources li a {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
 @media (max-width: 900px) {
-  .article-hero,
   .article-hero:has(.article-headline--extra-long) {
-    min-height: 0;
+    min-height: auto;
   }
   .article-hero .hero-copy,
   .article-hero:has(.article-headline--extra-long) .hero-copy {
@@ -274,6 +306,9 @@ body {
     width: 72px;
     height: 88px;
   }
+  .download-row .button {
+    width: 100%;
+  }
   .article-body ol.findings {
     padding-left: 1.15em;
   }
@@ -283,7 +318,8 @@ body {
   .fd-glass-header,
   .reading-progress,
   .skip-link,
-  .article-toc {
+  .article-toc,
+  .crowned-cta-surround {
     display: none !important;
   }
   .article-shell {
@@ -292,19 +328,17 @@ body {
     margin: 0;
     padding: 0;
   }
-  .article-hero,
-  .article-hero .hero-copy {
-    min-height: 0;
-    padding: 0 0 16px;
-  }
-  .article-body h2 {
+  .article-body > h2 {
     break-after: avoid;
   }
   .stat-card,
-  .methods-box,
   .author-box,
   tr {
     break-inside: avoid;
+  }
+  #appendix,
+  #appendix > * {
+    display: block !important;
   }
   a {
     text-decoration: underline;
