@@ -1,0 +1,312 @@
+/* Report page. Shares the resources article system and adds the research layout. */
+body {
+  font-family: FDGlassInter, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  z-index: 10003;
+  padding: 10px 14px;
+  background: #171714;
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+.article-hero,
+.article-hero:has(.article-headline--extra-long) {
+  display: block;
+  min-height: 0;
+  grid-template-columns: 1fr;
+}
+.article-hero .hero-copy,
+.article-hero:has(.article-headline--extra-long) .hero-copy {
+  max-width: 980px;
+  padding-top: 36px;
+  padding-bottom: 48px;
+}
+.report-eyebrow {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.hero-copy .lead {
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: #302e29;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.55;
+}
+
+.article-body h2 {
+  margin: 72px 0 22px;
+  color: var(--ink);
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 750;
+  letter-spacing: -0.038em;
+  line-height: 1.08;
+  scroll-margin-top: 120px;
+}
+.article-body h3 {
+  margin: 40px 0 14px;
+  color: var(--ink);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  scroll-margin-top: 120px;
+}
+.article-body .byline,
+.article-body .downloads,
+.article-body .stat-source {
+  color: #454138;
+}
+.article-body .byline {
+  margin-top: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.author-box {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin: 8px 0 36px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.author-box img {
+  width: 96px;
+  height: 112px;
+  object-fit: cover;
+  object-position: center 18%;
+  background: #ece8e1;
+}
+.author-box__label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.author-box p:last-child {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.methods-box {
+  margin: 8px 0 48px;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--line);
+  background: #f6f3ed;
+}
+.methods-box p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.methods-box p:last-child {
+  margin-bottom: 0;
+}
+.methods-label {
+  margin: 22px 0 8px;
+}
+.methods-box .methods-label:first-child {
+  margin-top: 0;
+}
+.methods-label strong {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.article-body ol.findings {
+  margin: 0 0 12px;
+  padding: 0 0 0 1.3em;
+  list-style: decimal;
+}
+.article-body ol.findings li {
+  margin: 0 0 14px;
+  padding-left: 0.35em;
+  font-size: 18px;
+  line-height: 1.65;
+}
+.article-body ol.findings li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 28px;
+  margin: 28px 0 12px;
+}
+.stat-card {
+  margin: 0;
+  padding: 16px 0 4px;
+  border-top: 2px solid var(--ink);
+}
+.stat-card__text {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.stat-card__meta {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.stat-source {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.article-body p.action {
+  margin-top: 8px;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+}
+
+.article-body blockquote.pull-quote {
+  margin: 36px 0 28px;
+  padding: 8px 0 8px 0;
+}
+.article-body blockquote.pull-quote p {
+  margin: 0;
+}
+.article-body blockquote.pull-quote footer {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+.table-wrap {
+  margin: 12px 0 20px;
+  overflow-x: auto;
+}
+.article-body table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.article-body th,
+.article-body td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.article-body thead th {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+.article-body tbody th {
+  font-weight: 700;
+}
+.article-body sup {
+  font-size: 0.75em;
+}
+.table-wrap--appendix table {
+  min-width: 880px;
+}
+.table-wrap--appendix td:nth-child(3) {
+  min-width: 280px;
+}
+
+@media (max-width: 900px) {
+  .article-hero,
+  .article-hero:has(.article-headline--extra-long) {
+    min-height: 0;
+  }
+  .article-hero .hero-copy,
+  .article-hero:has(.article-headline--extra-long) .hero-copy {
+    padding: 28px 24px 36px;
+  }
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .author-box {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .author-box img {
+    width: 72px;
+    height: 88px;
+  }
+  .article-body ol.findings {
+    padding-left: 1.15em;
+  }
+}
+
+@media print {
+  .fd-glass-header,
+  .reading-progress,
+  .skip-link,
+  .article-toc {
+    display: none !important;
+  }
+  .article-shell {
+    display: block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+  }
+  .article-hero,
+  .article-hero .hero-copy {
+    min-height: 0;
+    padding: 0 0 16px;
+  }
+  .article-body h2 {
+    break-after: avoid;
+  }
+  .stat-card,
+  .methods-box,
+  .author-box,
+  tr {
+    break-inside: avoid;
+  }
+  a {
+    text-decoration: underline;
+  }
+}
