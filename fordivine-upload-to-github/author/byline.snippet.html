@@ -1,23 +1,6 @@
 <!--
 Reusable FORDIVINE article byline.
-Copy the aside under the article H1. Merge the JSON keys into the Article node.
-Photos are 48px circles: 240px file, 480px file at 2x.
+Copy the block under the article subtitle. The date line keeps that page's placeholder and read time.
+Article JSON-LD author and reviewedBy stay as they are.
 -->
-<aside class="fd-byline">
-<p><img src="/author/media/michelle-mallett-240.webp" srcset="/author/media/michelle-mallett-240.webp 1x, /author/media/michelle-mallett-480.webp 2x" width="48" height="48" alt="">Written by <a href="/author/michelle-mallett">Michelle Mallett</a>, Senior Editor</p>
-<p><img src="/author/media/emily-ford-240.webp" srcset="/author/media/emily-ford-240.webp 1x, /author/media/emily-ford-480.webp 2x" width="48" height="48" alt="">Reviewed by <a href="/author/emily-ford">Emily Ford</a>, Founder of FORDIVINE</p>
-</aside>
-<script type="application/ld+json">
-{
-  "author": {
-    "@type": "Person",
-    "name": "Michelle Mallett",
-    "url": "https://www.fordivine.com/author/michelle-mallett"
-  },
-  "reviewedBy": {
-    "@type": "Person",
-    "name": "Emily Ford",
-    "url": "https://www.fordivine.com/author/emily-ford"
-  }
-}
-</script>
+<div class="fd-byline-compact"><div class="fd-byline-compact__row"><span class="fd-byline-compact__photos" aria-hidden="true"><img src="/author/media/michelle-mallett-240.webp" srcset="/author/media/michelle-mallett-240.webp 1x, /author/media/michelle-mallett-480.webp 2x" width="32" height="32" alt=""><img src="/author/media/emily-ford-240.webp" srcset="/author/media/emily-ford-240.webp 1x, /author/media/emily-ford-480.webp 2x" width="32" height="32" alt=""></span><p>By <a href="/author/michelle-mallett">Michelle Mallett</a>, Senior Editor · Reviewed by <a href="/author/emily-ford">Emily Ford</a>, Founder of FORDIVINE</p></div><p class="fd-byline-compact__meta">Updated [Published date]</p></div>
