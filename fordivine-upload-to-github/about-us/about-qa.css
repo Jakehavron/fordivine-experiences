@@ -54,7 +54,7 @@ body[data-about-motion-paused=true] [data-cs-ticker] ul{animation-play-state:pau
 @media(max-width:809.98px){
 body .framer-HHcAF .framer-aaxte3 .framer-cs6su3{width:100%!important;max-width:none!important;min-width:0!important}
 body .framer-HHcAF .framer-aaxte3 .framer-b09isi{width:100%!important;max-width:420px!important;min-width:0!important;height:auto!important;aspect-ratio:240 / 426!important}
-body .framer-HHcAF .framer-aaxte3 .framer-4gh4m1-container{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important}
+body .framer-HHcAF .framer-aaxte3 .framer-4gh4m1-container{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;transform:none!important}
 }
 
 /* Compact author links inside the existing About type system. */
@@ -68,4 +68,6 @@ body .framer-HHcAF .framer-aaxte3 .framer-4gh4m1-container{position:absolute!imp
 @media(max-width:809.98px){
 .fd-editorial-team{padding:24px 16px 28px;border-radius:24px}
 .fd-editorial-team h2{font-size:24px}
+.fd-editorial-team a{position:relative}
+.fd-editorial-team a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 }
