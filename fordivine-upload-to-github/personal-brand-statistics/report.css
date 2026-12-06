@@ -495,3 +495,13 @@ html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
     text-decoration: underline;
   }
 }
+
+.article-hero .article-meta.article-meta--byline{display:block;margin-top:28px;color:var(--ink);font-size:15px;font-weight:500;letter-spacing:0;line-height:1.55;text-transform:none}
+.article-meta--byline a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.article-meta__when{white-space:nowrap}
+.article-body .editor-box{display:grid;margin:8px 0 36px}
+.article-body .editor-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
+.article-body .editor-card img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#ece8e1}
+.article-body .editor-card p{margin:0;font-size:16px;line-height:1.65}
+.fd-share summary{font-size:13px}
+@media (max-width:700px){.article-body .editor-card{grid-template-columns:64px minmax(0,1fr)}.article-meta__when{white-space:normal}}
