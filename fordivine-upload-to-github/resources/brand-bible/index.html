@@ -35,28 +35,38 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.fordivine.com/resources/brand-bible#webpage",
+      "url": "https://www.fordivine.com/resources/brand-bible",
+      "mainEntity": {
+        "@id": "https://www.fordivine.com/resources/brand-bible#article"
+      },
+      "reviewedBy": {
+        "@type": "Person",
+        "@id": "https://www.fordivine.com/author/emily-ford#person",
+        "name": "Emily Ford",
+        "url": "https://www.fordivine.com/author/emily-ford"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://www.fordivine.com/resources/brand-bible#article",
       "headline": "What Is a Brand Bible? How to Build One for Your Personal Brand",
       "description": "A brand bible sets how your brand looks and sounds. Results from people with one averaged 69.6 on Identity, and those from people without one averaged 28.6 (n=80 and n=420).",
       "author": {
         "@type": "Person",
+        "@id": "https://www.fordivine.com/author/michelle-mallett#person",
         "name": "Michelle Mallett",
         "url": "https://www.fordivine.com/author/michelle-mallett"
       },
-      "reviewedBy": {
-        "@type": "Person",
-        "name": "Emily Ford",
-        "url": "https://www.fordivine.com/author/emily-ford"
-      },
       "publisher": {
-        "@type": "Organization",
-        "name": "FORDIVINE",
-        "url": "https://www.fordivine.com/"
+        "@id": "https://www.fordivine.com/#organization"
       },
       "datePublished": "[Published date]",
       "dateModified": "[Published date]",
-      "mainEntityOfPage": "https://www.fordivine.com/resources/brand-bible",
+      "mainEntityOfPage": {
+        "@id": "https://www.fordivine.com/resources/brand-bible#webpage"
+      },
       "isPartOf": {
         "@type": "CreativeWork",
         "@id": "https://www.fordivine.com/personal-brand-statistics#report",
@@ -136,11 +146,6 @@
     }
   ]
 }
-
-
-
-
-
 </script>
 </head>
 <body>

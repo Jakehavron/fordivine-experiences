@@ -35,28 +35,38 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://www.fordivine.com/resources/personal-brand-statement#webpage",
+      "url": "https://www.fordivine.com/resources/personal-brand-statement",
+      "mainEntity": {
+        "@id": "https://www.fordivine.com/resources/personal-brand-statement#article"
+      },
+      "reviewedBy": {
+        "@type": "Person",
+        "@id": "https://www.fordivine.com/author/emily-ford#person",
+        "name": "Emily Ford",
+        "url": "https://www.fordivine.com/author/emily-ford"
+      }
+    },
+    {
       "@type": "Article",
       "@id": "https://www.fordivine.com/resources/personal-brand-statement#article",
       "headline": "Personal Brand Statement Examples and a Formula to Write Your Own",
       "description": "Eight personal brand statement examples, a simple formula and a client test. Across 727 results, people rated client recall of their brand at 5.2 out of 10 (n=727).",
       "author": {
         "@type": "Person",
+        "@id": "https://www.fordivine.com/author/michelle-mallett#person",
         "name": "Michelle Mallett",
         "url": "https://www.fordivine.com/author/michelle-mallett"
       },
-      "reviewedBy": {
-        "@type": "Person",
-        "name": "Emily Ford",
-        "url": "https://www.fordivine.com/author/emily-ford"
-      },
       "publisher": {
-        "@type": "Organization",
-        "name": "FORDIVINE",
-        "url": "https://www.fordivine.com/"
+        "@id": "https://www.fordivine.com/#organization"
       },
       "datePublished": "[Published date]",
       "dateModified": "[Published date]",
-      "mainEntityOfPage": "https://www.fordivine.com/resources/personal-brand-statement",
+      "mainEntityOfPage": {
+        "@id": "https://www.fordivine.com/resources/personal-brand-statement#webpage"
+      },
       "isPartOf": {
         "@type": "CreativeWork",
         "@id": "https://www.fordivine.com/personal-brand-statistics#report",
@@ -182,11 +192,6 @@
     }
   ]
 }
-
-
-
-
-
 </script>
 </head>
 <body>
