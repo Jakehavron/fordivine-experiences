@@ -418,6 +418,12 @@
   text-align: left;
   vertical-align: top;
 }
+@media (max-width: 400px) {
+  .article-body .table-wrap--tight th,
+  .article-body .table-wrap--tight td {
+    padding: 8px 6px;
+  }
+}
 .article-body th {
   font-weight: 700;
 }
@@ -517,9 +523,25 @@ html.js .fd-spoke-chart.is-in .fd-spoke-chart__bar {
     padding-top: 12px;
   }
   .author-layout,
-  .fd-spoke-chart__row,
   .editor-card {
     grid-template-columns: 1fr;
+  }
+  .fd-spoke-chart__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    row-gap: 8px;
+  }
+  .fd-spoke-chart__label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .fd-spoke-chart__value {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .fd-spoke-chart__track {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   .author-photo {
     max-width: 280px;

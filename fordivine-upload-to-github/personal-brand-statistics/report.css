@@ -517,6 +517,9 @@ html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
   }
   .download-row .button {
     width: auto;
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
   .article-body ol.findings {
     padding-left: 1.15em;
