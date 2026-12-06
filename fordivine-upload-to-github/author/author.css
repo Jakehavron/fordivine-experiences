@@ -379,6 +379,27 @@
   height: 100%;
   background: #171714;
 }
+html.js .fd-spoke-chart .fd-spoke-chart__bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform .9s var(--ease, cubic-bezier(.22,1,.36,1)) calc(var(--i, 0) * 90ms);
+}
+html.js .fd-spoke-chart.is-in .fd-spoke-chart__bar {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .fd-spoke-chart .fd-spoke-chart__bar {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+@media print {
+  .fd-spoke-chart .fd-spoke-chart__bar,
+  html.js .fd-spoke-chart .fd-spoke-chart__bar {
+    transition: none !important;
+    transform: none !important;
+  }
+}
 .fd-spoke-chart figcaption {
   margin-top: 14px;
   color: var(--muted, #6f6b61);
