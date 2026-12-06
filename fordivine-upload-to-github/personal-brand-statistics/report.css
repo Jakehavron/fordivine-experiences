@@ -496,7 +496,13 @@ html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
   }
 }
 
-.article-hero .article-meta.article-meta--byline{display:block;margin-top:28px;color:var(--ink);font-size:15px;font-weight:500;letter-spacing:0;line-height:1.55;text-transform:none}
+.report-banner{margin:0;width:100%;background:#141413}
+.report-banner picture,.report-banner img{display:block;width:100%;max-width:none;height:auto}
+.report-banner img{aspect-ratio:1600/900;object-fit:cover}
+@media (max-width:900px){.report-banner img{aspect-ratio:900/1125}}
+.article-hero.article-hero--copy{display:block;min-height:0;grid-template-columns:none}
+.article-hero .article-meta.article-meta--byline{display:grid;gap:4px;margin-top:28px;color:var(--ink);font-size:15px;font-weight:500;letter-spacing:0;line-height:1.55;text-transform:none}
+.article-meta--byline p{margin:0}
 .article-meta--byline a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .article-meta__when{white-space:nowrap}
 .article-body .editor-box{display:grid;margin:8px 0 36px}

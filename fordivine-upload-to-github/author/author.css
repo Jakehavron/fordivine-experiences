@@ -148,6 +148,18 @@
   font-weight: 700;
 }
 
+.article-body .takeaway-card h2 {
+  margin: 18px 0;
+  font-size: clamp(25px, 2.5vw, 33px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+.article-body .takeaway-card > p:not(.short-answer__label) {
+  color: #56534e;
+  font-size: 16px;
+  line-height: 1.7;
+}
 .article-body h2 {
   margin: 48px 0 18px;
   color: var(--ink, #171714);
