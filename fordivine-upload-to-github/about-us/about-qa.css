@@ -70,4 +70,22 @@ body .framer-HHcAF .framer-aaxte3 .framer-4gh4m1-container{position:absolute!imp
 .fd-editorial-team h2{font-size:24px}
 .fd-editorial-team a{position:relative}
 .fd-editorial-team a::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+/* Hit areas only. The pseudo-element does not change the link's box. */
+.framer-nytmto:has(a[aria-label="FORDIVINE™"]),
+.framer-120fvwz:has(a[href="mailto:hello@fordivine.com"]){overflow:visible}
+a.framer-MBuxT[aria-label="FORDIVINE™"],
+a.framer-styles-preset-1g7918m[href="mailto:hello@fordivine.com"]{position:relative;z-index:2}
+a.framer-MBuxT[aria-label="FORDIVINE™"]::after,
+a.framer-styles-preset-1g7918m[href="mailto:hello@fordivine.com"]::after{content:"";position:absolute;left:0;right:0;top:50%;width:100%;height:44px;transform:translateY(-50%)}
+/* Keep scrolling content below the floating pill without changing the pill. */
+html:has(#about-content),
+body:has(#about-content){height:100%;overflow:hidden}
+body:has(#about-content){display:flex;flex-direction:column}
+body:has(#about-content) > .fd-glass-header{height:88px;flex:none;position:relative;z-index:10002}
+body:has(#about-content) > .fd-glass-header .fd-nav-bar{position:absolute;top:24px}
+.fd-about-scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;scroll-padding-top:16px}
+html:has(.fd-glass-header[data-open=true]) .fd-about-scroll{overflow:hidden}
+}
+@media(min-width:810px){
+.fd-about-scroll{display:contents}
 }
