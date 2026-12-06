@@ -56,3 +56,16 @@ body .framer-HHcAF .framer-aaxte3 .framer-cs6su3{width:100%!important;max-width:
 body .framer-HHcAF .framer-aaxte3 .framer-b09isi{width:100%!important;max-width:420px!important;min-width:0!important;height:auto!important;aspect-ratio:240 / 426!important}
 body .framer-HHcAF .framer-aaxte3 .framer-4gh4m1-container{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important}
 }
+
+/* Compact author links inside the existing About type system. */
+.fd-emily-bio-link{margin:0;font-family:"Proxima Nova Regular","Proxima Nova Regular Placeholder",sans-serif;font-size:16px;line-height:1.15}
+.fd-emily-bio-link a{color:#fff;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.fd-editorial-team{box-sizing:border-box;width:100%;margin:0;padding:28px 40px 32px;border-radius:32px;background:#171717;color:#fff}
+.fd-editorial-team-inner{max-width:1580px;margin:0 auto}
+.fd-editorial-team h2{margin:0 0 8px;color:#fff;font-family:"Helvetica Bold","Helvetica Bold Placeholder",sans-serif;font-size:28px;font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.fd-editorial-team p{max-width:68ch;margin:0;color:#fff;font-family:"Proxima Nova Regular","Proxima Nova Regular Placeholder",sans-serif;font-size:16px;line-height:1.4}
+.fd-editorial-team a{color:#fff;font-family:"Proxima Nova Bold","Proxima Nova Bold Placeholder",sans-serif;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:809.98px){
+.fd-editorial-team{padding:24px 16px 28px;border-radius:24px}
+.fd-editorial-team h2{font-size:24px}
+}
