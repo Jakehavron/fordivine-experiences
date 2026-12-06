@@ -379,7 +379,7 @@ html.js .fd-fig .fd-arc {
   transition: stroke-dasharray 1.1s var(--ease, cubic-bezier(.22,1,.36,1));
 }
 html.js .fd-fig.is-in .fd-bar { transform: none; }
-html.js .fd-fig.is-in .fd-arc { stroke-dasharray: 41.2 100; }
+html.js .fd-fig.is-in .fd-arc { stroke-dasharray: 40.2 100; }
 html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
 @media (max-width: 520px) {
   .fd-fig[data-stack="posting"] .fd-chart { min-height: 0; }
@@ -396,7 +396,7 @@ html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
     transition: none !important;
     transform: none !important;
   }
-  html.js .fd-fig .fd-arc { stroke-dasharray: 41.2 100 !important; }
+  html.js .fd-fig .fd-arc { stroke-dasharray: 40.2 100 !important; }
   html.js .fd-fig .fd-seg { stroke-dasharray: var(--dash) !important; }
 }
 .report-figure svg {
@@ -554,7 +554,7 @@ html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
   .fd-fig { break-inside: avoid; }
   .fd-fig .fd-bar,
   .fd-fig .fd-col { transform: none !important; }
-  .fd-fig .fd-arc { stroke-dasharray: 41.2 100 !important; }
+  .fd-fig .fd-arc { stroke-dasharray: 40.2 100 !important; }
   .fd-fig .fd-seg { stroke-dasharray: var(--dash) !important; }
   a {
     text-decoration: underline;
