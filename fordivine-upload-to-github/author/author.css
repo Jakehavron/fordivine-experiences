@@ -575,7 +575,7 @@ html.js .fd-spoke-chart.is-in .fd-spoke-chart__bar {
   height: auto;
 }
 .report-banner img {
-  aspect-ratio: 1600 / 900;
+  aspect-ratio: 1600 / 700;
   object-fit: cover;
 }
 @media (max-width: 900px) {

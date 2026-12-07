@@ -716,7 +716,7 @@ html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
 
 .report-banner{margin:0;width:100%;background:#141413}
 .report-banner picture,.report-banner img{display:block;width:100%;max-width:none;height:auto}
-.report-banner img{aspect-ratio:1600/900;object-fit:cover}
+.report-banner img{aspect-ratio:1600/700;object-fit:cover}
 @media (max-width:900px){.report-banner img{aspect-ratio:900/1125}}
 .article-hero.article-hero--copy{display:block;min-height:0;grid-template-columns:none}
 .article-hero .article-meta.article-meta--byline{display:grid;gap:4px;margin-top:28px;color:var(--ink);font-size:15px;font-weight:500;letter-spacing:0;line-height:1.55;text-transform:none}
