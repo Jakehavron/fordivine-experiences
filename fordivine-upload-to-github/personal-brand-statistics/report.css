@@ -725,17 +725,24 @@ html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
 .article-meta__when{white-space:nowrap}
 .hub-lead{width:min(816px,calc(100% - 48px));margin:28px auto 26px;text-align:center}
 .hub-lead .article-headline{max-width:816px;margin-left:auto;margin-right:auto;text-align:center}
-.hub-lead .dek{max-width:600px;margin:16px auto 0;text-align:center}
-.report-banner{width:min(1280px,100%);margin:0 auto;background:transparent}
+.hub-lead .dek{max-width:600px;margin:12px auto 0;text-align:center;font-size:15px;line-height:1.4}
+.report-banner{width:min(1152px,90%);margin:0 auto;background:transparent}
 .report-banner picture{display:block;background:#141413}
 .report-banner__caption{margin:8px 0 0;color:#6f6b61;font-size:13px;font-weight:400;line-height:1.45;text-align:left}
-.hub-byline{width:min(1180px,calc(100% - 48px));margin:20px auto 0;display:grid;grid-template-columns:220px minmax(0,700px);justify-content:center;gap:clamp(50px,8vw,120px)}
-.hub-byline .fd-byline-compact,.hub-byline .download-row{grid-column:2}
-.hub-byline + .article-shell{padding-top:36px}
+.hub-byline{width:min(1180px,calc(100% - 48px));margin:16px auto 0;display:grid;grid-template-columns:220px minmax(0,700px);justify-content:center;gap:clamp(50px,8vw,120px)}
+.hub-byline__block{grid-column:2}
+.hub-byline__row{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.hub-byline__photo{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;background:#ece8e1}
+.hub-byline__row p{margin:0;color:var(--ink);font-size:15px;font-weight:400;line-height:1.4}
+.hub-byline__row a{color:inherit;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.hub-byline__meta{margin:2px 0 0;color:#6f6b61;font-size:13px;line-height:1.4}
+.hub-byline .download-row{margin-top:14px}
+.hub-byline + .article-shell{padding-top:8px}
 @media (max-width:900px){
   .hub-lead{width:min(816px,calc(100% - 36px));margin-top:12px}
+  .hub-lead .dek{font-size:14px}
   .hub-byline{width:min(1180px,calc(100% - 48px));grid-template-columns:1fr;gap:0}
-  .hub-byline .fd-byline-compact,.hub-byline .download-row{grid-column:1}
+  .hub-byline__block{grid-column:1}
 }
 @media (max-width:620px){
   .hub-lead,.hub-byline{width:calc(100% - 36px)}
