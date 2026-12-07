@@ -26,9 +26,9 @@
 <link rel="icon" href="/favicon-fd-light.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="/favicon-fd-apple.png" sizes="180x180">
 <link rel="preload" as="font" type="font/woff2" href="/shared/nav-inter.woff2" crossorigin>
-<link rel="preload" as="image" href="/resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-900x1125.jpg" imagesrcset="/resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-900x1125.jpg 900w, /resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-1800x2250.jpg 1800w" imagesizes="100vw" media="(max-width: 900px)" fetchpriority="high">
-<link rel="preload" as="image" href="/resources/how-often-to-post-on-social-media/assets/hero/banner-hero-1600x700.jpg" imagesrcset="/resources/how-often-to-post-on-social-media/assets/hero/banner-hero-1600x700.jpg 1600w, /resources/how-often-to-post-on-social-media/assets/hero/banner-hero-3200x1400.jpg 3200w" imagesizes="100vw" media="(min-width: 901px)" fetchpriority="high">
-<link rel="stylesheet" href="/resources/how-to-explain-what-you-do/assets/article.css">
+<link rel="preload" as="image" type="image/avif" href="/resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-900x1125.avif" imagesrcset="/resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-900x1125.avif 900w, /resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-1800x2250.avif 1800w" imagesizes="100vw" media="(max-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" href="/resources/how-often-to-post-on-social-media/assets/hero/banner-hero-1600x700.avif" imagesrcset="/resources/how-often-to-post-on-social-media/assets/hero/banner-hero-1600x700.avif 1600w, /resources/how-often-to-post-on-social-media/assets/hero/banner-hero-3200x1400.avif 3200w" imagesizes="100vw" media="(min-width: 901px)" fetchpriority="high">
+<link rel="stylesheet" href="/shared/report-article.css">
 <link rel="stylesheet" href="/author/author.css?v=20261207f">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
@@ -46,6 +46,7 @@
         "@type": "Person",
         "@id": "https://www.fordivine.com/author/emily-ford#person",
         "name": "Emily Ford",
+        "jobTitle": "Founder",
         "url": "https://www.fordivine.com/author/emily-ford"
       }
     },
@@ -58,10 +59,18 @@
         "@type": "Person",
         "@id": "https://www.fordivine.com/author/michelle-mallett#person",
         "name": "Michelle Mallett",
+        "jobTitle": "Senior Editor",
         "url": "https://www.fordivine.com/author/michelle-mallett"
       },
       "publisher": {
-        "@id": "https://www.fordivine.com/#organization"
+        "@type": "Organization",
+        "@id": "https://www.fordivine.com/#organization",
+        "name": "FORDIVINE",
+        "url": "https://www.fordivine.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.fordivine.com/fordivine-logo.png"
+        }
       },
       "datePublished": "[Published date]",
       "dateModified": "[Published date]",
@@ -152,6 +161,12 @@
       ]
     },
     {
+      "@type": "Dataset",
+      "@id": "https://www.fordivine.com/personal-brand-statistics#dataset",
+      "name": "The FORDIVINE Personal Brand Authority Report 2026",
+      "url": "https://www.fordivine.com/personal-brand-statistics"
+    },
+    {
       "@type": "BreadcrumbList",
       "@id": "https://www.fordivine.com/resources/how-often-to-post-on-social-media#breadcrumb",
       "itemListElement": [
@@ -189,6 +204,10 @@
 </section>
 <figure class="report-banner">
 <picture>
+<source type="image/avif" media="(max-width: 900px)" srcset="/resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-900x1125.avif 900w, /resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-1800x2250.avif 1800w" sizes="100vw" width="900" height="1125">
+<source type="image/webp" media="(max-width: 900px)" srcset="/resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-900x1125.webp 900w, /resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-1800x2250.webp 1800w" sizes="100vw" width="900" height="1125">
+<source type="image/avif" media="(min-width: 901px)" srcset="/resources/how-often-to-post-on-social-media/assets/hero/banner-hero-1600x700.avif 1600w, /resources/how-often-to-post-on-social-media/assets/hero/banner-hero-3200x1400.avif 3200w" sizes="100vw" width="1600" height="700">
+<source type="image/webp" media="(min-width: 901px)" srcset="/resources/how-often-to-post-on-social-media/assets/hero/banner-hero-1600x700.webp 1600w, /resources/how-often-to-post-on-social-media/assets/hero/banner-hero-3200x1400.webp 3200w" sizes="100vw" width="1600" height="700">
 <source media="(max-width: 900px)" srcset="/resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-900x1125.jpg 900w, /resources/how-often-to-post-on-social-media/assets/hero/banner-mobile-1800x2250.jpg 1800w" sizes="100vw" width="900" height="1125">
 <img src="/resources/how-often-to-post-on-social-media/assets/hero/banner-hero-1600x700.jpg" srcset="/resources/how-often-to-post-on-social-media/assets/hero/banner-hero-1600x700.jpg 1600w, /resources/how-often-to-post-on-social-media/assets/hero/banner-hero-3200x1400.jpg 3200w" sizes="100vw" alt="Posting Three Times a Week, Still Few Inquiries. Emily Ford, founder of FORDIVINE, beside a chart showing that across both versions, 65.7% of results from people posting 3 or more times a week rated their content 4 or lower at turning followers into inquiries (234 of 356, n=356)." width="1600" height="700" fetchpriority="high" decoding="async">
 </picture>
