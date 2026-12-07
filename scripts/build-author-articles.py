@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Rebuild Michelle Mallett's article list from each page's JSON-LD author.
+"""Rebuild author article lists from each page's JSON-LD.
 
-Scans fordivine-upload-to-github for Article JSON-LD whose author @id is
-https://www.fordivine.com/author/michelle-mallett#person or whose author name
-is Michelle Mallett. Rewrites the list between the AUTHOR_ARTICLES markers
-and the ItemList in her ProfilePage graph so the visible rows and the schema
-stay the same.
+Michelle Mallett: Article nodes she authored.
+Emily Ford: Article or WebPage nodes she authored or reviewed.
+
+Rewrites the list between the AUTHOR_ARTICLES markers and the ItemList in
+each ProfilePage graph so the visible rows and the schema stay the same.
+Summaries come from each page's meta description. Thumbnails are the 16:9
+frames of the desktop titled banners.
 
 Category tags:
 - Report, when the page path is /personal-brand-statistics, the Article @id
@@ -25,11 +27,35 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1] / "fordivine-upload-to-github"
-AUTHOR_PAGE = ROOT / "author" / "michelle-mallett" / "index.html"
-AUTHOR_ID = "https://www.fordivine.com/author/michelle-mallett#person"
-AUTHOR_NAME = "Michelle Mallett"
 SITE = "https://www.fordivine.com"
 SKIP_PARTS = {"_next", "node_modules", "byline-demo"}
+PAGE_TYPES = {"Article", "WebPage", "Report", "NewsArticle", "BlogPosting"}
+AUTHORS = (
+    {
+        "page": ROOT / "author" / "michelle-mallett" / "index.html",
+        "id": "https://www.fordivine.com/author/michelle-mallett#person",
+        "name": "Michelle Mallett",
+        "list_id": "https://www.fordivine.com/author/michelle-mallett#articles",
+        "list_name": "Articles by Michelle Mallett",
+        "roles": ("author",),
+    },
+    {
+        "page": ROOT / "author" / "emily-ford" / "index.html",
+        "id": "https://www.fordivine.com/author/emily-ford#person",
+        "name": "Emily Ford",
+        "list_id": "https://www.fordivine.com/author/emily-ford#articles",
+        "list_name": "Articles reviewed by Emily Ford",
+        "roles": ("author", "reviewedBy"),
+    },
+)
+THUMB_SLUGS = {
+    "/personal-brand-statistics": "personal-brand-statistics",
+    "/resources/brand-bible": "brand-bible",
+    "/resources/how-often-to-post-on-social-media": "how-often-to-post-on-social-media",
+    "/resources/personal-brand-statement": "personal-brand-statement",
+    "/resources/how-to-find-your-brand-voice": "how-to-find-your-brand-voice",
+    "/resources/personal-brand-system": "personal-brand-system",
+}
 
 
 def load_json_blocks(text):
@@ -52,12 +78,16 @@ def as_list(value):
     return value if isinstance(value, list) else [value]
 
 
-def authored_by_michelle(node):
-    for author in as_list(node.get("author")):
-        if not isinstance(author, dict):
-            continue
-        if author.get("@id") == AUTHOR_ID or author.get("name") == AUTHOR_NAME:
-            return True
+def person_matches(node, person_id, person_name, roles):
+    types = set(as_list(node.get("@type")))
+    if not types & PAGE_TYPES:
+        return False
+    for role in roles:
+        for person in as_list(node.get(role)):
+            if not isinstance(person, dict):
+                continue
+            if person.get("@id") == person_id or person.get("name") == person_name:
+                return True
     return False
 
 
@@ -129,50 +159,63 @@ def category_for(path, article):
     return "Article"
 
 
-def collect():
+def page_url(node, text):
+    url = node.get("url") or node.get("mainEntityOfPage")
+    if isinstance(url, dict):
+        url = url.get("@id") or url.get("url")
+    if not url:
+        url = og_content(text, "og:url")
+    return str(url or "")
+
+
+def collect(person_id, person_name, roles):
     pages = []
     report_order = []
     for path in ROOT.rglob("index.html"):
         if any(part in SKIP_PARTS for part in path.parts):
             continue
         text = path.read_text(encoding="utf-8")
+        matched = False
+        article_node = None
+        page_node = None
         for block in load_json_blocks(text):
             nodes = block.get("@graph", [block]) if isinstance(block, dict) else []
             for node in nodes:
-                if not isinstance(node, dict) or not authored_by_michelle(node):
+                if not isinstance(node, dict):
                     continue
-                url = node.get("url") or node.get("mainEntityOfPage")
-                if isinstance(url, dict):
-                    url = url.get("@id") or url.get("url")
-                if not url:
-                    url = og_content(text, "og:url")
-                page_path = local_path(str(url))
-                if page_path.startswith("/author/"):
-                    continue
-                headline = first_h1(text) or str(node.get("headline") or "").strip()
-                description = meta_content(text, "description") or str(node.get("description") or "")
-                image = og_content(text, "og:image")
-                if not image:
-                    image_node = node.get("image")
-                    if isinstance(image_node, list) and image_node:
-                        image_node = image_node[0]
-                    if isinstance(image_node, dict):
-                        image = image_node.get("url", "")
-                    elif isinstance(image_node, str):
-                        image = image_node
-                pages.append({
-                    "path": page_path,
-                    "url": site_url(page_path),
-                    "name": headline,
-                    "description": description,
-                    "image": root_src(image),
-                    "category": category_for(page_path, node),
-                    "id": str(node.get("@id") or ""),
-                })
-                for part in as_list(node.get("hasPart")):
-                    if isinstance(part, dict) and part.get("@id"):
-                        report_order.append(part["@id"])
-    # One row per path. A page can match more than one JSON-LD node.
+                node_id = str(node.get("@id") or "")
+                if node_id.endswith("#report"):
+                    for part in as_list(node.get("hasPart")):
+                        if isinstance(part, dict) and part.get("@id"):
+                            report_order.append(part["@id"])
+                if person_matches(node, person_id, person_name, roles):
+                    matched = True
+                types = set(as_list(node.get("@type")))
+                if types & {"Article", "Report"} or node_id.endswith(("#article", "#report")):
+                    article_node = node
+                elif "WebPage" in types:
+                    page_node = node
+        if not matched:
+            continue
+        node = article_node or page_node
+        if node is None:
+            continue
+        url = page_url(page_node or node, text) or page_url(node, text)
+        if not url:
+            continue
+        page_path = local_path(url)
+        if page_path.startswith("/author/"):
+            continue
+        headline = first_h1(text) or str(node.get("headline") or node.get("name") or "").strip()
+        description = meta_content(text, "description") or str(node.get("description") or "")
+        pages.append({
+            "path": page_path,
+            "url": site_url(page_path),
+            "name": headline,
+            "description": description,
+            "category": category_for(page_path, node),
+            "id": str((article_node or node).get("@id") or ""),
+        })
     unique = {}
     for page in pages:
         unique.setdefault(page["path"], page)
@@ -188,13 +231,29 @@ def collect():
     return sorted(unique.values(), key=sort_key)
 
 
+def thumb_markup(page):
+    slug = THUMB_SLUGS.get(page["path"])
+    href = html.escape(page["path"])
+    if not slug:
+        raise SystemExit(f"no thumbnail for {page['path']}")
+    base = f"/author/media/thumbs/{slug}"
+    return (
+        f'<a class="profile-work__media" href="{href}" tabindex="-1" aria-hidden="true">'
+        "<picture>"
+        f'<source type="image/avif" srcset="{base}-640.avif 640w, {base}-1280.avif 1280w" sizes="(max-width: 640px) 100vw, 176px">'
+        f'<source type="image/webp" srcset="{base}-640.webp 640w, {base}-1280.webp 1280w" sizes="(max-width: 640px) 100vw, 176px">'
+        f'<img src="{base}-640.jpg" srcset="{base}-640.jpg 640w, {base}-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, 176px" alt="" width="640" height="360" loading="lazy" decoding="async">'
+        "</picture>"
+        "</a>"
+    )
+
+
 def render_list(pages):
     rows = []
     for page in pages:
         name = html.escape(page["name"])
         summary = html.escape(page["description"])
         href = html.escape(page["path"])
-        image = html.escape(page["image"])
         tag = html.escape(page["category"])
         rows.append(
             "<li class=\"profile-work\">"
@@ -203,19 +262,17 @@ def render_list(pages):
             f"<h2><a href=\"{href}\">{name}</a></h2>"
             f"<p class=\"profile-work__summary\">{summary}</p>"
             "</div>"
-            f"<a class=\"profile-work__media\" href=\"{href}\" tabindex=\"-1\" aria-hidden=\"true\">"
-            f"<img src=\"{image}\" alt=\"\" width=\"1200\" height=\"630\">"
-            "</a>"
+            f"{thumb_markup(page)}"
             "</li>"
         )
     return "\n".join(rows)
 
 
-def render_item_list(pages):
+def render_item_list(pages, list_id, list_name):
     return {
         "@type": "ItemList",
-        "@id": "https://www.fordivine.com/author/michelle-mallett#articles",
-        "name": "Articles by Michelle Mallett",
+        "@id": list_id,
+        "name": list_name,
         "itemListOrder": "https://schema.org/ItemListOrderAscending",
         "numberOfItems": len(pages),
         "itemListElement": [
@@ -242,7 +299,7 @@ def replace_marked(text, start, end, inner):
     return updated
 
 
-def update_jsonld(text, pages):
+def update_jsonld(text, pages, list_id, list_name):
     match = re.search(
         r'(<script type="application/ld\+json">\s*)(.*?)(\s*</script>)',
         text,
@@ -252,7 +309,7 @@ def update_jsonld(text, pages):
         raise SystemExit("author page has no JSON-LD")
     data = json.loads(match.group(2))
     graph = data.setdefault("@graph", [])
-    item_list = render_item_list(pages)
+    item_list = render_item_list(pages, list_id, list_name)
     replaced = False
     for index, node in enumerate(graph):
         if isinstance(node, dict) and node.get("@id") == item_list["@id"]:
@@ -263,29 +320,28 @@ def update_jsonld(text, pages):
         graph.append(item_list)
     for node in graph:
         if isinstance(node, dict) and node.get("@type") == "ProfilePage":
-            node.pop("dateCreated", None)
-            node.pop("dateModified", None)
             node["hasPart"] = {"@id": item_list["@id"]}
     rendered = json.dumps(data, indent=2, ensure_ascii=False)
     return text[:match.start()] + match.group(1) + "\n" + rendered + "\n" + match.group(3) + text[match.end():]
 
 
 def main():
-    pages = collect()
-    if not pages:
-        raise SystemExit("no articles found for Michelle Mallett")
-    text = AUTHOR_PAGE.read_text(encoding="utf-8")
-    text = replace_marked(
-        text,
-        "<!-- AUTHOR_ARTICLES_START -->",
-        "<!-- AUTHOR_ARTICLES_END -->",
-        render_list(pages),
-    )
-    text = update_jsonld(text, pages)
-    AUTHOR_PAGE.write_text(text, encoding="utf-8")
-    print(f"{len(pages)} articles")
-    for page in pages:
-        print(f"  [{page['category']}] {page['name']}  {page['path']}")
+    for author in AUTHORS:
+        pages = collect(author["id"], author["name"], author["roles"])
+        if not pages:
+            raise SystemExit(f"no articles found for {author['name']}")
+        text = author["page"].read_text(encoding="utf-8")
+        text = replace_marked(
+            text,
+            "<!-- AUTHOR_ARTICLES_START -->",
+            "<!-- AUTHOR_ARTICLES_END -->",
+            render_list(pages),
+        )
+        text = update_jsonld(text, pages, author["list_id"], author["list_name"])
+        author["page"].write_text(text, encoding="utf-8")
+        print(f"{author['name']}: {len(pages)} articles")
+        for page in pages:
+            print(f"  [{page['category']}] {page['name']}  {page['path']}")
 
 
 if __name__ == "__main__":

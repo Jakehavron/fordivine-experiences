@@ -609,7 +609,7 @@ html.js .fd-spoke-chart.is-in .fd-spoke-chart__bar {
   .hub-lead,.hub-byline{width:calc(100% - 36px)}
 }
 
-/* Michelle Mallett profile. These classes are not used on Emily's page. */
+/* Fast Company-style author profile, used by Michelle and Emily. */
 .profile {
   width: min(670px, calc(100% - 40px));
   margin: 0 auto;
@@ -715,6 +715,11 @@ html.js .fd-spoke-chart.is-in .fd-spoke-chart__bar {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #ece8e1;
+}
+.profile-work__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .profile-work__media img {
   display: block;
