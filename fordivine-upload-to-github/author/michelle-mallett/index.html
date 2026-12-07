@@ -25,8 +25,10 @@
 <link rel="apple-touch-icon" href="/favicon-fd-apple.png" sizes="180x180">
 <link rel="preload" as="font" type="font/woff2" href="/shared/nav-inter.woff2" crossorigin>
 <link rel="stylesheet" href="/resources/how-to-explain-what-you-do/assets/article.css">
-<link rel="stylesheet" href="/author/author.css">
+<link rel="stylesheet" href="/author/author.css?v=20261207a">
 <script type="application/ld+json">
+
+
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -36,13 +38,14 @@
       "url": "https://www.fordivine.com/author/michelle-mallett",
       "name": "Michelle Mallett, Senior Editor at FORDIVINE",
       "inLanguage": "en-US",
-      "dateCreated": "2026-12-06",
-      "dateModified": "2026-12-06",
       "mainEntity": {
         "@id": "https://www.fordivine.com/author/michelle-mallett#person"
       },
       "breadcrumb": {
         "@id": "https://www.fordivine.com/author/michelle-mallett#breadcrumb"
+      },
+      "hasPart": {
+        "@id": "https://www.fordivine.com/author/michelle-mallett#articles"
       }
     },
     {
@@ -115,48 +118,85 @@
       "employee": {
         "@id": "https://www.fordivine.com/author/michelle-mallett#person"
       }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.fordivine.com/author/michelle-mallett#articles",
+      "name": "Articles by Michelle Mallett",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Personal Brand Statistics 2026 From 727 Crowned Authority Assessment Results",
+          "url": "https://www.fordivine.com/personal-brand-statistics"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What Is a Brand Bible? How to Build One for Your Personal Brand",
+          "url": "https://www.fordivine.com/resources/brand-bible"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How Often Should You Post on Social Media? Find a Rhythm You Can Keep",
+          "url": "https://www.fordivine.com/resources/how-often-to-post-on-social-media"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Personal Brand Statement Examples and a Formula to Write Your Own",
+          "url": "https://www.fordivine.com/resources/personal-brand-statement"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "How to Find Your Brand Voice When You Keep Holding Back",
+          "url": "https://www.fordivine.com/resources/how-to-find-your-brand-voice"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "What Is a Personal Brand System? How to Turn Followers Into Clients",
+          "url": "https://www.fordivine.com/resources/personal-brand-system"
+        }
+      ]
     }
   ]
 }
+
+
 </script>
 </head>
 <body>
 <header class="fd-glass-header" data-cs-navigation="custom"><svg class="fd-glass-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="fd-nav-distortion" x="-20%" y="-50%" width="140%" height="200%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.001 0.005" numOctaves="1" seed="17" result="noise"/><feGaussianBlur in="noise" stdDeviation="3" result="softMap"/><feDisplacementMap in="SourceGraphic" in2="softMap" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><div class="fd-nav-blur"></div><nav class="fd-nav-bar" aria-label="Main navigation"><span class="fd-nav-glass" aria-hidden="true"><span class="fd-nav-refraction"></span></span><a class="fd-nav-home" href="https://www.fordivine.com/discover" aria-label="FORDIVINE home"><img src="/shared/nav-fd.png" alt="FD" width="1345" height="855"></a><div class="fd-nav-links" id="fd-navigation"><span class="fd-nav-switch" aria-hidden="true"></span><a class="fd-nav-link" href="https://www.fordivine.com/discover">Services</a><a class="fd-nav-link" href="https://www.fordivine.com/crowned-stories">Crowned Stories</a><a class="fd-nav-link" href="https://www.fordivine.com/about-us">About</a><a class="fd-nav-link" href="https://www.fordivine.com/discover#book">Inquire</a></div><button class="fd-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="fd-navigation"><span class="fd-nav-button-bg"></span><span class="fd-nav-line"></span><span class="fd-nav-line"></span><span class="fd-nav-line"></span></button></nav></header>
 <main>
-<article class="author-page">
-<nav class="author-breadcrumb" aria-label="Breadcrumb">
-<ol>
-<li><a href="/discover">FORDIVINE</a></li>
-<li><a href="/about-us">About</a></li>
-<li aria-current="page">Michelle Mallett</li>
-</ol>
-</nav>
-<p class="author-role">Senior Editor</p>
-<h1>Michelle Mallett</h1>
-<div class="author-layout">
-<figure class="author-photo">
-<picture>
-<source type="image/webp" srcset="/author/media/michelle-mallett-600.webp">
+<article class="profile">
+<header class="profile-mast">
 <img src="/author/media/michelle-mallett-600.jpg" alt="Michelle Mallett" width="600" height="600">
-</picture>
-</figure>
-<div class="author-bio">
-<h2>About Michelle</h2>
+<div>
+<h1>Michelle Mallett</h1>
+<p class="profile-role">Senior Editor</p>
+</div>
+</header>
+<p class="profile-kicker">About</p>
+<div class="profile-bio">
 <p>Michelle Mallett is Senior Editor at <a href="/about-us">FORDIVINE</a>, a personal branding agency in Irvine, California. She writes and edits each article published on fordivine.com, and founder <a href="/author/emily-ford">Emily Ford</a> then gives final approval through her expert review before it reaches readers.</p>
 <p>Michelle works closely with Emily on the business and on client relations, so she knows what FORDIVINE does and what the work means for clients. She brings that knowledge to her editorial work, and each article reflects how the agency&#x27;s process runs for real clients.</p>
 <p>Her byline is on <a href="/personal-brand-statistics">The FORDIVINE Personal Brand Authority Report 2026</a>, which sets out 727 results from the Crowned Authority Assessment. It is also on the five guides built on the report, which cover brand bibles, posting frequency, personal brand statements, brand voice and personal brand systems. Each guide states the sample size next to every figure it uses.</p>
 </div>
-</div>
-<h2>Articles by Michelle</h2>
-<ul class="author-articles">
-<li><a href="/personal-brand-statistics">The FORDIVINE Personal Brand Authority Report 2026</a></li>
-<li><a href="/resources/brand-bible">What Is a Brand Bible?</a></li>
-<li><a href="/resources/how-often-to-post-on-social-media">How Often Should You Post on Social Media?</a></li>
-<li><a href="/resources/personal-brand-statement">Personal Brand Statement Examples and a Formula to Write Your Own</a></li>
-<li><a href="/resources/how-to-find-your-brand-voice">How to Find Your Brand Voice When You Keep Holding Back</a></li>
-<li><a href="/resources/personal-brand-system">What Is a Personal Brand System?</a></li>
+<ul class="profile-works">
+<!-- AUTHOR_ARTICLES_START -->
+<li class="profile-work"><div><p class="profile-work__tag">Report</p><h2><a href="/personal-brand-statistics">Personal Brand Statistics 2026 From 727 Crowned Authority Assessment Results</a></h2><p class="profile-work__summary">Original data from 727 Crowned Authority Assessment results. See how the results scored on clarity, identity, structure, voice and visibility.</p></div><a class="profile-work__media" href="/personal-brand-statistics" tabindex="-1" aria-hidden="true"><img src="/personal-brand-statistics/assets/hero/banner-H-social-1200x630.jpg" alt="" width="1200" height="630"></a></li>
+<li class="profile-work"><div><p class="profile-work__tag">Guide</p><h2><a href="/resources/brand-bible">What Is a Brand Bible? How to Build One for Your Personal Brand</a></h2><p class="profile-work__summary">A Brand Bible sets how your personal brand looks and sounds. Of the results, 57.8% came from people without one (n=727). See what to put in yours.</p></div><a class="profile-work__media" href="/resources/brand-bible" tabindex="-1" aria-hidden="true"><img src="/resources/brand-bible/assets/hero/banner-social-1200x630.jpg" alt="" width="1200" height="630"></a></li>
+<li class="profile-work"><div><p class="profile-work__tag">Guide</p><h2><a href="/resources/how-often-to-post-on-social-media">How Often Should You Post on Social Media? Find a Rhythm You Can Keep</a></h2><p class="profile-work__summary">Find a posting pace you can keep. In 65.7% of results from people posting 3 or more times a week, people rated their content 4 or lower for inquiries (n=356).</p></div><a class="profile-work__media" href="/resources/how-often-to-post-on-social-media" tabindex="-1" aria-hidden="true"><img src="/resources/how-often-to-post-on-social-media/assets/hero/banner-social-1200x630.jpg" alt="" width="1200" height="630"></a></li>
+<li class="profile-work"><div><p class="profile-work__tag">Guide</p><h2><a href="/resources/personal-brand-statement">Personal Brand Statement Examples and a Formula to Write Your Own</a></h2><p class="profile-work__summary">Eight personal brand statement examples, a simple formula and a client test. Across 727 results, people rated client recall of their brand at 5.2 out of 10 (n=727).</p></div><a class="profile-work__media" href="/resources/personal-brand-statement" tabindex="-1" aria-hidden="true"><img src="/resources/personal-brand-statement/assets/hero/banner-social-1200x630.jpg" alt="" width="1200" height="630"></a></li>
+<li class="profile-work"><div><p class="profile-work__tag">Guide</p><h2><a href="/resources/how-to-find-your-brand-voice">How to Find Your Brand Voice When You Keep Holding Back</a></h2><p class="profile-work__summary">In 34.5% of results across both versions, people said they hold back from posting basically every day (pooled, n=727). See how second guessing lines up with Voice scores, and how to find your voice.</p></div><a class="profile-work__media" href="/resources/how-to-find-your-brand-voice" tabindex="-1" aria-hidden="true"><img src="/resources/how-to-find-your-brand-voice/assets/hero/banner-social-1200x630.jpg" alt="" width="1200" height="630"></a></li>
+<li class="profile-work"><div><p class="profile-work__tag">Guide</p><h2><a href="/resources/personal-brand-system">What Is a Personal Brand System? How to Turn Followers Into Clients</a></h2><p class="profile-work__summary">In the current version, 28.7% of results came from people who said they have a clear path from discovery to paying client (n=359). See how Structure scores split by that answer and how to map your own.</p></div><a class="profile-work__media" href="/resources/personal-brand-system" tabindex="-1" aria-hidden="true"><img src="/resources/personal-brand-system/assets/hero/banner-social-1200x630.jpg" alt="" width="1200" height="630"></a></li>
+<!-- AUTHOR_ARTICLES_END -->
 </ul>
-<p><a href="/assessment">Take the free Crowned Authority Assessment</a></p>
 </article>
 </main>
 
