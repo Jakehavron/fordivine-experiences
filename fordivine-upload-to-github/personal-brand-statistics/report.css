@@ -676,6 +676,8 @@ html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
   }
 }
 
+.footnote{font-size:.875rem;line-height:1.5;color:#6f6b61}
+
 @media print {
   .fd-glass-header,
   .reading-progress,
