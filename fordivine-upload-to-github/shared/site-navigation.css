@@ -54,6 +54,8 @@
 .fd-site-footer .fd-footer-legal{flex-wrap:wrap;justify-content:center;gap:8px;}
 }
 @media (max-width:480px){.fd-site-footer .fd-footer-wordmark{height:13px;}
+.fd-site-footer .fd-footer-logo{position:relative}
+.fd-site-footer .fd-footer-logo::after{content:"";position:absolute;left:0;top:50%;width:100%;height:44px;transform:translateY(-50%)}
 .fd-site-footer .fd-footer-brand p{font-size:clamp(10.5px,3vw,12px);}
 .fd-site-footer .fd-footer-disclaimer{font-size:9.5px;}
 }
