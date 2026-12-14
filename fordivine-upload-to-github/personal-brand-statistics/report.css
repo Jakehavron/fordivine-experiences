@@ -678,6 +678,52 @@ html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
 
 .footnote{font-size:.875rem;line-height:1.5;color:#6f6b61}
 
+/* Key findings cards. Scoped to this section so other lists on the page are unchanged. */
+.kf-findings__list {
+  list-style: none;
+  margin: 8px 0 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.kf-findings__list > li {
+  margin: 0;
+  padding: 20px 22px;
+  background: #f7f4ee;
+  border-left: 3px solid #171714;
+  color: #302e29;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.kf-findings__list strong {
+  font-weight: 750;
+  color: #171714;
+  font-size: 1.2em;
+  letter-spacing: -0.03em;
+}
+.kf-findings__list > li.kf-findings__lead > strong {
+  display: block;
+  margin: 0 0 8px;
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+@media (max-width: 640px) {
+  .kf-findings__list {
+    gap: 12px;
+  }
+  .kf-findings__list > li {
+    padding: 16px 14px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .kf-findings__list > li.kf-findings__lead > strong {
+    font-size: 34px;
+    margin-bottom: 8px;
+  }
+}
+
 @media print {
   .fd-glass-header,
   .reading-progress,
