@@ -89,6 +89,24 @@
       ]
     },
     {
+      "source": "/author/byline-demo",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/author/byline-demo/index.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -274,6 +292,11 @@
     {
       "source": "/about-us/index.html",
       "destination": "/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/personal-brand-statistics/index.html",
+      "destination": "/personal-brand-statistics",
       "permanent": true
     },
     {
