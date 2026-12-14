@@ -690,8 +690,11 @@ html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
 .kf-findings__list > li {
   margin: 0;
   padding: 20px 22px;
-  background: #f7f4ee;
-  border-left: 3px solid #171714;
+  background: #fff;
+  border: 1px solid #e5e3de;
+  border-top: 3px solid #a8926a;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px #00000009, 0 18px 44px -28px #00000026;
   color: #302e29;
   font-size: 17px;
   line-height: 1.6;
