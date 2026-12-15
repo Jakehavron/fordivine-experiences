@@ -804,3 +804,48 @@ html.js .fd-fig.is-in .fd-seg { stroke-dasharray: var(--dash); }
 .article-body .editor-card p{margin:0;font-size:16px;line-height:1.65}
 .fd-share summary{font-size:13px}
 @media (max-width:700px){.article-body .editor-card{grid-template-columns:64px minmax(0,1fr)}.article-meta__when{white-space:normal}}
+
+/* At a glance list. The card's paragraph rule does not cover a ul. */
+.short-answer.takeaway-card > .glance-stats {
+  z-index: 1;
+  position: relative;
+  max-width: 640px;
+  margin: 4px 0 0;
+  padding-left: 1.2em;
+  color: #56534e;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+  list-style: disc;
+}
+.short-answer.takeaway-card > .glance-stats li {
+  margin: 0 0 10px;
+}
+.short-answer.takeaway-card > .glance-stats li:last-child {
+  margin-bottom: 0;
+}
+.short-answer.takeaway-card > p.footnote {
+  z-index: 1;
+  position: relative;
+  max-width: 640px;
+  margin: 14px 0 0;
+  color: #6f6b61;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.short-answer.takeaway-card > p.glance-source {
+  z-index: 1;
+  position: relative;
+  max-width: 640px;
+  margin: 10px 0 0;
+  color: #56534e;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+@media (max-width: 600px) {
+  .short-answer.takeaway-card > .glance-stats {
+    font-size: 15px;
+  }
+}
