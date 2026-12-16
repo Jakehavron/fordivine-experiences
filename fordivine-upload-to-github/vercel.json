@@ -89,6 +89,24 @@
       ]
     },
     {
+      "source": "/author/byline-demo",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/author/byline-demo/index.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -277,6 +295,11 @@
       "permanent": true
     },
     {
+      "source": "/personal-brand-statistics/index.html",
+      "destination": "/personal-brand-statistics",
+      "permanent": true
+    },
+    {
       "source": "/crowned-stories/about-us",
       "destination": "/about-us",
       "permanent": true
@@ -314,6 +337,21 @@
     {
       "source": "/retreat-waitlist",
       "destination": "/discover",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/discover",
+      "permanent": true
+    },
+    {
+      "source": "/author/jake-havron",
+      "destination": "/about-us",
       "permanent": true
     }
   ],
