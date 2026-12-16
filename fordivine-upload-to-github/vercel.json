@@ -1,6 +1,53 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "trailingSlash": false,
+  "routes": [
+    {
+      "src": "^/about/$",
+      "missing": [
+        {
+          "type": "host",
+          "value": "home.fordivine.com"
+        }
+      ],
+      "headers": {
+        "Location": "/about-us"
+      },
+      "status": 308
+    },
+    {
+      "src": "^/services/$",
+      "missing": [
+        {
+          "type": "host",
+          "value": "home.fordivine.com"
+        }
+      ],
+      "headers": {
+        "Location": "/discover"
+      },
+      "status": 308
+    },
+    {
+      "src": "^/author/jake-havron/$",
+      "missing": [
+        {
+          "type": "host",
+          "value": "home.fordivine.com"
+        }
+      ],
+      "headers": {
+        "Location": "/about-us"
+      },
+      "status": 308
+    },
+    {
+      "src": "^/(.*)/$",
+      "headers": {
+        "Location": "/$1"
+      },
+      "status": 308
+    }
+  ],
   "headers": [
     {
       "source": "/crowned-stories/amy-lacey/index.html",
@@ -337,6 +384,21 @@
     {
       "source": "/retreat-waitlist",
       "destination": "/discover",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/discover",
+      "permanent": true
+    },
+    {
+      "source": "/author/jake-havron",
+      "destination": "/about-us",
       "permanent": true
     }
   ],
