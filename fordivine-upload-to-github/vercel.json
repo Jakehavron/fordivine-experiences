@@ -338,6 +338,21 @@
       "source": "/retreat-waitlist",
       "destination": "/discover",
       "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about-us",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/discover",
+      "permanent": true
+    },
+    {
+      "source": "/author/jake-havron",
+      "destination": "/about-us",
+      "permanent": true
     }
   ],
   "rewrites": [
