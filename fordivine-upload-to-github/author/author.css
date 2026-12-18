@@ -737,3 +737,30 @@ html.js .fd-spoke-chart.is-in .fd-spoke-chart__bar {
     width: 100%;
   }
 }
+
+.profile-works-heading {
+  margin: 40px 0 0;
+  color: #171714;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.profile-works-note {
+  margin: 12px 0 0;
+  color: #6f6b61;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.profile-works-heading + .profile-works,
+.profile-works-note + .profile-works-heading {
+  margin-top: 18px;
+}
+.hub-byline__row .fd-byline-compact__photos {
+  display: flex;
+  flex: none;
+}
+.hub-byline__row .fd-byline-compact__photos .hub-byline__photo + .hub-byline__photo {
+  margin-left: -12px;
+  box-shadow: 0 0 0 2px #fff;
+}
