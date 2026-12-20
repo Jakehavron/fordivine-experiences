@@ -1,0 +1,108 @@
+/* Lightweight click-to-play YouTube facade for FORDIVINE editorial pages. */
+.fd-youtube-facade {
+  margin: 36px 0 42px;
+  padding: 0;
+}
+
+.fd-youtube-facade__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #141413;
+  border: 1px solid #1717141f;
+}
+
+.fd-youtube-facade__thumb,
+.fd-youtube-facade__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.fd-youtube-facade__thumb {
+  object-fit: cover;
+  object-position: center;
+}
+
+.fd-youtube-facade__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(180deg, #14141314 0%, #14141347 100%);
+  color: #fff;
+  cursor: pointer;
+}
+
+.fd-youtube-facade__play:focus-visible {
+  outline: 2px solid #a8926a;
+  outline-offset: -6px;
+}
+
+.fd-youtube-facade__play-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid #ffffffd6;
+  border-radius: 50%;
+  background: #1414138f;
+  box-shadow: 0 10px 28px #1414133d;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.fd-youtube-facade__play-icon::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 13px solid #fff;
+}
+
+.fd-youtube-facade__play:hover .fd-youtube-facade__play-icon,
+.fd-youtube-facade__play:focus-visible .fd-youtube-facade__play-icon {
+  background: #141413c7;
+  border-color: #e8dfc8;
+  transform: scale(1.04);
+}
+
+.fd-youtube-facade__caption {
+  margin: 12px 0 0;
+  color: #6f6b61;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+.fd-youtube-facade[data-activated="true"] .fd-youtube-facade__frame {
+  background: #000;
+}
+
+@media (max-width: 620px) {
+  .fd-youtube-facade {
+    margin: 28px 0 34px;
+  }
+
+  .fd-youtube-facade__play-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .fd-youtube-facade__caption {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-youtube-facade__play-icon {
+    transition: none;
+  }
+}
