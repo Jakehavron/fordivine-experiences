@@ -110,7 +110,7 @@ a{color:inherit}
 .video-review-card-media{position:relative;width:100%;overflow:hidden;background:#f3f0eb;border-radius:16px 16px 0 0;aspect-ratio:9/16}
 .video-review-card-media .fd-deferred-video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
 .video-review-card-media picture,.video-review-card-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-.card-mini-carousel{position:relative;width:100%;padding-top:177.78%;overflow:hidden;border-radius:16px 16px 0 0;background:#f3f0eb}
+.card-mini-carousel{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:16px 16px 0 0;background:#f3f0eb}
 .card-mini-track{display:flex;position:absolute;top:0;left:0;width:100%;height:100%;transition:transform .45s cubic-bezier(.16,1,.3,1)}
 .card-mini-slide{flex:0 0 100%;width:100%;height:100%;position:relative}
 .card-mini-slide img{width:100%;height:100%;object-fit:cover;object-position:center top;position:absolute;top:0;left:0}
@@ -141,14 +141,17 @@ a{color:inherit}
 .stat-ring{margin:0;text-align:center}
 .stat-ring svg{display:block;width:min(220px,100%);height:auto;margin:0 auto}
 .stat-ring-track{fill:none;stroke:#e8dfc8;stroke-width:16;opacity:.28}
-.stat-ring-progress{fill:none;stroke-width:16;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:80px 80px;transition:stroke-dashoffset 1.15s cubic-bezier(.22,1,.36,1)}
+.stat-ring-progress{fill:none;stroke-width:16;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:80px 80px;}
 .stat-ring[data-tone="no"] .stat-ring-progress{stroke:#e8dfc8}
 .stat-ring[data-tone="somewhat"] .stat-ring-progress{stroke:#c8b89a}
 .stat-ring[data-tone="yes"] .stat-ring-progress{stroke:#a8926a}
-.stat-ring-value{font-family:var(--display);font-size:28px;font-weight:800;letter-spacing:-.04em;fill:#fff}
+.stat-ring-value{font-family:"Bebas Neue",var(--display);font-size:41px;font-weight:400;letter-spacing:-.01em;fill:#fff}
 .stat-ring figcaption{margin-top:14px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.78)}
-.stat-rings-n{margin:0 auto 36px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(232,223,200,.72)}
-@media (prefers-reduced-motion:reduce){.stat-ring-progress{transition:none}}
+.stat-ring figcaption{max-width:30ch;margin-inline:auto;text-wrap:balance;font-size:15px;line-height:1.5}
+@media (prefers-reduced-motion:no-preference){
+  .stat-ring.is-waiting .stat-ring-progress{stroke-dashoffset:100}
+  .stat-ring.is-playing .stat-ring-progress{transition:stroke-dashoffset 1.4s cubic-bezier(.16,1,.3,1) var(--delay,0ms)}
+}
 .pain-split{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;max-width:1120px;margin:56px auto 0;text-align:left;align-items:start}
 .pain-split-left{position:sticky;top:96px;border-top:1px solid rgba(232,223,200,.22);padding-top:28px}
 .pain-lead{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);line-height:1.35;color:rgba(255,255,255,.94);font-weight:600;letter-spacing:-.02em;margin:0}
@@ -359,11 +362,11 @@ a{color:inherit}
 .social-proof-section{background:var(--offwhite);padding:64px 16px 80px;text-align:center;position:relative;z-index:1;}.social-proof-card{max-width:1360px;margin:0 auto;border-radius:32px;padding:112px 48px;position:relative;overflow:hidden;background-color:#f3f0eb;box-shadow:0 1px 4px rgba(0,0,0,0.06),0 12px 48px rgba(0,0,0,0.12);}.social-proof-card::before{content:"";position:absolute;inset:0;border-radius:32px;pointer-events:none;opacity:0.28;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.8' numOctaves='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");mix-blend-mode:multiply;}.mobile-br{display:none;}.proof-subtitle{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-top:12px;margin-bottom:40px;}.vidalytics-wrap{max-width:380px;width:100%;margin:0 auto 56px;border-radius:16px;overflow:hidden;}.social-proof-section h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,32px);color:var(--text-dark);margin-bottom:8px;line-height:1.35;letter-spacing:-0.02em;}.testimonial-video{max-width:720px;margin:0 auto 64px;aspect-ratio:16 / 9;background:linear-gradient(135deg,#1e1e1e 0%,#181818 100%);border-radius:20px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:rgba(255,255,255,0.25);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;position:relative;overflow:hidden;box-shadow:0 2px 40px rgba(0,0,0,0.4),0 0 0 1px rgba(255,255,255,0.04);}.testimonial-video .play-overlay{width:64px;height:64px;background:rgba(0,0,0,0.35);border-radius:50%;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:all 0.5s cubic-bezier(0.16,1,0.3,1);}.testimonial-video:hover .play-overlay{background:rgba(0,0,0,0.5);transform:scale(1.08);box-shadow:0 0 30px rgba(0,0,0,0.1);}.reviews-scatter{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1080px;margin:0 auto 20px;padding:0 16px;}.review-card{position:relative;overflow:hidden;border-radius:16px;height:520px;cursor:default;transition:transform 0.5s cubic-bezier(0.16,1,0.3,1),box-shadow 0.5s ease;box-shadow:0 4px 24px rgba(0,0,0,0.2);}.review-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.35);}.review-card:nth-child(1){margin-top:0;}.review-card:nth-child(2){margin-top:0;}.review-card:nth-child(3){margin-top:0;}.review-card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;}.review-card-gradient{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.5) 40%,rgba(0,0,0,0.1) 70%,transparent 100%);pointer-events:none;}.review-card-content{position:absolute;bottom:0;left:0;right:0;padding:32px 28px;text-align:left;z-index:2;}.review-quote-icon{width:28px;height:28px;opacity:0.4;margin-bottom:16px;}.review-text{font-family:var(--body);font-size:15px;font-style:normal;line-height:1.75;color:rgba(255,255,255,0.95);margin-bottom:20px;font-weight:600;}.review-author{font-family:var(--body);font-size:13px;font-weight:600;color:var(--white);letter-spacing:0.02em;}.review-role{font-family:var(--body);font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.02em;font-weight:400;margin-top:3px;}.review-stars{color:var(--bone);font-size:13px;margin-bottom:12px;letter-spacing:3px;}.review-author-row{display:flex;flex-direction:column;gap:2px;}.review-author-info{display:flex;flex-direction:column;gap:3px;}.video-testimonial-section{background:var(--offwhite);padding:64px 16px 80px;text-align:center;position:relative;z-index:1;}.video-testimonial-card{max-width:1360px;margin:0 auto;border-radius:32px;padding:112px 48px;position:relative;overflow:hidden;background-color:#f3f0eb;box-shadow:0 1px 4px rgba(0,0,0,0.06),0 12px 48px rgba(0,0,0,0.12);}.video-testimonial-card::before{content:"";position:absolute;inset:0;border-radius:32px;pointer-events:none;opacity:0.28;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.8' numOctaves='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");mix-blend-mode:multiply;}.video-testimonial-section h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,32px);color:var(--text-dark);margin-bottom:8px;line-height:1.35;letter-spacing:-0.02em;}.video-testimonial-section .proof-subtitle{margin-bottom:48px;}.video-reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1080px;margin:0 auto 20px;padding:0 16px;}.video-review-card{position:relative;overflow:hidden;border-radius:16px;display:flex;flex-direction:column;box-shadow:0 4px 24px rgba(0,0,0,0.2);transition:transform 0.5s cubic-bezier(0.16,1,0.3,1),box-shadow 0.5s ease;background:#fff;}.video-review-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.35);}.video-review-card-media{position:relative;width:100%;overflow:hidden;background:#f3f0eb;border-radius:16px 16px 0 0;}.video-review-card-media [id^="vidalytics_embed"]{background:transparent !important;width:calc(100% + 2px) !important;margin-left:-1px;}.video-review-card-media [id^="vidalytics_embed"] iframe,.video-review-card-media [id^="vidalytics_embed"] video,.video-review-card-media [id^="vidalytics_embed"] div{background:transparent !important;}.video-review-card-body{padding:24px 24px 28px;text-align:left;background:#fff;flex:1;display:flex;flex-direction:column;gap:8px;}.video-review-card-body .review-stars{color:var(--bone);font-size:13px;letter-spacing:3px;margin-bottom:4px;}.video-review-card-body .video-review-quote{font-family:var(--body);font-size:14px;line-height:1.7;color:var(--text-dark);font-weight:500;text-wrap:pretty;flex:1;}.video-review-card-body .video-review-author{font-family:var(--body);font-size:13px;font-weight:600;color:var(--text-dark);letter-spacing:0.02em;margin-top:8px;}.video-review-card-body .video-review-role{font-family:var(--body);font-size:11px;color:rgba(30,30,30,0.55);letter-spacing:0.02em;font-weight:400;margin-top:2px;}.review-disclaimer{font-size:10px;color:#b0b0b0;max-width:680px;margin:40px auto 0;line-height:1.6;font-weight:400;}
 .layer-subtitle{font-family:var(--display);font-weight:700;font-size:18px;color:var(--white);font-style:normal;margin-bottom:26px;letter-spacing:-0.01em;}
 .layer-subitems{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px;row-gap:36px;margin:0}
-.layer-subitem h4{display:flex;align-items:flex-start;gap:9px;font-family:var(--display);font-weight:700;font-size:16px;line-height:1.45;color:var(--white);margin:0 0 12px;letter-spacing:-0.01em}
+.layer-subitem h4{display:flex;align-items:flex-start;gap:9px;font-family:var(--display);font-weight:700;font-size:16px;line-height:1.45;color:var(--white);margin:0 0 8px;letter-spacing:-0.01em}
 .layer-subitem h4::before{content:"•";flex:0 0 auto;color:#E8DFC8;line-height:1.45}
-.layer-subitem p{font-family:var(--body);font-size:14px;font-weight:400;line-height:1.7;color:rgba(255,255,255,0.75);margin:0}
-.layer-expanded-inner>.layer-speaker-copy{max-width:900px;margin:28px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,0.12);font-family:var(--body);font-size:15px;line-height:1.65;color:rgba(255,255,255,.8)}
-@media (max-width:1100px){.layer-subitems{column-gap:28px;row-gap:32px}}
+.layer-subitem p{padding-left:18px;font-family:var(--body);font-size:14px;font-weight:400;line-height:1.6;color:rgba(255,255,255,0.8);margin:0}
+.layer-expanded-inner>.layer-speaker-copy{max-width:900px;margin:36px 0 0;padding-top:26px;border-top:1px solid rgba(200,184,154,.3);font-family:var(--body);font-size:15px;line-height:1.65;color:rgba(255,255,255,.8)}
+@media (max-width:1100px){.layer-subitems{column-gap:32px;row-gap:32px}}
 .pillars-cta{text-align:center;padding:56px 48px 112px;background:linear-gradient(180deg,#ede8e0 0%,var(--white) 100%)}
 .combined-stories-section{background:var(--offwhite);padding:64px 16px 80px;text-align:center;position:relative;z-index:1;}.combined-stories-card{max-width:1360px;margin:0 auto;border-radius:32px;padding:80px 48px 64px;position:relative;overflow:hidden;background-color:#f3f0eb;box-shadow:0 1px 4px rgba(0,0,0,0.06),0 12px 48px rgba(0,0,0,0.12);}.combined-stories-card h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,32px);color:var(--text-dark);margin-bottom:8px;line-height:1.35;letter-spacing:-0.02em;}.combined-stories-card::before{content:"";position:absolute;inset:0;border-radius:32px;pointer-events:none;opacity:0.28;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.8' numOctaves='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");mix-blend-mode:multiply;}.combined-stories-card .reviews-scatter{margin-bottom:0;padding-bottom:80px;}
 .carousel-container{position:relative;max-width:520px;margin:80px auto 0;padding:0 56px;}.carousel-viewport{overflow:hidden;border-radius:20px;width:100%;position:relative;}.carousel-track{display:flex;}.carousel-card{flex:0 0 100%;width:100%;border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,0.2);cursor:default;}.carousel-card-media{position:relative;width:100%;padding-top:133%;overflow:hidden;border-radius:16px 16px 0 0;}.carousel-card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;}.carousel-card-info{padding:24px 24px 28px;text-align:left;background:#fff;flex:1;display:flex;flex-direction:column;gap:8px;}.carousel-card-role{font-family:var(--body);font-weight:600;font-size:17px;color:var(--text-dark);line-height:1.6;flex:1;}.carousel-card-name{font-family:var(--body);font-size:13px;font-weight:600;color:var(--text-dark);letter-spacing:0.02em;margin-top:8px;}.carousel-card-title{font-family:var(--body);font-size:11px;color:rgba(30,30,30,0.55);letter-spacing:0.02em;font-weight:400;}.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:var(--charcoal);color:var(--white);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:background 0.3s ease,transform 0.3s ease;box-shadow:0 4px 20px rgba(0,0,0,0.2);}.carousel-arrow:hover{background:#222;transform:translateY(-50%) scale(1.08);}.carousel-arrow.prev{left:0;}.carousel-arrow.next{right:0;}.carousel-arrow svg{width:20px;height:20px;}@keyframes shimmer{0%{transform:translateX(-100%);opacity:0;}20%{opacity:1;}80%{opacity:1;}100%{transform:translateX(100%);opacity:0;}}.carousel-shimmer{position:absolute;bottom:0;left:0;right:0;height:2px;overflow:hidden;z-index:10;pointer-events:none;background:rgba(255,255,255,0.04);}.carousel-shimmer::after{content:'';position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent 0%,rgba(200,184,154,0.5) 50%,transparent 100%);animation:shimmer 4s ease-in-out infinite;}.carousel-dots{display:flex;justify-content:center;gap:0;margin-top:36px;}.carousel-dot{position:relative;width:44px;height:44px;border-radius:50%;background:transparent;border:none;cursor:pointer;transition:none;padding:0;}.carousel-dot::after{content:"";position:absolute;top:50%;left:50%;width:7px;height:7px;border-radius:50%;background:#b8b8b8;transform:translate(-50%,-50%);transition:transform 0.3s ease,background 0.3s ease;}.carousel-dot.active{background:transparent;transform:none;}.carousel-dot.active::after{background:var(--charcoal);transform:translate(-50%,-50%) scale(1.4);}@media (max-width:900px){.carousel-container{padding:0 52px;}}@media (max-width:560px){.carousel-container{padding:0 16px;}.carousel-arrow{width:36px;height:36px;background:rgba(30,30,30,0.6);backdrop-filter:blur(4px);box-shadow:0 2px 10px rgba(0,0,0,0.3);}.carousel-arrow.prev{left:4px;}.carousel-arrow.next{right:4px;}.carousel-arrow svg{width:16px;height:16px;}.carousel-card-media{padding-top:110%;}.carousel-card-info{padding:18px 18px 22px;}.carousel-card-role{font-size:15px;}}
@@ -376,9 +379,57 @@ a{color:inherit}
 .hero .micro-testimonial{align-items:flex-start;text-align:left}
 .hero .micro-testimonial-text{max-width:520px}
 @media (max-width:980px){.hero .micro-testimonial{order:6;margin-top:24px;align-items:center;text-align:center}.video-reviews-grid{grid-template-columns:1fr;max-width:400px}}
-@media (max-width:768px){.layers-subtitle-desktop{display:none}.layers-subtitle-mobile{display:block}.social-proof-section,.combined-stories-section,.video-testimonial-section{padding:48px 12px 64px}.social-proof-card,.combined-stories-card,.video-testimonial-card{padding:80px 24px;border-radius:24px}.video-reviews-grid{grid-template-columns:1fr;gap:20px;max-width:400px}.pillars-cta{padding:48px 24px 80px}.layer-subitems{grid-template-columns:1fr;column-gap:0;row-gap:28px}.stat-rings{grid-template-columns:1fr;gap:32px;max-width:320px}.stat-ring svg{width:min(200px,100%)}.layer-expanded-inner>.layer-speaker-copy{margin-top:28px;padding-top:22px}}
+@media (max-width:768px){.layers-subtitle-desktop{display:none}.layers-subtitle-mobile{display:block}.social-proof-section,.combined-stories-section,.video-testimonial-section{padding:48px 12px 64px}.social-proof-card,.combined-stories-card,.video-testimonial-card{padding:80px 24px;border-radius:24px}.video-reviews-grid{grid-template-columns:1fr;gap:20px;max-width:400px}.pillars-cta{padding:48px 24px 80px}.layer-subitems{grid-template-columns:1fr;column-gap:0;row-gap:28px}.stat-rings{grid-template-columns:1fr;gap:32px;max-width:320px}.stat-ring svg{width:min(200px,100%)}.layer-expanded-inner>.layer-speaker-copy{margin-top:24px;padding-top:24px}}
 @media (max-width:480px){.pillars-cta{padding:40px 16px 64px}.layer-subitems{row-gap:26px}.layer-subitem h4{font-size:15px;line-height:1.45}.layer-subitem p{font-size:13.5px;line-height:1.7}.layer-subtitle{font-size:15px;margin-bottom:24px}.layer-expanded-inner>.layer-speaker-copy{font-size:13.5px;line-height:1.6}}
+/* Keep the Discover media frame independent of the quote length. */
+.video-review-card-media,.card-mini-carousel{flex:none;min-width:0}
+.video-review-card,.card-mini-slide,.carousel-card{min-width:0}
+.video-review-card-body .video-review-quote{flex:0 0 auto;line-height:1.62}
+.video-review-quote p+p{margin-top:12px}
+.video-review-card-body .video-review-author{margin-top:auto;padding-top:12px}
+.video-review-card-body .video-review-role{font-size:12px;line-height:1.4;margin-top:-3px;color:#666}
+.video-review-card-body .review-stars{color:#a8926a}
+.proof-note{font-size:12px;color:#676059;margin-top:28px}
+.proof-note+.proof-card-links{text-align:center;margin-top:14px}
+.proof-card-links a{font-weight:600}
+.card-mini-arrow{background:none;border:0;padding:10px 4px}
+.card-mini-arrow:focus-visible{opacity:1}
+.card-mini-dots{bottom:10px;gap:0;border-radius:20px;background:rgba(20,20,20,.34);padding:0 4px}
+.card-mini-dot,.card-mini-dot.active{width:24px;height:26px;background:transparent;display:grid;place-items:center;transform:none}
+.card-mini-dot::after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6)}
+.card-mini-dot.active::after{background:white;transform:scale(1.35)}
+.card-mini-carousel,.carousel-viewport{touch-action:pan-y pinch-zoom}
+.carousel-track{align-items:flex-start}
+.carousel-card-info{flex:none}
+.layer-expanded{cursor:auto}
+.layer-collapsed:focus-visible{outline:3px solid #907345;outline-offset:-5px}
+.layer-subtitle{margin:0 0 24px}
+.layer-expanded-inner>.layer-subtitle{font-weight:700;font-size:18px;color:white;margin:0 0 24px}
+.layer-deliverable p{margin:0}
+.layer-speaker-copy a{text-underline-offset:3px}
+@media(min-width:981px){
+  .video-review-card-body .video-review-quote.concise{font-size:16px;line-height:1.72}
+  .video-review-quote.concise p+p{margin-top:16px}
+}
+@media(max-width:980px){
+  .video-review-card-body .video-review-quote{font-size:15px}
+  .hero-visual{align-self:center}
+  .hero .cta-btn{align-self:center}
+}
+@media(max-width:768px){
+  .video-reviews-grid{padding-inline:0;gap:28px}
+  .layer-expanded-inner>.layer-subtitle{font-size:16px}
+  .layer-deliverable{padding:22px 20px;margin-bottom:28px}
+  .layer-speaker-copy{font-size:14px}
+  .stat-ring figcaption{margin-top:8px}
+  .hero h1{font-size:clamp(26px,7.65vw,42px);text-wrap:balance}
+}
+@media(prefers-reduced-motion:reduce){
+  .layer-expanded,.layer-slider,.layer-collapsed .layer-num,.qa-body,.carousel-viewport{transition:none}
+  .carousel-shimmer::after{animation:none}
+}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}.layer-expanded,.qa-body{height:auto;max-height:none}</style></noscript>
 <link rel="stylesheet" href="/shared/site-navigation.css">
 <link rel="stylesheet" href="/shared/glass-navigation.css?v=1">
 <style id="speakers-floating-navigation">
@@ -408,7 +459,9 @@ a{color:inherit}
       "@id": "https://www.fordivine.com/personal-branding-for-speakers#emily-ford",
       "name": "Emily Ford",
       "jobTitle": "Founder & Visionary",
-      "worksFor": {"@id": "https://www.fordivine.com/#organization"}
+      "worksFor": {
+        "@id": "https://www.fordivine.com/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -416,25 +469,81 @@ a{color:inherit}
       "url": "https://www.fordivine.com/personal-branding-for-speakers",
       "name": "Personal Branding for Speakers | FORDIVINE",
       "description": "How a clear brand and website help established speakers, and what FORDIVINE's brand transformation builds for the work you want to be hired for on stage.",
-      "isPartOf": {"@id": "https://www.fordivine.com/#organization"},
-      "about": {"@id": "https://www.fordivine.com/personal-branding-for-speakers#service"},
-      "breadcrumb": {"@id": "https://www.fordivine.com/personal-branding-for-speakers#breadcrumb"}
+      "isPartOf": {
+        "@id": "https://www.fordivine.com/#organization"
+      },
+      "about": {
+        "@id": "https://www.fordivine.com/personal-branding-for-speakers#service"
+      },
+      "breadcrumb": {
+        "@id": "https://www.fordivine.com/personal-branding-for-speakers#breadcrumb"
+      }
     },
     {
       "@type": "Service",
       "@id": "https://www.fordivine.com/personal-branding-for-speakers#service",
-      "name": "Personal Branding for Established Speakers",
-      "serviceType": "Personal branding for established speakers",
-      "provider": {"@id": "https://www.fordivine.com/#organization"},
+      "name": "Personal Branding for Speakers",
+      "serviceType": "Personal branding for speakers",
+      "provider": {
+        "@id": "https://www.fordivine.com/#organization"
+      },
       "description": "Personal branding for speakers is the work of becoming a Crowned Authority, which means knowing your audience and avatar, owning your message, and showing it through your digital presence, content and a website that converts. FORDIVINE does this through The Signature Experience for established speakers and proven founders stepping onto bigger stages, so event planners and audiences see what you speak about and why to book you.",
-      "areaServed": "US"
+      "areaServed": "US",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "The Signature Experience, The Four Layers",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "The Foundation",
+              "description": "Crowned Authority Blueprint"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "The Presence",
+              "description": "Crowned Identity Bible"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "The Activation",
+              "description": "Plug-and-Play Content System"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "The Engine",
+              "description": "Digital HQ (Website) + Brand Vault"
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "BreadcrumbList",
       "@id": "https://www.fordivine.com/personal-branding-for-speakers#breadcrumb",
       "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.fordivine.com/discover"},
-        {"@type": "ListItem", "position": 2, "name": "Personal Branding for Established Speakers", "item": "https://www.fordivine.com/personal-branding-for-speakers"}
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.fordivine.com/discover"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Personal Branding for Speakers",
+          "item": "https://www.fordivine.com/personal-branding-for-speakers"
+        }
       ]
     },
     {
@@ -511,7 +620,7 @@ a{color:inherit}
       <picture>
         <source type="image/avif" srcset="/personal-branding-for-speakers/assets/hero-stage-480.avif 480w, /personal-branding-for-speakers/assets/hero-stage-750.avif 750w, /personal-branding-for-speakers/assets/hero-stage-960.avif 960w, /personal-branding-for-speakers/assets/hero-stage-1200.avif 1200w" sizes="(max-width: 900px) calc(100vw - 40px), 42vw">
         <source type="image/webp" srcset="/personal-branding-for-speakers/assets/hero-stage-480.webp 480w, /personal-branding-for-speakers/assets/hero-stage-750.webp 750w, /personal-branding-for-speakers/assets/hero-stage-960.webp 960w, /personal-branding-for-speakers/assets/hero-stage-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 40px), 42vw">
-        <img src="/personal-branding-for-speakers/assets/hero-stage-960.jpg" srcset="/personal-branding-for-speakers/assets/hero-stage-480.jpg 480w, /personal-branding-for-speakers/assets/hero-stage-750.jpg 750w, /personal-branding-for-speakers/assets/hero-stage-960.jpg 960w, /personal-branding-for-speakers/assets/hero-stage-1200.jpg 1200w" sizes="(max-width: 900px) calc(100vw - 40px), 42vw" alt="Emily Ford speaking on stage with a microphone raised in one hand." width="960" height="1200" fetchpriority="high" decoding="async">
+        <img src="/personal-branding-for-speakers/assets/hero-stage-960.jpg" srcset="/personal-branding-for-speakers/assets/hero-stage-480.jpg 480w, /personal-branding-for-speakers/assets/hero-stage-750.jpg 750w, /personal-branding-for-speakers/assets/hero-stage-960.jpg 960w, /personal-branding-for-speakers/assets/hero-stage-1200.jpg 1200w" sizes="(max-width: 900px) calc(100vw - 40px), 42vw" alt="Emily Ford, Founder &amp; Visionary of FORDIVINE" width="960" height="1200" fetchpriority="high" decoding="async">
       </picture>
     </div>
   </div>
@@ -569,11 +678,10 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <p class="video-review-quote">"I wasn't getting any speaking opportunities before honing in my brand and marketing.<br><br>Now I got requested to be the MAIN Keynote Speaker at a women's event of 300+ medical professionals!"</p>
+        <div class="video-review-quote concise"><p>"I wasn't getting any speaking opportunities before honing in my brand and marketing.</p><p>Now I got requested to be the MAIN Keynote Speaker at a women's event of 300+ medical professionals!"</p></div>
+        <p class="proof-card-links"><a href="https://www.fordivine.com/crowned-stories/stephanie-byerly">Dr. Stephanie Byerly's case study</a></p>
         <div class="video-review-author">Dr. Stephanie Byerly</div>
         <div class="video-review-role">Trauma Coach, Anesthesiologist</div>
-        <p class="proof-card-links"><a href="https://www.fordivine.com/crowned-stories/stephanie-byerly">Dr. Stephanie Byerly's case study</a></p>
-        <p class="proof-card-links"><a href="https://www.fordivine.com/crowned-stories/coaches-speakers-authors">More stories from coaches, speakers and authors</a></p>
       </div>
     </div>
 <div class="video-review-card reveal">
@@ -583,31 +691,31 @@ a{color:inherit}
             <img src="/melanie_portrait-400.webp" alt="Melanie Mitro" loading="lazy" fetchpriority="low" decoding="async" width="400" height="479">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/melanie_paper_logo.webp" data-fd-lazy alt="Melanie Mitro - Grey Paper Logo" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/melanie_paper_logo.webp" alt="Melanie Mitro - Grey Paper Logo" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/melanie_assets.webp" data-fd-lazy alt="Melanie Mitro - Paper Assets" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/melanie_assets.webp" alt="Melanie Mitro - Paper Assets" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/melanie_show.webp" data-fd-lazy alt="Melanie Mitro - The Melanie Mitro Show" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/melanie_show.webp" alt="Melanie Mitro - The Melanie Mitro Show" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/melanie_sign.webp" data-fd-lazy alt="Melanie Mitro - Mitro Method Sign" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/melanie_sign.webp" alt="Melanie Mitro - Mitro Method Sign" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
         </div>
         <div class="card-mini-zone prev" data-mini-prev></div>
         <div class="card-mini-zone next" data-mini-next></div>
-        <div class="card-mini-arrow prev" data-mini-arrow-prev>
+        <button class="card-mini-arrow prev" type="button" aria-label="Previous photo" data-mini-arrow-prev>
           <svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg>
-        </div>
-        <div class="card-mini-arrow next" data-mini-arrow-next>
+        </button>
+        <button class="card-mini-arrow next" type="button" aria-label="Next photo" data-mini-arrow-next>
           <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
-        </div>
+        </button>
         <div class="card-mini-dots"></div>
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <p class="video-review-quote">"I was juggling 5 different brands/companies and they all felt outdated, chaotic, and definitely not representing who I am today.<br><br>My brands now are attracting high-ticket clients and I got 2 new paid speaking opportunities right away in my inbox because of my brand messaging.<br><br>Plus, I can proudly say I no longer feel overwhelmed with all of this."</p>
+        <div class="video-review-quote"><p>"I was juggling 5 different brands/companies and they all felt outdated, chaotic, and definitely not representing who I am today.</p><p>My brands now are attracting high-ticket clients and I got 2 new paid speaking opportunities right away in my inbox because of my brand messaging.</p><p>Plus, I can proudly say I no longer feel overwhelmed with all of this."</p></div>
         <div class="video-review-author">Melanie Mitro</div>
         <div class="video-review-role">NWM Top Leader, Speaker, Pod Host</div>
       </div>
@@ -631,13 +739,14 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <p class="video-review-quote">"You gave me the courage and the confidence to realize I am worthy of speaking as an authority online and on stages.<br><br>Now I am getting wayyy more inbound customers and partnerships because people know what I stand for."</p>
+        <div class="video-review-quote concise"><p>"You gave me the courage and the confidence to realize I am worthy of speaking as an authority online and on stages.</p><p>Now I am getting wayyy more inbound customers and partnerships because people know what I stand for."</p></div>
         <div class="video-review-author">Amy Lacey</div>
         <div class="video-review-role">Founder of Livyond, Keynote Speaker</div>
       </div>
     </div>
     </div>
     <p class="proof-note">These are real FORDIVINE client stories.</p>
+    <p class="proof-card-links"><a href="https://www.fordivine.com/crowned-stories/coaches-speakers-authors">More stories from coaches, speakers and authors</a></p>
   </div>
 </section>
 
@@ -646,32 +755,31 @@ a{color:inherit}
   <h2 class="reveal">When a planner considers you, they start with whatever they can scan in a few minutes.</h2>
   <p class="lead reveal">They open your website, skim your bio, and check your one sheet before comparing you with other speakers.</p>
   <div class="stat-rings" data-stat-rings>
-    <figure class="stat-ring reveal" data-stat-ring data-value="28.9" data-tone="no">
-      <svg viewBox="0 0 160 160" role="img" aria-label="28.9 percent answered no">
+    <figure class="stat-ring" data-stat-ring data-value="28.9" data-tone="no">
+      <svg viewBox="0 0 160 160" role="img" aria-label="28.9% answered no when asked whether a stranger would understand what they do within five seconds, n = 727">
         <circle class="stat-ring-track" cx="80" cy="80" r="62"></circle>
-        <circle class="stat-ring-progress" cx="80" cy="80" r="62"></circle>
-        <text class="stat-ring-value" x="80" y="86" text-anchor="middle">28.9%</text>
+        <circle class="stat-ring-progress" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="71.1" cx="80" cy="80" r="62"></circle>
+        <text class="stat-ring-value" x="80" y="94" text-anchor="middle">28.9%</text>
       </svg>
       <figcaption>answered no when asked whether a stranger would understand what they do within five seconds</figcaption>
     </figure>
-    <figure class="stat-ring reveal reveal-delay-1" data-stat-ring data-value="49.4" data-tone="somewhat">
-      <svg viewBox="0 0 160 160" role="img" aria-label="49.4 percent answered somewhat">
+    <figure class="stat-ring" data-stat-ring data-value="49.4" data-tone="somewhat">
+      <svg viewBox="0 0 160 160" role="img" aria-label="49.4% answered somewhat, n = 727">
         <circle class="stat-ring-track" cx="80" cy="80" r="62"></circle>
-        <circle class="stat-ring-progress" cx="80" cy="80" r="62"></circle>
-        <text class="stat-ring-value" x="80" y="86" text-anchor="middle">49.4%</text>
+        <circle class="stat-ring-progress" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="50.6" cx="80" cy="80" r="62"></circle>
+        <text class="stat-ring-value" x="80" y="94" text-anchor="middle">49.4%</text>
       </svg>
       <figcaption>answered somewhat</figcaption>
     </figure>
-    <figure class="stat-ring reveal reveal-delay-2" data-stat-ring data-value="21.7" data-tone="yes">
-      <svg viewBox="0 0 160 160" role="img" aria-label="21.7 percent answered yes">
+    <figure class="stat-ring" data-stat-ring data-value="21.7" data-tone="yes">
+      <svg viewBox="0 0 160 160" role="img" aria-label="21.7% answered yes, n = 727">
         <circle class="stat-ring-track" cx="80" cy="80" r="62"></circle>
-        <circle class="stat-ring-progress" cx="80" cy="80" r="62"></circle>
-        <text class="stat-ring-value" x="80" y="86" text-anchor="middle">21.7%</text>
+        <circle class="stat-ring-progress" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="78.3" cx="80" cy="80" r="62"></circle>
+        <text class="stat-ring-value" x="80" y="94" text-anchor="middle">21.7%</text>
       </svg>
       <figcaption>answered yes</figcaption>
     </figure>
   </div>
-  <p class="stat-rings-n">n = 727</p>
   <div class="pain-split">
     <div class="pain-split-left reveal">
       <p class="pain-lead">When a speaker's digital presence and message pull in different directions, a planner moves on to someone whose topic is clear at a glance.</p>
@@ -696,11 +804,11 @@ a{color:inherit}
   <div class="layers-accordion">
     <div class="layer-slider"></div>
     <div class="layer-row" data-layer="1">
-      <div class="layer-collapsed">
+      <div class="layer-collapsed" role="button" tabindex="0" aria-expanded="false" aria-controls="layer-panel-1">
         <h3 class="layer-name">The Foundation</h3>
         <span class="layer-num">01</span>
       </div>
-      <div class="layer-expanded">
+      <div class="layer-expanded" id="layer-panel-1" inert>
         <div class="layer-expanded-inner">
           <p class="layer-subtitle">Strategy That Makes the Entire Brand Make Sense</p>
           <div class="layer-deliverable">
@@ -709,20 +817,20 @@ a{color:inherit}
             <p>Your complete business and marketing strategy, built before a single asset is designed, so your message, offers, audience, and growth plan work together as one.</p>
           </div>
           <div class="layer-subitems">
-            <div class="layer-subitem"><h4>Brand &amp; Offer Architecture</h4><p>Your expertise, offers, and vision in one clear system.</p></div>
-            <div class="layer-subitem"><h4>Ideal Client Psychology</h4><p>Get seen by the clients you actually want.</p></div>
-            <div class="layer-subitem"><h4>Competitive Positioning &amp; White Space</h4><p>Own a position competitors cannot copy.</p></div>
+            <div class="layer-subitem"><h4>Brand &amp; Offer Architecture</h4><p>Your expertise, offers, and vision in one clear ecosystem.</p></div>
+            <div class="layer-subitem"><h4>Ideal Client Psychology</h4><p>Pierce the noise and get seen by your ideal clientele.</p></div>
+            <div class="layer-subitem"><h4>Competitive Positioning &amp; White Space</h4><p>Own a position your competitors cannot authentically replicate.</p></div>
           </div>
-          <p class="layer-speaker-copy">Settle who you speak to, your avatar, and the talks you want to be booked for. Read more about <a href="https://www.fordivine.com/resources/brand-strategy-before-design">what a brand strategy includes before design</a>.</p>
+          <p class="layer-speaker-copy">Settle who you speak to, your avatar and the talks you want to be booked for. For founders stepping onto stages, it ties your business to the message you want to be known for. Read more about <a href="https://www.fordivine.com/resources/brand-strategy-before-design">what a brand strategy includes before design</a>.</p>
         </div>
       </div>
     </div>
     <div class="layer-row" data-layer="2">
-      <div class="layer-collapsed">
+      <div class="layer-collapsed" role="button" tabindex="0" aria-expanded="false" aria-controls="layer-panel-2">
         <h3 class="layer-name">The Presence</h3>
         <span class="layer-num">02</span>
       </div>
-      <div class="layer-expanded">
+      <div class="layer-expanded" id="layer-panel-2" inert>
         <div class="layer-expanded-inner">
           <p class="layer-subtitle">A visual Identity That Makes Your Brand Magnetic</p>
           <div class="layer-deliverable">
@@ -731,20 +839,20 @@ a{color:inherit}
             <p>Your complete visual identity system that is strategically designed to make the substance behind your work look premium without losing your unique essence.</p>
           </div>
           <div class="layer-subitems">
-            <div class="layer-subitem"><h4>Strategic Visual Identity</h4><p>Your essence, translated into visuals that earn trust.</p></div>
-            <div class="layer-subitem"><h4>Complete Brand Asset System</h4><p>One clear brand system instead of scattered assets.</p></div>
-            <div class="layer-subitem"><h4>Perceived Value Engineering</h4><p>A premium look that supports higher fees.</p></div>
+            <div class="layer-subitem"><h4>Strategic Visual Identity</h4><p>Your unique essence translated into visuals that command trust.</p></div>
+            <div class="layer-subitem"><h4>Complete Brand Asset System</h4><p>No more scattered and unclear branding that confuses people.</p></div>
+            <div class="layer-subitem"><h4>Perceived Value Engineering</h4><p>Open new doors of opportunity and get paid premium.</p></div>
           </div>
-          <p class="layer-speaker-copy">A consistent premium look helps planners read you as a professional speaker. See <a href="https://www.fordivine.com/resources/premium-visual-identity-for-women-led-consulting-businesses">premium visual identity</a>.</p>
+          <p class="layer-speaker-copy">A premium, consistent look helps you read as a professional speaker on your website, slides, social profiles and anything a planner receives. See <a href="https://www.fordivine.com/resources/premium-visual-identity-for-women-led-consulting-businesses">premium visual identity</a>.</p>
         </div>
       </div>
     </div>
     <div class="layer-row" data-layer="3">
-      <div class="layer-collapsed">
+      <div class="layer-collapsed" role="button" tabindex="0" aria-expanded="false" aria-controls="layer-panel-3">
         <h3 class="layer-name">The Activation</h3>
         <span class="layer-num">03</span>
       </div>
-      <div class="layer-expanded">
+      <div class="layer-expanded" id="layer-panel-3" inert>
         <div class="layer-expanded-inner">
           <p class="layer-subtitle">Content That Puts Your Brand Into Motion</p>
           <div class="layer-deliverable">
@@ -753,20 +861,20 @@ a{color:inherit}
             <p>Custom social content, captions, and a launch schedule to activate your new brand without leaving you to figure out what to post or how to launch it.</p>
           </div>
           <div class="layer-subitems">
-            <div class="layer-subitem"><h4>Conversion-Led Content Strategy</h4><p>Every piece of content serves a business goal.</p></div>
-            <div class="layer-subitem"><h4>Ready-to-Post Content Assets</h4><p>Ready-to-post assets, built for you.</p></div>
-            <div class="layer-subitem"><h4>Repeatable Content Frameworks</h4><p>Repeatable frameworks that stay consistent and human.</p></div>
+            <div class="layer-subitem"><h4>Conversion-Led Content Strategy</h4><p>Every piece of content has a purpose for your business goals.</p></div>
+            <div class="layer-subitem"><h4>Ready-to-Post Content Assets</h4><p>No more guessing what or how to post. We build it for you.</p></div>
+            <div class="layer-subitem"><h4>Repeatable Content Frameworks</h4><p>Consistency is everything. Without it turning into AI slop.</p></div>
           </div>
-          <p class="layer-speaker-copy">Content keeps your talks and point of view in front of planners between events.</p>
+          <p class="layer-speaker-copy">Content keeps your talks and point of view in front of event planners, podcast hosts and audiences between events, so the right people know your name when a bigger stage opens up.</p>
         </div>
       </div>
     </div>
     <div class="layer-row" data-layer="4">
-      <div class="layer-collapsed">
+      <div class="layer-collapsed" role="button" tabindex="0" aria-expanded="false" aria-controls="layer-panel-4">
         <h3 class="layer-name">The Engine</h3>
         <span class="layer-num">04</span>
       </div>
-      <div class="layer-expanded">
+      <div class="layer-expanded" id="layer-panel-4" inert>
         <div class="layer-expanded-inner">
           <p class="layer-subtitle">Infrastructure That Keeps Your Brand Working 24/7/365</p>
           <div class="layer-deliverable">
@@ -775,11 +883,11 @@ a{color:inherit}
             <p>A two-part brand engine built to attract opportunities externally and keep your entire brand organized and consistent internally.</p>
           </div>
           <div class="layer-subitems">
-            <div class="layer-subitem"><h4>Premium Digital HQ</h4><p>A website that positions you as the authority.</p></div>
-            <div class="layer-subitem"><h4>SEO &amp; AEO Visibility</h4><p>Visibility in Google and AI search.</p></div>
-            <div class="layer-subitem"><h4>Centralized Brand Vault</h4><p>Every brand asset and guideline in one place.</p></div>
+            <div class="layer-subitem"><h4>Premium Digital HQ</h4><p>A website that actually positions you as the authority.</p></div>
+            <div class="layer-subitem"><h4>SEO &amp; AEO Visibility</h4><p>No more being invisible from Google or AI searches.</p></div>
+            <div class="layer-subitem"><h4>Centralized Brand Vault</h4><p>Every brand asset with its own guidelines in one place.</p></div>
           </div>
-          <p class="layer-speaker-copy">Your Digital HQ shows planners your topics, proof, and a clear way to book you. Read more on <a href="https://www.fordivine.com/resources/personal-brand-website-vs-business-website">a personal brand website</a>, and see <a href="https://www.fordivine.com/personal-branding-services">what personal branding services include</a>.</p>
+          <p class="layer-speaker-copy">Your Digital HQ becomes a website that converts, showing planners your topics, proof and a clear way to book you, and it can include a speaking page. The Brand Vault keeps your finished assets, including your bio and speaker materials, with usage guidance. Read more on <a href="https://www.fordivine.com/resources/personal-brand-website-vs-business-website">a personal brand website</a>, and see <a href="https://www.fordivine.com/personal-branding-services">what personal branding services include</a> for the full scope.</p>
         </div>
       </div>
     </div>
@@ -822,17 +930,17 @@ a{color:inherit}
         </div>
         <div class="card-mini-zone prev" data-mini-prev></div>
         <div class="card-mini-zone next" data-mini-next></div>
-        <div class="card-mini-arrow prev" data-mini-arrow-prev>
+        <button class="card-mini-arrow prev" type="button" aria-label="Previous photo" data-mini-arrow-prev>
           <svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg>
-        </div>
-        <div class="card-mini-arrow next" data-mini-arrow-next>
+        </button>
+        <button class="card-mini-arrow next" type="button" aria-label="Next photo" data-mini-arrow-next>
           <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
-        </div>
+        </button>
         <div class="card-mini-dots"></div>
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <p class="video-review-quote">"This was THE BEST investment I made because it allowed me to successfully launch my own seminar and personal development business using my new brand plan and marketing strategy.<br><br>As of July 1st, I finally retired from my government role of 30+ years with peace of mind now stepping into my second act."</p>
+        <div class="video-review-quote"><p>"This was THE BEST investment I made because it allowed me to successfully launch my own seminar and personal development business using my new brand plan and marketing strategy.</p><p>As of July 1st, I finally retired from my government role of 30+ years with peace of mind now stepping into my second act."</p></div>
         <div class="video-review-author">Jessica Cross</div>
         <div class="video-review-role">Govt. Manager, Event Host, Speaker</div>
       </div>
@@ -844,34 +952,34 @@ a{color:inherit}
             <img src="/beth_portrait-400.webp" srcset="/beth_portrait-320.webp 320w, /beth_portrait-400.webp 400w" sizes="(max-width: 472px) calc(100vw - 104px), (max-width: 768px) 368px, (max-width: 1208px) calc((100vw - 208px) / 3), 334px" alt="Beth Clifford" loading="lazy" fetchpriority="low" decoding="async" width="400" height="571">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/beth_logo.webp" data-fd-lazy alt="Beth Clifford - Silver Logo" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/beth_logo.webp" alt="Beth Clifford - Silver Logo" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/beth_magazine.webp" data-fd-lazy alt="Beth Clifford - Magazine" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/beth_magazine.webp" alt="Beth Clifford - Magazine" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/beth_effect.webp" data-fd-lazy alt="Beth Clifford - The Beth Effect" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/beth_effect.webp" alt="Beth Clifford - The Beth Effect" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/beth_coffee.webp" data-fd-lazy alt="Beth Clifford - Coffee" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/beth_coffee.webp" alt="Beth Clifford - Coffee" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
         </div>
         <div class="card-mini-zone prev" data-mini-prev></div>
         <div class="card-mini-zone next" data-mini-next></div>
-        <div class="card-mini-arrow prev" data-mini-arrow-prev>
+        <button class="card-mini-arrow prev" type="button" aria-label="Previous photo" data-mini-arrow-prev>
           <svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg>
-        </div>
-        <div class="card-mini-arrow next" data-mini-arrow-next>
+        </button>
+        <button class="card-mini-arrow next" type="button" aria-label="Next photo" data-mini-arrow-next>
           <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
-        </div>
+        </button>
         <div class="card-mini-dots"></div>
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <p class="video-review-quote">"I avoided taking my personal brand seriously because I didn't want to look cheap and was so busy with my corporate job.<br><br>Everything they made helped me relaunch my podcast, publish my first book, and go all in with my consulting business.<br><br>Oh, and I left my job sooner than planned because of this!"</p>
+        <div class="video-review-quote"><p>"I avoided taking my personal brand seriously because I didn't want to look cheap and was so busy with my corporate job.</p><p>Everything they made helped me relaunch my podcast, publish my first book, and go all in with my consulting business.</p><p>Oh, and I left my job sooner than planned because of this!"</p></div>
+        <p class="proof-card-links"><a href="https://www.fordivine.com/crowned-stories/beth-clifford">Read Beth Clifford's story</a></p>
         <div class="video-review-author">Beth Clifford</div>
         <div class="video-review-role">Sales Consultant, Author, Podcast Host</div>
-        <p class="proof-card-links"><a href="https://www.fordivine.com/crowned-stories/beth-clifford">Read Beth Clifford's story</a></p>
       </div>
     </div>
 <div class="video-review-card reveal reveal-delay-2">
@@ -893,7 +1001,7 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <p class="video-review-quote">"I am now getting so many podcast and partnership inquiries in my inbox because the public now sees me as the expert authority in the Behavioral Services profession."</p>
+        <div class="video-review-quote concise"><p>"I am now getting so many podcast and partnership inquiries in my inbox because the public now sees me as the expert authority in the Behavioral Services profession."</p></div>
         <div class="video-review-author">Dr. Luiza Andakyan</div>
         <div class="video-review-role">Owner of Adamant Behavioral Services</div>
       </div>
@@ -978,17 +1086,17 @@ a{color:inherit}
         </div>
         <div class="card-mini-zone prev" data-mini-prev></div>
         <div class="card-mini-zone next" data-mini-next></div>
-        <div class="card-mini-arrow prev" data-mini-arrow-prev>
+        <button class="card-mini-arrow prev" type="button" aria-label="Previous photo" data-mini-arrow-prev>
           <svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg>
-        </div>
-        <div class="card-mini-arrow next" data-mini-arrow-next>
+        </button>
+        <button class="card-mini-arrow next" type="button" aria-label="Next photo" data-mini-arrow-next>
           <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
-        </div>
+        </button>
         <div class="card-mini-dots"></div>
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <p class="video-review-quote">"The Lord gave me visions on helping more women in other ways outside of Real Estate for quite some time but didn't know how to make it all come to life.<br><br>The team helped me birth multiple new company brands, a full strategy, and have it all be in one ecosystem."</p>
+        <div class="video-review-quote"><p>"The Lord gave me visions on helping more women in other ways outside of Real Estate for quite some time but didn't know how to make it all come to life.</p><p>The team helped me birth multiple new company brands, a full strategy, and have it all be in one ecosystem."</p></div>
         <div class="video-review-author">Amber Harvalias</div>
         <div class="video-review-role">Top Realtor, Pod Host, Founder of Becoming Her</div>
       </div>
@@ -1000,31 +1108,31 @@ a{color:inherit}
             <img src="/greta_bio-400.webp" srcset="/greta_bio-320.webp 320w, /greta_bio-400.webp 400w" sizes="(max-width: 472px) calc(100vw - 104px), (max-width: 768px) 368px, (max-width: 1208px) calc((100vw - 208px) / 3), 334px" alt="Greta Elena-Bosch" loading="lazy" fetchpriority="low" decoding="async" width="400" height="575">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/greta_sticker.webp" data-fd-lazy alt="Greta Elena - G Logo Circle" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/greta_sticker.webp" alt="Greta Elena - G Logo Circle" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/greta_poster.webp" data-fd-lazy alt="Greta Elena - Brand Poster" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/greta_poster.webp" alt="Greta Elena - Brand Poster" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/greta_soap.webp" data-fd-lazy alt="Greta Elena - Embossed Logo" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/greta_soap.webp" alt="Greta Elena - Embossed Logo" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
           <div class="card-mini-slide">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/greta_phone.webp" data-fd-lazy alt="Greta Elena - Phone Mockup" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
+            <img src="/greta_phone.webp" alt="Greta Elena - Phone Mockup" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
           </div>
         </div>
         <div class="card-mini-zone prev" data-mini-prev></div>
         <div class="card-mini-zone next" data-mini-next></div>
-        <div class="card-mini-arrow prev" data-mini-arrow-prev>
+        <button class="card-mini-arrow prev" type="button" aria-label="Previous photo" data-mini-arrow-prev>
           <svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg>
-        </div>
-        <div class="card-mini-arrow next" data-mini-arrow-next>
+        </button>
+        <button class="card-mini-arrow next" type="button" aria-label="Next photo" data-mini-arrow-next>
           <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
-        </div>
+        </button>
         <div class="card-mini-dots"></div>
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <p class="video-review-quote">"Forever I would hide on social media and not make content. I had major imposter syndrome and paralysis by analysis.<br><br>Seeing my brand ecosystem for the first time had me crying my head off (with happy tears!!)<br><br>And now my content is getting me brand partnerships and clients! 'La Pura Vida!'."</p>
+        <div class="video-review-quote"><p>"Forever I would hide on social media and not make content. I had major imposter syndrome and paralysis by analysis.</p><p>Seeing my brand ecosystem for the first time had me crying my head off (with happy tears!!)</p><p>And now my content is getting me brand partnerships and clients! 'La Pura Vida!'."</p></div>
         <div class="video-review-author">Greta Elena-Bosch</div>
         <div class="video-review-role">Wellness + Mental Health Advocate</div>
       </div>
@@ -1050,17 +1158,17 @@ a{color:inherit}
         </div>
         <div class="card-mini-zone prev" data-mini-prev></div>
         <div class="card-mini-zone next" data-mini-next></div>
-        <div class="card-mini-arrow prev" data-mini-arrow-prev>
+        <button class="card-mini-arrow prev" type="button" aria-label="Previous photo" data-mini-arrow-prev>
           <svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg>
-        </div>
-        <div class="card-mini-arrow next" data-mini-arrow-next>
+        </button>
+        <button class="card-mini-arrow next" type="button" aria-label="Next photo" data-mini-arrow-next>
           <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
-        </div>
+        </button>
         <div class="card-mini-dots"></div>
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <p class="video-review-quote">"I knew my reach and business growth was limited running a local medspa with no personal brand and I wanted to expand.<br><br>Having a full brand plan and clarity is life changing. I love educating and supporting women in the beauty world and I could have never done this on my own."</p>
+        <div class="video-review-quote"><p>"I knew my reach and business growth was limited running a local medspa with no personal brand and I wanted to expand.</p><p>Having a full brand plan and clarity is life changing. I love educating and supporting women in the beauty world and I could have never done this on my own."</p></div>
         <div class="video-review-author">Mary Elizabeth</div>
         <div class="video-review-role">MedSpa Owner, Beauty Educator</div>
       </div>
@@ -1188,7 +1296,7 @@ a{color:inherit}
     <div class="fd-scheduler-shell" id="iclosed-scheduler-shell" aria-live="polite">
       <div class="fd-scheduler-placeholder">Preparing your discovery calendar</div>
     </div>
-    <p class="booking-question-line">Got a question? Email <a href="mailto:Hello@fordivine.com?subject=I%20have%20a%20question!%20re%3A%20Discovery%20page&amp;body=Hi%20team!%0A%0AI%20have%20a%20question%20regarding..%20(insert%20your%20details%20here)" class="booking-question-link">Hello@fordivine.com</a></p>
+    <p class="booking-question-line">Got a question? Email <a href="mailto:Hello@fordivine.com" class="booking-question-link">Hello@fordivine.com</a></p>
   </div>
 </section>
 
@@ -1202,7 +1310,7 @@ a{color:inherit}
         <span>Who helps established speakers and experts become a Crowned Authority?</span>
         <span class="qa-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </div>
-      <div class="qa-body" id="qa-who-can-build" aria-hidden="true">
+      <div class="qa-body" inert id="qa-who-can-build" aria-hidden="true">
         <p>FORDIVINE helps established speakers and proven founders moving onto bigger stages become a Crowned Authority through The Signature Experience. The work runs through 4 Layers, The Foundation, The Presence, The Activation and The Engine.</p>
       </div>
     </div>
@@ -1211,7 +1319,7 @@ a{color:inherit}
         <span>What should a speaker's digital presence include so event planners understand your value quickly?</span>
         <span class="qa-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </div>
-      <div class="qa-body" id="qa-speaker-website" aria-hidden="true">
+      <div class="qa-body" inert id="qa-speaker-website" aria-hidden="true">
         <p>A speaker's digital presence, led by a Digital HQ website that converts, should show your talk topics, who you speak for, stage proof, a current bio and a clear booking path. In FORDIVINE's 2026 Personal Brand Authority Report, 21.7% of scored results recorded a yes to whether a stranger would understand their work within five seconds (n=727). Putting those elements up front helps an event planner evaluate your fit quickly.</p>
       </div>
     </div>
@@ -1220,7 +1328,7 @@ a{color:inherit}
         <span>How is a speaker brand different from a personal brand?</span>
         <span class="qa-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </div>
-      <div class="qa-body" id="qa-speaker-vs-personal" aria-hidden="true">
+      <div class="qa-body" inert id="qa-speaker-vs-personal" aria-hidden="true">
         <p>They are the same brand. A speaker brand is a personal brand shaped around how you want to be booked, and becoming a Crowned Authority means your message, presence, content and website show the same authority. The same strategy supports founders who also consult or run a company.</p>
       </div>
     </div>
@@ -1229,7 +1337,7 @@ a{color:inherit}
         <span>Why does a speaker need brand strategy as well as a website?</span>
         <span class="qa-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </div>
-      <div class="qa-body" id="qa-strategy-website" aria-hidden="true">
+      <div class="qa-body" inert id="qa-strategy-website" aria-hidden="true">
         <p>Brand strategy comes first in The Foundation, through the Crowned Authority Blueprint, because it decides the topic focus, audience and point of view that planners remember. In the <a href="https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf">2025 Edelman and LinkedIn B2B Thought Leadership Impact Report</a> (1,934 global business executives), 53% of B2B buyers agreed that high-quality thought leadership makes brand recognition matter much less. Settling your positioning first keeps your presence, content and website aligned.</p>
       </div>
     </div>
@@ -1238,7 +1346,7 @@ a{color:inherit}
         <span>Does FORDIVINE guarantee speaking bookings?</span>
         <span class="qa-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </div>
-      <div class="qa-body" id="qa-booking-guarantee" aria-hidden="true">
+      <div class="qa-body" inert id="qa-booking-guarantee" aria-hidden="true">
         <p>No. The work produces a clear brand and a website planners can use to understand you. FORDIVINE does not guarantee a speaking invitation, a client or a contract. What follows depends on how you use those assets, and on your offers and relationships.</p>
       </div>
     </div>
@@ -1247,7 +1355,7 @@ a{color:inherit}
         <span>When FORDIVINE Is Not the Right Fit</span>
         <span class="qa-toggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
       </div>
-      <div class="qa-body" id="qa-not-right-fit" aria-hidden="true">
+      <div class="qa-body" inert id="qa-not-right-fit" aria-hidden="true">
         <p>FORDIVINE suits women who already have established expertise, an operating business or proven professional platform, and a real reason to elevate their brand, whether you speak often or are stepping onto bigger stages. FORDIVINE delivers this as a done-for-you service. If you need help writing a keynote or improving your delivery on stage, a speaking coach is the right help.</p>
       </div>
     </div>
@@ -1293,7 +1401,7 @@ a{color:inherit}
       <a href="https://www.fordivine.com/discover#book">Inquire Now</a>
     </div>
   </div>
-  <p class="fd-footer-question-line">Got a question? Email <a href="mailto:Hello@fordivine.com?subject=I%20have%20a%20question!%20re%3A%20Discovery%20page&amp;body=Hi%20team!%0A%0AI%20have%20a%20question%20regarding..%20(insert%20your%20details%20here)" class="fd-footer-question-link">Hello@fordivine.com</a></p>
+  <p class="fd-footer-question-line">Got a question? Email <a href="mailto:Hello@fordivine.com?subject=I%20have%20a%20question!%20re%3A%20Discovery%20page&body=Hi%20team!%0A%0AI%20have%20a%20question%20regarding..%20(insert%20your%20details%20here)" class="fd-footer-question-link">Hello@fordivine.com</a></p>
   <div class="fd-footer-legal">
     <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
     <a href="/terms-of-use" target="_blank" rel="noopener">Terms of Service</a>
@@ -1308,12 +1416,14 @@ function toggleQA(header) {
   var toggle = header.querySelector('.qa-toggle');
   var wasOpen = body.classList.contains('open');
   document.querySelectorAll('.qa-body').forEach(function(b) {
+    b.inert = true;
     b.classList.remove('open');
     b.setAttribute('aria-hidden', 'true');
   });
   document.querySelectorAll('.qa-header').forEach(function(h) { h.setAttribute('aria-expanded', 'false'); });
   document.querySelectorAll('.qa-toggle').forEach(function(t) { t.style.transform = 'rotate(0deg)'; });
   if (!wasOpen) {
+    body.inert = false;
     body.classList.add('open');
     body.setAttribute('aria-hidden', 'false');
     header.setAttribute('aria-expanded', 'true');
@@ -1510,7 +1620,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     if (!slider || !row) return;
     var collapsedEl = row.querySelector('.layer-collapsed');
     slider.style.height = collapsedEl.offsetHeight + 'px';
-    slider.style.transform = 'translateY(' + collapsedEl.offsetTop + 'px)';
+    slider.style.transform = 'translateY(' + row.offsetTop + 'px)';
     slider.style.opacity = '1';
     lastActiveRow = row;
   }
@@ -1523,6 +1633,8 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     if (openState.get(row)) return;
     openState.set(row, true);
     row.classList.add('is-open');
+    row.querySelector('.layer-collapsed').setAttribute('aria-expanded','true');
+    row.querySelector('.layer-expanded').inert = false;
     var panel = row.querySelector('.layer-expanded');
     var inner = row.querySelector('.layer-expanded-inner');
     panel.style.height = inner.offsetHeight + 'px';
@@ -1532,6 +1644,8 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     if (!openState.get(row)) return;
     openState.set(row, false);
     row.classList.remove('is-open');
+    row.querySelector('.layer-collapsed').setAttribute('aria-expanded','false');
+    row.querySelector('.layer-expanded').inert = true;
     row.querySelector('.layer-expanded').style.height = '0px';
     var lastOpen = null;
     rows.forEach(function(r) { if (openState.get(r)) lastOpen = r; });
@@ -1560,13 +1674,31 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     openState.set(row, false);
     openObserver.observe(row);
     closeObserver.observe(row);
-    row.addEventListener('click', function(event) {
-      if (event.target.closest('a')) return;
+    var trigger = row.querySelector('.layer-collapsed');
+    trigger.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        trigger.click();
+      }
+    });
+    trigger.addEventListener('click', function() {
       clickLock = true;
       if (openState.get(row)) closeRow(row); else openRow(row);
       setTimeout(function() { clickLock = false; }, 700);
     });
   });
+  if ('ResizeObserver' in window) {
+    var panelObserver = new ResizeObserver(function(entries) {
+      entries.forEach(function(entry) {
+        var inner = entry.target;
+        if (openState.get(inner.closest('.layer-row'))) {
+          inner.parentNode.style.height = inner.offsetHeight + 'px';
+        }
+      });
+      if (lastActiveRow) updateSlider(lastActiveRow);
+    });
+    rows.forEach(function(row) { panelObserver.observe(row.querySelector('.layer-expanded-inner')); });
+  }
   var resizeTimer;
   window.addEventListener('resize', function() {
     clearTimeout(resizeTimer);
@@ -1604,28 +1736,34 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     });
   }
   function updateDots() {
-    dotsWrap.querySelectorAll('.carousel-dot').forEach(function(d, i) { d.classList.toggle('active', i === current); });
+    dotsWrap.querySelectorAll('.carousel-dot').forEach(function(d, i) { d.classList.toggle('active', i === current); d.setAttribute('aria-current',String(i === current)); });
   }
   function goTo(index, animate) {
     if (busy && animate !== false) return;
-    busy = true;
+    busy = animate !== false;
     current = ((index % total) + total) % total;
-    track.style.transition = animate === false ? 'none' : 'transform 0.55s cubic-bezier(0.16,1,0.3,1)';
+    track.style.transition = animate === false || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : 'transform 0.55s cubic-bezier(0.16,1,0.3,1)';
     track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    cards.forEach(function(card, i) { card.setAttribute('aria-hidden',String(i !== current)); });
+    viewport.style.height = cards[current].offsetHeight + 'px';
     updateDots();
-    setTimeout(function() { busy = false; }, 580);
+    if (busy) setTimeout(function() { busy = false; }, 580);
   }
   prevBtn.addEventListener('click', function() { goTo(current - 1); });
   nextBtn.addEventListener('click', function() { goTo(current + 1); });
-  let startX = 0, dragging = false;
-  viewport.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; dragging = true; }, { passive: true });
+  let startX = 0, startY = 0, dragging = false;
+  viewport.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; dragging = true; }, { passive: true });
   viewport.addEventListener('touchend', function(e) {
     if (!dragging) return;
     dragging = false;
     const diff = startX - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+    if (Math.abs(diff) > Math.abs(startY - e.changedTouches[0].clientY) && Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
   }, { passive: true });
   window.addEventListener('resize', function() { goTo(current, false); });
+  if ('ResizeObserver' in window) {
+    var storyObserver = new ResizeObserver(function(){ viewport.style.height = cards[current].offsetHeight + 'px'; });
+    cards.forEach(function(card){ storyObserver.observe(card); });
+  }
   buildDots();
   goTo(0, false);
 })();
@@ -1635,6 +1773,23 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     const dotsContainer = carousel.querySelector('.card-mini-dots');
     const slides = Array.from(track.querySelectorAll('.card-mini-slide'));
     const total = slides.length;
+    const name = carousel.parentElement.querySelector('.video-review-author').textContent;
+    carousel.setAttribute('role','group');
+    carousel.setAttribute('aria-label',name + ' photos');
+    // Decode adjacent slides before the user steps past the portrait.
+    function warm(index) {
+      var image = slides[(index + total) % total].querySelector('img');
+      image.loading = 'eager';
+      if (image.decode) image.decode().catch(function(){});
+    }
+    if ('IntersectionObserver' in window) {
+      var nearby = new IntersectionObserver(function(entries) {
+        if (!entries[0].isIntersecting) return;
+        nearby.disconnect();
+        warm(1); warm(total - 1);
+      }, { rootMargin: '400px' });
+      nearby.observe(carousel);
+    }
     let current = 0;
     let busy = false;
     slides.forEach(function(_, i) {
@@ -1645,24 +1800,26 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
       dotsContainer.appendChild(dot);
     });
     function updateDots() {
-      dotsContainer.querySelectorAll('.card-mini-dot').forEach(function(d, i) { d.classList.toggle('active', i === current); });
+      dotsContainer.querySelectorAll('.card-mini-dot').forEach(function(d, i) { d.classList.toggle('active', i === current); d.setAttribute('aria-current',String(i === current)); });
     }
     function goTo(index, animate) {
       if (busy && animate !== false) return;
-      busy = true;
+      busy = animate !== false;
       current = ((index % total) + total) % total;
-      track.style.transition = animate === false ? 'none' : 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+      if (animate !== false) { warm(current); warm(current + 1); warm(current - 1); }
+      slides.forEach(function(slide, i) { slide.setAttribute('aria-hidden', String(i !== current)); });
+      track.style.transition = animate === false || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
       track.style.transform = 'translateX(-' + (current * 100) + '%)';
       updateDots();
-      setTimeout(function() { busy = false; }, 480);
+      if (busy) setTimeout(function() { busy = false; }, 480);
     }
-    let startX = 0, dragging = false;
-    carousel.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; dragging = true; }, { passive: true });
+    let startX = 0, startY = 0, dragging = false;
+    carousel.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; dragging = true; }, { passive: true });
     carousel.addEventListener('touchend', function(e) {
       if (!dragging) return;
       dragging = false;
       var diff = startX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 30) goTo(diff > 0 ? current + 1 : current - 1);
+      if (Math.abs(diff) > Math.abs(startY - e.changedTouches[0].clientY) && Math.abs(diff) > 30) goTo(diff > 0 ? current + 1 : current - 1);
     }, { passive: true });
     var prevZone = carousel.querySelector('[data-mini-prev]');
     var nextZone = carousel.querySelector('[data-mini-next]');
@@ -1676,42 +1833,23 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
   });
 })();
 (function() {
-  var rings = Array.from(document.querySelectorAll('[data-stat-ring]'));
-  if (!rings.length) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var radius = 62;
-  var circumference = 2 * Math.PI * radius;
-  function setRing(ring, progress) {
-    var value = Number(ring.getAttribute('data-value'));
-    var circle = ring.querySelector('.stat-ring-progress');
-    var label = ring.querySelector('.stat-ring-value');
-    circle.style.strokeDasharray = String(circumference);
-    circle.style.strokeDashoffset = String(circumference * (1 - (value / 100) * progress));
-    label.textContent = (value * progress).toFixed(1) + '%';
-  }
-  rings.forEach(function(ring) { setRing(ring, reduce ? 1 : 0); });
-  if (reduce || !('IntersectionObserver' in window)) {
-    rings.forEach(function(ring) { setRing(ring, 1); });
-    return;
-  }
+  // Each arc is complete in the HTML, including when scripts or motion are disabled.
+  var rings = document.querySelectorAll('[data-stat-ring]');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var observer = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
-      if (!entry.isIntersecting) return;
+      if (entry.intersectionRatio < .35) return;
       var ring = entry.target;
       observer.unobserve(ring);
-      var start = null;
-      function tick(now) {
-        if (start === null) start = now;
-        var t = Math.min(1, (now - start) / 1150);
-        var eased = 1 - Math.pow(1 - t, 3);
-        setRing(ring, eased);
-        if (t < 1) requestAnimationFrame(tick);
-        else setRing(ring, 1);
-      }
-      requestAnimationFrame(tick);
+      ring.classList.add('is-playing');
+      ring.classList.remove('is-waiting');
     });
-  }, { threshold: 0.35 });
-  rings.forEach(function(ring) { observer.observe(ring); });
+  }, {threshold: .35});
+  rings.forEach(function(ring, i) {
+    ring.style.setProperty('--delay', (i * 150) + 'ms');
+    ring.classList.add('is-waiting');
+    observer.observe(ring);
+  });
 })();
 </script>
 
