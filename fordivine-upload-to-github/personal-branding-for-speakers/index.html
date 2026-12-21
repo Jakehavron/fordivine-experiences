@@ -652,8 +652,8 @@ a{color:inherit}
 #main .combined-stories-card{background:none;box-shadow:none;padding-block:14px}
 #main .video-testimonial-card{background:#f3f0ea;box-shadow:none}
 .fd-deferred-video-button::before{background:#26262652;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.card-mini-slide img{transition:transform .8s var(--curve)}
-.card-mini-carousel .card-mini-arrow{display:grid;place-items:center;opacity:1;width:36px;height:44px;padding:0;border-radius:20px;background:#15151450;color:white;backdrop-filter:blur(8px)}
+.card-mini-slide{overflow:hidden}.card-mini-slide img{transition:transform .8s var(--curve)}
+.card-mini-carousel .card-mini-arrow{pointer-events:auto;display:grid;place-items:center;opacity:1;width:36px;height:44px;padding:0;border-radius:20px;background:#15151450;color:white;backdrop-filter:blur(8px)}
 #main .card-mini-arrow:hover{background:#151514aa}
 .pain-band{padding:var(--pad) var(--side);text-align:left;background:linear-gradient(125deg,#242426,#303032);border-radius:32px 32px 0 0}
 .planner{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;max-width:var(--wide);margin:auto;align-items:center}
@@ -682,11 +682,11 @@ a{color:inherit}
 [data-layer="1"] .layer-art img{width:65%;margin-block:22px}
 [data-layer="2"] .layer-art{background:#171923}
 [data-layer="2"] .layer-art img{width:100%;height:100%;object-fit:cover;position:absolute}
-[data-layer="3"] .layer-art img{width:41%;max-height:345px;transform:translateY(-6%) rotate(-5deg)}
-[data-layer="3"] .layer-art img+img{transform:translateY(6%) rotate(5deg)}
+[data-layer="3"] .layer-art img{width:42%;height:80%;max-height:345px;position:absolute;top:7%;right:51%;object-position:right center;transform:rotate(-5deg)}
+[data-layer="3"] .layer-art img+img{transform:rotate(5deg);left:51%;right:auto;top:auto;bottom:7%;object-position:left center}
 [data-layer="4"] .layer-art{flex-direction:column;background:linear-gradient(150deg,#d8cbb6,#f7f3ee);gap:0}
-[data-layer="4"] .layer-art img{width:79%;margin-right:9%;border-radius:6px}
-[data-layer="4"] .layer-art img+img{margin:-3% 0 0 9%}
+[data-layer="4"] .layer-art img{width:72%;margin-right:10%;border-radius:6px}
+[data-layer="4"] .layer-art img+img{margin:-3% 0 0 10%}
 .layer-expanded-inner>.layer-subtitle{margin:0 0 28px;font-size:16px;color:var(--gold);letter-spacing:-.015em}
 .layer-deliverable{padding:0;border:0;background:none;margin:0 0 24px}
 .layer-deliverable p{font-size:16px;line-height:1.65}
@@ -725,7 +725,7 @@ a{color:inherit}
 .story-count{font:600 12px var(--body);color:#564733;letter-spacing:.08em}
 .story-controls .carousel-dots{display:flex;gap:0;margin:0;padding:0}
 .story-controls .carousel-dot,.story-controls .carousel-dot.active{height:44px;width:31px;background:none;display:grid;place-items:center;transform:none;border:none}
-.story-controls .carousel-dot::after{content:'';width:85%;height:3px;background:#c7beb1}
+.story-controls .carousel-dot::after{border-radius:1px;content:'';width:85%;height:3px;background:#c7beb1}
 .story-controls .carousel-dot.active::after{background:var(--bronze)}
 
 .process-band{padding:var(--pad) var(--side) 0;text-align:left}
@@ -752,7 +752,7 @@ a{color:inherit}
 .booking-section{padding:var(--pad) var(--side);scroll-margin-top:62px}
 .booking-embed{padding:0;border:0;box-shadow:none;max-width:var(--wide);display:grid;grid-template-columns:1fr 1.42fr;column-gap:7%;text-align:left}
 .booking-copy{align-self:end}
-.booking-founder{border-radius:50%;display:block;object-fit:cover;object-position:50% 12%;margin-bottom:32px}
+.booking-founder{width:96px;height:96px;border-radius:50%;display:block;object-fit:cover;object-position:50% 12%;margin-bottom:32px}
 .booking-embed h3{font-size:clamp(36px,4.2vw,54px);letter-spacing:-.052em;line-height:1.06;text-wrap:balance;margin:0 0 25px}
 .booking-embed .booking-intro-copy,.booking-embed .booking-question-line{text-align:left;line-height:1.65;font-size:16px;max-width:43ch;margin:0;color:#494949}
 .booking-embed .booking-question-line{font-size:14px;margin-top:24px}
@@ -774,7 +774,7 @@ a{color:inherit}
 .qa-body,.qa-body.open{padding:0;background:none}
 .qa-body p{font-size:16px;line-height:1.68;padding-bottom:12px}
 .qa-body a{overflow-wrap:anywhere}
-.qa-toggle{display:grid;place-items:center;background:none;flex:none;color:#836434;width:24px;height:24px;border:0}
+.qa-toggle{opacity:1;display:grid;place-items:center;background:none;flex:none;color:#836434;width:24px;height:24px;border:0}
 .qa-toggle svg{display:none}
 .qa-toggle::before,.qa-toggle::after{content:'';grid-area:1/1;width:18px;height:1.6px;background:currentColor}
 .qa-toggle::after{transform:rotate(90deg);transition:scale .2s}
@@ -877,8 +877,8 @@ body:has(.work-viewer[open]){overflow:hidden}
  .layer-art img{max-height:90%}
  [data-layer="1"] .layer-art img{width:auto;height:88%;margin:0}
  [data-layer="2"] .layer-art img{max-height:100%}
- [data-layer="3"] .layer-art img{max-height:84%;width:auto}
- [data-layer="4"] .layer-art img{width:66%}
+ [data-layer="3"] .layer-art img{height:80%}
+ [data-layer="4"] .layer-art img{width:61%}
  .layer-subitems{grid-template-columns:1fr;margin:0;row-gap:22px}
  .layer-expanded-inner .layer-subtitle{margin-bottom:22px;font-size:15px}
  .layer-subitem{padding-top:16px}.layer-deliverable p,.layer-subitem p,.layer-expanded-inner>.layer-speaker-copy{font-size:15px}
@@ -917,6 +917,26 @@ body:has(.work-viewer[open]){overflow:hidden}
 }
 
 .work-viewer button[hidden]{display:none}
+
+@media(min-width:981px){
+ #main .social-proof-card .video-review-quote.concise{font-size:17px;line-height:1.65}
+ #main .combined-stories-card .video-review-card:first-child .video-review-quote{font-size:16px}
+ #main .combined-stories-card .video-review-quote.concise .outcome{font-size:clamp(18px,1.49vw,21px);line-height:1.52;letter-spacing:-.02em}
+ #main .video-reviews-grid .video-review-card:has(.video-review-quote p:nth-child(3)) .video-review-quote{font-size:14.5px}
+}
+.emily-note-content::before{font-size:107px;top:-23px;left:0;color:#e8dfc88a}
+.emily-note-content .emily-note-label{padding-left:52px;min-height:22px}
+#main .pillars-cta .micro-testimonial-author{color:#635b53}
+#main .quick-book{scroll-margin-bottom:84px}
+@media(max-width:768px){
+ #main :is(a,button,[role=button]){scroll-margin-bottom:82px}
+ .layer-art .gallery-open{top:9px;right:9px;width:38px;height:38px}
+}
+@media(min-width:981px){
+ .hero{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr)}
+ .hero h1{font-size:min(4.76vw,61px)}
+ .hero .hero-visual{width:100%}
+}
 
 </style>
 </head>
@@ -1724,7 +1744,7 @@ body:has(.work-viewer[open]){overflow:hidden}
 <a class="quick-book" href="#book" data-cta-label="Mobile discovery" hidden>Schedule Discovery Call</a>
 <dialog class="work-viewer" aria-label="Client work">
   <form method="dialog"><button type="submit" aria-label="Close gallery" autofocus>×</button></form>
-  <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+  <figure><figcaption aria-live="polite"></figcaption></figure>
   <button class="back" type="button" aria-label="Previous image">←</button>
   <button class="forward" type="button" aria-label="Next image">→</button>
 </dialog>
@@ -2268,8 +2288,17 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
   document.addEventListener('pause',update,true);
   update();
 
+  const stories = root.querySelector('.carousel-viewport');
+  if ('IntersectionObserver' in window && stories) {
+    const preload = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      preload.disconnect();
+      stories.querySelectorAll('img').forEach(image => {image.loading='eager'});
+    },{rootMargin:'500px 0px'});
+    preload.observe(stories);
+  }
   if (!dialog.showModal) return;
-  const photo = dialog.querySelector('img');
+  const photo = new Image();
   const status = dialog.querySelector('figcaption');
   const arrows = dialog.querySelectorAll('.back,.forward');
   let items = [], index = 0, origin;
@@ -2277,6 +2306,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     index = (n + items.length) % items.length;
     const image = items[index];
     photo.src = image.currentSrc || image.src;
+    if (!photo.isConnected) status.before(photo);
     photo.alt = image.alt;
     status.textContent = (items.length > 1 ? (index + 1) + ' / ' + items.length + '   ·   ' : '') + image.alt;
   }
@@ -2323,7 +2353,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     start=null;
   },{passive:true});
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-  dialog.addEventListener('close',()=>{origin?.focus({preventScroll:true});update()});
+  dialog.addEventListener('close',()=>{photo.remove();origin?.focus({preventScroll:true});update()});
 })();
 </script>
 </body>
