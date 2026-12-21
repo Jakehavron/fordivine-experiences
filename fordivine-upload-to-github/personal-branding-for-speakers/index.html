@@ -939,7 +939,7 @@ body:has(.work-viewer[open]){overflow:hidden}
       <div class="card-mini-carousel" data-mini-carousel>
         <div class="card-mini-track">
           <div class="card-mini-slide">
-            <img src="/melanie_portrait-400.webp" alt="Melanie Mitro" loading="lazy" fetchpriority="low" decoding="async" width="400" height="479">
+            <img src="/melanie_portrait-400.webp" alt="Melanie Mitro" loading="lazy" fetchpriority="auto" decoding="async" width="400" height="479">
           </div>
           <div class="card-mini-slide">
             <img src="/melanie_paper_logo.webp" alt="Melanie Mitro - Grey Paper Logo" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
@@ -975,7 +975,7 @@ body:has(.work-viewer[open]){overflow:hidden}
       <div class="card-mini-carousel" data-mini-carousel>
         <div class="card-mini-track">
           <div class="card-mini-slide">
-            <img src="/greta_bio-400.webp" srcset="/greta_bio-320.webp 320w, /greta_bio-400.webp 400w" sizes="(max-width: 472px) calc(100vw - 104px), (max-width: 768px) 368px, (max-width: 1208px) calc((100vw - 208px) / 3), 334px" alt="Greta Elena-Bosch" loading="lazy" fetchpriority="low" decoding="async" width="400" height="575">
+            <img src="/greta_bio-400.webp" srcset="/greta_bio-320.webp 320w, /greta_bio-400.webp 400w" sizes="(max-width: 472px) calc(100vw - 104px), (max-width: 768px) 368px, (max-width: 1208px) calc((100vw - 208px) / 3), 334px" alt="Greta Elena-Bosch" loading="lazy" fetchpriority="auto" decoding="async" width="400" height="575">
           </div>
           <div class="card-mini-slide">
             <img src="/greta_sticker.webp" alt="Greta Elena - G Logo Circle" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
@@ -1011,7 +1011,7 @@ body:has(.work-viewer[open]){overflow:hidden}
       <div class="card-mini-carousel" data-mini-carousel>
         <div class="card-mini-track">
           <div class="card-mini-slide">
-            <img src="/beth_portrait-400.webp" srcset="/beth_portrait-320.webp 320w, /beth_portrait-400.webp 400w" sizes="(max-width: 472px) calc(100vw - 104px), (max-width: 768px) 368px, (max-width: 1208px) calc((100vw - 208px) / 3), 334px" alt="Beth Clifford" loading="lazy" fetchpriority="low" decoding="async" width="400" height="571">
+            <img src="/beth_portrait-400.webp" srcset="/beth_portrait-320.webp 320w, /beth_portrait-400.webp 400w" sizes="(max-width: 472px) calc(100vw - 104px), (max-width: 768px) 368px, (max-width: 1208px) calc((100vw - 208px) / 3), 334px" alt="Beth Clifford" loading="lazy" fetchpriority="auto" decoding="async" width="400" height="571">
           </div>
           <div class="card-mini-slide">
             <img src="/beth_logo.webp" alt="Beth Clifford - Silver Logo" loading="lazy" fetchpriority="low" decoding="async" width="400" height="500">
@@ -1345,7 +1345,7 @@ body:has(.work-viewer[open]){overflow:hidden}
       <div class="card-mini-carousel" data-mini-carousel>
         <div class="card-mini-track">
           <div class="card-mini-slide">
-            <img src="/amber_portrait.webp" alt="Amber Harvalias" loading="lazy" decoding="async" width="400" height="500">
+            <img src="/amber_portrait.webp" alt="Amber Harvalias" loading="lazy" fetchpriority="auto" decoding="async" width="400" height="500">
           </div>
           <div class="card-mini-slide">
             <img src="/amber_logo.webp" alt="Amber Harvalias - Gold Logo" loading="lazy" decoding="async" width="400" height="500">
@@ -1384,7 +1384,7 @@ body:has(.work-viewer[open]){overflow:hidden}
       <div class="card-mini-carousel" data-mini-carousel>
         <div class="card-mini-track">
           <div class="card-mini-slide">
-            <img src="/jessica_portrait.webp" alt="Jessica Cross - Portrait" loading="lazy" decoding="async" width="800" height="1200">
+            <img src="/jessica_portrait.webp" alt="Jessica Cross - Portrait" loading="lazy" fetchpriority="auto" decoding="async" width="800" height="1200">
           </div>
           <div class="card-mini-slide">
             <img src="/jessica_poster.webp" alt="Jessica Cross - Brand Poster" loading="lazy" decoding="async" width="400" height="500">
@@ -1420,7 +1420,7 @@ body:has(.work-viewer[open]){overflow:hidden}
       <div class="card-mini-carousel" data-mini-carousel>
         <div class="card-mini-track">
           <div class="card-mini-slide">
-            <img src="/mary_portrait.webp" alt="Mary Elizabeth" loading="lazy" decoding="async" width="400" height="500">
+            <img src="/mary_portrait.webp" alt="Mary Elizabeth" loading="lazy" fetchpriority="auto" decoding="async" width="400" height="500">
           </div>
           <div class="card-mini-slide">
             <img src="/mary_bag.webp" alt="Mary Elizabeth - Grey Bag" loading="lazy" decoding="async" width="400" height="500">
@@ -1528,8 +1528,8 @@ body:has(.work-viewer[open]){overflow:hidden}
     <button class="carousel-arrow next" id="carouselNext" aria-label="Next">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
     </button>
-    <div class="story-controls"><span class="story-count" aria-live="polite" aria-atomic="true"></span><div class="carousel-dots" id="carouselDots"></div></div>
   </div>
+  <div class="story-controls"><span class="story-count" aria-live="polite" aria-atomic="true"></span><div class="carousel-dots" id="carouselDots"></div></div>
 
   
   </div>
@@ -2116,8 +2116,12 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
       var nearby = new IntersectionObserver(function(entries) {
         if (!entries[0].isIntersecting) return;
         nearby.disconnect();
-        warm(1); warm(total - 1);
-      }, { rootMargin: '400px' });
+        warm(0);
+        const first = slides[0].querySelector('img');
+        const adjacent = () => { warm(1); warm(total - 1); };
+        if (first.complete) adjacent();
+        else first.addEventListener('load', adjacent, {once:true});
+      }, { rootMargin: '1100px 0px' });
       nearby.observe(carousel);
     }
     let current = 0;
