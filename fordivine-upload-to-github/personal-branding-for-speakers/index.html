@@ -41,6 +41,7 @@ body{font-family:var(--body);font-weight:400;color:var(--white);background:var(-
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .skip-link{position:fixed;left:16px;top:-80px;z-index:10003;padding:12px 18px;background:var(--white);color:var(--text-dark)}
+.skip-link:not(:focus){clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .skip-link:focus{top:16px}
 :focus-visible{outline:2px solid var(--bone);outline-offset:4px}
 .wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
@@ -170,7 +171,6 @@ a{color:inherit}
 .layer-row[data-layer="4"]{background:#e0d8cd}
 .layer-row{border-bottom:1px solid rgba(139,122,98,.12);cursor:pointer;position:relative;overflow:hidden}
 .layer-row:last-child{border-bottom:none}
-.layer-slider{position:absolute;top:0;left:0;right:0;height:0;background:rgba(255,255,255,.45);pointer-events:none;z-index:1;transition:transform .5s cubic-bezier(.32,.72,0,1),height .5s cubic-bezier(.32,.72,0,1)}
 .layer-collapsed{display:flex;align-items:center;justify-content:space-between;padding:40px 48px;position:relative;z-index:2}
 .layer-name{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,56px);color:var(--text-dark);letter-spacing:-.02em}
 .layer-collapsed .layer-num{font-family:"Bebas Neue","Arial Narrow",Impact,sans-serif;font-weight:400;font-size:clamp(90px,12vw,160px);color:#1a1a1a;line-height:.75;letter-spacing:-.02em;position:relative;top:.22em;margin-bottom:-.22em;transition:top .5s cubic-bezier(.32,.72,0,1),margin-bottom .5s cubic-bezier(.32,.72,0,1)}
@@ -381,6 +381,14 @@ a{color:inherit}
 @media (max-width:980px){.hero .micro-testimonial{order:6;margin-top:24px;align-items:center;text-align:center}.video-reviews-grid{grid-template-columns:1fr;max-width:400px}}
 @media (max-width:768px){.layers-subtitle-desktop{display:none}.layers-subtitle-mobile{display:block}.social-proof-section,.combined-stories-section,.video-testimonial-section{padding:48px 12px 64px}.social-proof-card,.combined-stories-card,.video-testimonial-card{padding:80px 24px;border-radius:24px}.video-reviews-grid{grid-template-columns:1fr;gap:20px;max-width:400px}.pillars-cta{padding:48px 24px 80px}.layer-subitems{grid-template-columns:1fr;column-gap:0;row-gap:28px}.stat-rings{grid-template-columns:1fr;gap:32px;max-width:320px}.stat-ring svg{width:min(200px,100%)}.layer-expanded-inner>.layer-speaker-copy{margin-top:24px;padding-top:24px}}
 @media (max-width:480px){.pillars-cta{padding:40px 16px 64px}.layer-subitems{row-gap:26px}.layer-subitem h4{font-size:15px;line-height:1.45}.layer-subitem p{font-size:13.5px;line-height:1.7}.layer-subtitle{font-size:15px;margin-bottom:24px}.layer-expanded-inner>.layer-speaker-copy{font-size:13.5px;line-height:1.6}}
+.hero h1 span{white-space:nowrap}
+.hero h1{text-wrap:balance}
+.pain-band h2{text-wrap:balance}
+.fd-scheduler-shell.is-unavailable{min-height:0;padding:22px 0 18px}
+.fd-scheduler-shell.is-unavailable .cta-btn{padding-inline:24px}
+.booking-question-link{color:#6d5a3a}
+.layer-row.is-open .layer-collapsed{background:rgba(255,255,255,.38)}
+.layer-collapsed{transition:background .5s ease}
 /* Keep the Discover media frame independent of the quote length. */
 .video-review-card-media,.card-mini-carousel{flex:none;min-width:0}
 .video-review-card,.card-mini-slide,.carousel-card{min-width:0}
@@ -410,6 +418,12 @@ a{color:inherit}
 @media(min-width:981px){
   .video-review-card-body .video-review-quote.concise{font-size:16px;line-height:1.72}
   .video-review-quote.concise p+p{margin-top:16px}
+  .combined-stories-section .video-review-card:first-child .video-review-quote{font-size:15px;line-height:1.72}
+  .combined-stories-section .video-review-card:last-child .video-review-quote{font-size:19px;line-height:1.7}
+  .video-testimonial-section .video-review-card:not(:nth-child(2)) .video-review-quote{font-size:14.5px;line-height:1.68}
+  .social-proof-section .video-review-card:first-child .video-review-quote{font-size:17px}
+  .video-review-card-body .proof-card-links{margin-top:auto;padding-top:8px}
+  .video-review-card-body .proof-card-links+.video-review-author{margin-top:0}
 }
 @media(max-width:980px){
   .video-review-card-body .video-review-quote{font-size:15px}
@@ -422,10 +436,14 @@ a{color:inherit}
   .layer-deliverable{padding:22px 20px;margin-bottom:28px}
   .layer-speaker-copy{font-size:14px}
   .stat-ring figcaption{margin-top:8px}
-  .hero h1{font-size:clamp(26px,7.65vw,42px);text-wrap:balance}
+  .hero h1{font-size:clamp(26px,7.45vw,42px);text-wrap:balance;max-width:13em}
+  .hero-copy,.hero-offer{font-size:15px;line-height:1.6}
+  .hero-visual{margin-top:26px}
+  .hero .micro-testimonial{padding-inline:8px}
+  .hero{padding-bottom:52px}
 }
 @media(prefers-reduced-motion:reduce){
-  .layer-expanded,.layer-slider,.layer-collapsed .layer-num,.qa-body,.carousel-viewport{transition:none}
+  .layer-expanded,.layer-collapsed .layer-num,.qa-body,.carousel-viewport{transition:none}
   .carousel-shimmer::after{animation:none}
 }
 </style>
@@ -605,7 +623,7 @@ a{color:inherit}
   <canvas id="hero-beams-canvas" aria-hidden="true"></canvas>
   <div class="wrap hero">
     <div class="hero-copy-block">
-      <h1 class="reveal reveal-delay-1">Personal Branding for Established Speakers</h1>
+      <h1 class="reveal reveal-delay-1">Personal Branding <span>for Established</span> Speakers</h1>
       <p class="hero-copy reveal reveal-delay-2">Personal branding for speakers that helps active speakers and proven founders become a Crowned Authority.</p>
       <p class="hero-offer reveal reveal-delay-2">FORDIVINE takes established speakers and proven experts through <strong>The Signature Experience</strong> to become a Crowned Authority.</p>
       <a href="#book" class="cta-btn on-dark reveal reveal-delay-2" data-cta-label="Hero CTA">Schedule Discovery Call</a>
@@ -802,7 +820,6 @@ a{color:inherit}
     </p>
   </div>
   <div class="layers-accordion">
-    <div class="layer-slider"></div>
     <div class="layer-row" data-layer="1">
       <div class="layer-collapsed" role="button" tabindex="0" aria-expanded="false" aria-controls="layer-panel-1">
         <h3 class="layer-name">The Foundation</h3>
@@ -1411,6 +1428,50 @@ a{color:inherit}
 <script defer src="/shared/glass-navigation.js?v=1" integrity="sha256-wRuTO8pgpx7mqxY7M+mcb2PLodP61FP1ihh0Rn9ITM0="></script>
 <script src="/shared/footer-year.js" defer></script>
 <script>
+// Preserve the shared scheduler. If its script fails, keep the same event reachable.
+(function() {
+  var shell = document.getElementById('iclosed-scheduler-shell');
+  function bookingFallback() {
+    var widget = shell.querySelector('.iclosed-widget');
+    if (!widget || widget.querySelector('iframe') || widget.childElementCount) return;
+    var link = document.createElement('a');
+    link.href = 'mailto:Hello@fordivine.com?subject=Discovery%20Call%20Request';
+    link.setAttribute('aria-label', 'Schedule a Discovery Call by email');
+    link.className = 'cta-btn';
+    link.innerHTML = '<svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" style="vertical-align:middle;margin-right:8px"><rect x="1" y="1" width="16" height="12" rx="2"/><path d="M2 2l7 6 7-6"/></svg>Schedule a Discovery Call';
+    shell.classList.add('is-unavailable');
+    shell.replaceChildren(link);
+  }
+  window.addEventListener('error', function(event) {
+    if (event.target instanceof HTMLScriptElement && event.target.hasAttribute('data-iclosed-widget')) bookingFallback();
+  }, true);
+  var observer = new MutationObserver(function() {
+    if (!shell.querySelector('.iclosed-widget')) return;
+    observer.disconnect();
+    setTimeout(bookingFallback, 10000);
+  });
+  observer.observe(shell, {childList:true});
+})();
+
+// The shared click loader first displays a muted preview. Carry that first
+// user click through to the player's own Play control once it becomes ready.
+document.querySelectorAll('.fd-deferred-video').forEach(function(host) {
+  host.addEventListener('click',function(event) {
+    if (!event.target.closest('.fd-deferred-video-button')) return;
+    var observe = new MutationObserver(function() {
+      var play = host.querySelector('button[aria-label="Play"], [role="button"][aria-label="Play"]');
+      if (!play || !host.querySelector('video')) return;
+      observe.disconnect();
+      requestAnimationFrame(function() {
+        if (Array.from(host.querySelectorAll('video')).some(function(v){return !v.paused && !v.muted;})) return;
+        if (play.isConnected) play.click();
+      });
+    });
+    observe.observe(host,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-label']});
+    setTimeout(function(){observe.disconnect();},12000);
+  },true);
+});
+
 function toggleQA(header) {
   var body = header.nextElementSibling;
   var toggle = header.querySelector('.qa-toggle');
@@ -1611,24 +1672,10 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
 })();
 (function() {
   var rows = document.querySelectorAll('.layer-row');
-  var slider = document.querySelector('.layer-slider');
+
   if (!rows.length) return;
   var openState = new Map();
   var clickLock = false;
-  var lastActiveRow = null;
-  function updateSlider(row) {
-    if (!slider || !row) return;
-    var collapsedEl = row.querySelector('.layer-collapsed');
-    slider.style.height = collapsedEl.offsetHeight + 'px';
-    slider.style.transform = 'translateY(' + row.offsetTop + 'px)';
-    slider.style.opacity = '1';
-    lastActiveRow = row;
-  }
-  function hideSlider() {
-    if (!slider) return;
-    slider.style.opacity = '0';
-    lastActiveRow = null;
-  }
   function openRow(row) {
     if (openState.get(row)) return;
     openState.set(row, true);
@@ -1638,7 +1685,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     var panel = row.querySelector('.layer-expanded');
     var inner = row.querySelector('.layer-expanded-inner');
     panel.style.height = inner.offsetHeight + 'px';
-    updateSlider(row);
+
   }
   function closeRow(row) {
     if (!openState.get(row)) return;
@@ -1647,9 +1694,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     row.querySelector('.layer-collapsed').setAttribute('aria-expanded','false');
     row.querySelector('.layer-expanded').inert = true;
     row.querySelector('.layer-expanded').style.height = '0px';
-    var lastOpen = null;
-    rows.forEach(function(r) { if (openState.get(r)) lastOpen = r; });
-    if (lastOpen) updateSlider(lastOpen); else hideSlider();
+
   }
   var openObserver = new IntersectionObserver(function(entries) {
     if (clickLock) return;
@@ -1695,7 +1740,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
           inner.parentNode.style.height = inner.offsetHeight + 'px';
         }
       });
-      if (lastActiveRow) updateSlider(lastActiveRow);
+
     });
     rows.forEach(function(row) { panelObserver.observe(row.querySelector('.layer-expanded-inner')); });
   }
@@ -1708,7 +1753,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
           row.querySelector('.layer-expanded').style.height = row.querySelector('.layer-expanded-inner').offsetHeight + 'px';
         }
       });
-      if (lastActiveRow && openState.get(lastActiveRow)) updateSlider(lastActiveRow);
+
     }, 150);
   });
 })();
