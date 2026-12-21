@@ -613,17 +613,324 @@ a{color:inherit}
   ]
 }
 </script>
+<style id="speakers-editorial">
+/* Speakers: editorial layout, isolated from the shared navigation and footer. */
+#main{--ink:#242426;--bronze:#80663e;--rule:#d9d3ca;--fine:rgba(232,223,200,.25);--wide:1120px;--side:clamp(20px,5vw,78px);--pad:clamp(56px,7vw,105px);--curve:cubic-bezier(.16,1,.3,1);--heading:clamp(32px,4.2vw,58px)}
+#main :is(h1,h2,h3,p,strong,span,b){font-style:normal}
+#main :is(button,a,[role=button]):focus-visible{outline:3px solid #957342;outline-offset:3px;box-shadow:0 0 0 3px white}
+.reading-progress{position:fixed;inset:0 0 auto;z-index:9999;height:3px;background:linear-gradient(90deg,#aa8b58,#e8dfc8);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.hero h1{font-size:min(4.83vw,62px);letter-spacing:-.052em;line-height:1.025}
+.hero h1 span{display:block}
+.hero h1 b{color:var(--gold);font-weight:inherit}
+.hero .micro-testimonial{border-left:2px solid var(--bone);padding-left:16px;margin-top:32px}
+#main .micro-testimonial-text{font:450 15px/1.6 var(--body);letter-spacing:0;text-wrap:pretty}
+#main .micro-testimonial-author{font:650 11px/1.5 var(--body);letter-spacing:.09em}
+.hero-visual picture{display:block}
+.hero-visual img{display:block}
+.trust-bar{padding:36px 0 44px}.trust-bar,.client-logos-bar{isolation:isolate}
+.trust-bar::after,.client-logos-bar::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--charcoal),transparent 12%,transparent 88%,var(--charcoal))}
+.logo-carousel-track{animation-duration:40s}.logo-carousel-track img{opacity:.64}
+.client-logo-track{animation-duration:55s}
+.answer-band{background:#f5f2ed;color:var(--ink);text-align:left;padding:var(--pad) var(--side)}
+.answer-inner{max-width:var(--wide);display:grid;grid-template-columns:1.05fr 1fr;gap:24px 7%}
+.answer-band h2{color:var(--bronze);font:700 12px/1.4 var(--display);letter-spacing:.13em;text-transform:uppercase;margin:0}
+.answer-band .definition{display:contents}
+.def-title{grid-area:2/1;color:var(--ink);font-size:clamp(33px,3.45vw,48px);letter-spacing:-.05em;line-height:1.08;font-weight:650;text-wrap:balance}
+.def-title strong{display:block;color:var(--bronze);font-weight:inherit}
+.def-lines{grid-area:1/2/3/3;counter-reset:part;color:var(--ink);align-self:center}
+.def-lines span:first-child{font:500 16px/1.4 var(--body);color:#645d54;display:block;padding-bottom:14px}
+.def-lines span+span{display:grid;grid-template-columns:46px 1fr;border-top:1px solid #cfc3b1;padding:19px 0;font-size:clamp(18px,1.65vw,22px);line-height:1.32;font-weight:600;letter-spacing:-.025em}
+.def-lines span+span::before{counter-increment:part;content:counter(part,decimal-leading-zero);font:400 27px/1 'Bebas Neue',sans-serif;color:var(--bronze)}
+.def-end,.answer-band .def-credit{border-top:1px solid var(--rule);margin:8px 0 0;padding:26px 0 0;font-size:16px;line-height:1.75;color:#444;max-width:none}
+.answer-band .def-credit{color:#645d54}
+.social-proof-section,.combined-stories-section,.video-testimonial-section{padding:clamp(38px,5vw,78px) 2.6vw}
+#main .video-review-card{box-shadow:0 6px 22px #27201618,0 2px 5px #27201610;transition:transform .45s var(--curve),box-shadow .45s}
+#main .video-review-card-body .video-review-quote{font-size:15px;line-height:1.62;font-weight:400;color:#454345}
+#main .video-review-quote .outcome{font-weight:650;letter-spacing:-.015em;color:#1d1c1b;font-size:1.07em;line-height:1.48}
+#main .video-review-card-body .review-stars{color:var(--bronze)}
+#main .video-review-author{font-size:14px}
+#main .combined-stories-card{background:none;box-shadow:none;padding-block:14px}
+#main .video-testimonial-card{background:#f3f0ea;box-shadow:none}
+.fd-deferred-video-button::before{background:#26262652;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card-mini-slide img{transition:transform .8s var(--curve)}
+.card-mini-carousel .card-mini-arrow{display:grid;place-items:center;opacity:1;width:36px;height:44px;padding:0;border-radius:20px;background:#15151450;color:white;backdrop-filter:blur(8px)}
+#main .card-mini-arrow:hover{background:#151514aa}
+.pain-band{padding:var(--pad) var(--side);text-align:left;background:linear-gradient(125deg,#242426,#303032);border-radius:32px 32px 0 0}
+.planner{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;max-width:var(--wide);margin:auto;align-items:center}
+.planner .pain-label{color:var(--gold);line-height:1.6;letter-spacing:.1em}
+.planner h2{font-size:clamp(28px,3.15vw,45px);line-height:1.1;letter-spacing:-.044em;margin:0 0 22px}
+.planner .lead{margin:0;max-width:48ch}
+.planner-art{position:relative;aspect-ratio:1.27}
+.planner-art img{width:86%;height:auto;position:absolute;right:0;top:0;box-shadow:0 14px 34px #0005;border-radius:10px;border:1px solid #ffffff33}
+.planner-art img+img{width:72%;top:auto;bottom:0;left:0}
+.planner-art img:hover{z-index:2}
+.pain-band .stat-rings{max-width:var(--wide);grid-template-columns:1.22fr 1fr .88fr;gap:24px;padding:40px 0;margin:52px auto 0;border-block:1px solid var(--fine)}
+.stat-ring{display:flex;align-items:center;gap:12px;text-align:left}
+.stat-ring svg{flex:none;width:clamp(106px,10.5vw,145px)}
+.stat-ring figcaption{margin:0;text-wrap:pretty;max-width:26ch;font-size:15px}
+.stat-ring:last-child figcaption{font-weight:700;color:var(--gold)}
+.stat-ring:last-child svg{filter:drop-shadow(0 0 16px #deba6e33)}
+.pain-split{margin-top:44px;grid-template-columns:1fr 1fr;gap:7%}
+.pain-split-left,.pain-split-right{border:0;padding:0;position:static}
+.pain-split-right p:first-child{padding-top:0}
+.pain-lead{letter-spacing:-.033em;text-wrap:pretty}
+.pain-source{font-size:14px;color:#d0cbc3}
+.layer-row .layer-expanded{cursor:default}
+.layer-expanded-inner{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.5fr);column-gap:5%;padding-block:56px}
+.layer-art{grid-column:1;grid-row:1/4;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:3%;min-height:300px;border-radius:16px;background:radial-gradient(ellipse at 48% 10%,#f8f6ef,#c7bba6);overflow:hidden}
+.layer-art img{display:block;width:90%;height:auto;max-height:365px;object-fit:contain;filter:drop-shadow(0 14px 14px #37290a24)}
+[data-layer="1"] .layer-art img{width:65%;margin-block:22px}
+[data-layer="2"] .layer-art{background:#171923}
+[data-layer="2"] .layer-art img{width:100%;height:100%;object-fit:cover;position:absolute}
+[data-layer="3"] .layer-art img{width:41%;max-height:345px;transform:translateY(-6%) rotate(-5deg)}
+[data-layer="3"] .layer-art img+img{transform:translateY(6%) rotate(5deg)}
+[data-layer="4"] .layer-art{flex-direction:column;background:linear-gradient(150deg,#d8cbb6,#f7f3ee);gap:0}
+[data-layer="4"] .layer-art img{width:79%;margin-right:9%;border-radius:6px}
+[data-layer="4"] .layer-art img+img{margin:-3% 0 0 9%}
+.layer-expanded-inner>.layer-subtitle{margin:0 0 28px;font-size:16px;color:var(--gold);letter-spacing:-.015em}
+.layer-deliverable{padding:0;border:0;background:none;margin:0 0 24px}
+.layer-deliverable p{font-size:16px;line-height:1.65}
+.layer-deliverable h4{letter-spacing:-.035em;line-height:1.12}
+.layer-deliverable-label{font-size:10px;color:#d4c5aa}
+.layer-subitems{column-gap:32px;align-items:start}
+.layer-subitem{border-top:1px solid var(--fine);padding:19px 0 0}
+.layer-subitem::before{display:none}
+.layer-subitem h4{line-height:1.38;margin-bottom:9px}
+.layer-subitem p{line-height:1.65}
+.layer-expanded-inner>.layer-speaker-copy{grid-column:1/-1;max-width:none;font-size:16px;line-height:1.7}
+.emily-note-section{padding:var(--pad) var(--side);background:#252527}
+.emily-note-inner{gap:7%;max-width:var(--wide)}
+.emily-note-photo{width:44%;height:auto;aspect-ratio:4/5;box-shadow:none}
+.emily-note-content{flex:1;position:relative}
+.emily-note-content::before{content:'“';font:160px/1 var(--serif);position:absolute;top:-56px;left:-26px;color:#cfb78930;pointer-events:none}
+.emily-note-content p{font:400 17px/1.7 var(--body);letter-spacing:0}
+.emily-note-content p:nth-child(2) strong{display:block;font-size:clamp(25px,2.4vw,35px);letter-spacing:-.037em;line-height:1.2;color:#fff;font-weight:650}
+.emily-note-content .emily-note-label{font-size:11px;letter-spacing:.14em;font-weight:650;color:var(--gold)}
+.emily-note-content p:last-child{font-size:13px;color:#cfcdca;margin:8px 0 0}
+.emily-note-content p strong{font-weight:650}
+.carousel-container{max-width:1080px;margin:76px auto 0;padding:60px 0 0;border-top:1px solid #cfc7ba;position:relative}
+.carousel-track{align-items:stretch}
+.carousel-viewport{border-radius:0}
+.carousel-card{display:grid;grid-template-columns:53% 47%;border-radius:0;box-shadow:none;background:transparent}
+.carousel-card-media{border-radius:14px;padding:0;aspect-ratio:auto;min-height:375px}
+.carousel-card-img{object-fit:cover;object-position:center 30%}
+.carousel-card-info{background:none;justify-content:center;padding:24px 0 84px 12%;gap:6px}
+.carousel-card-role{font-size:clamp(24px,2.25vw,33px);line-height:1.23;letter-spacing:-.038em;font-weight:550;flex:none;text-wrap:pretty}
+.carousel-card-name{font-size:16px;margin-top:18px;color:var(--ink)}
+.carousel-card-title{font-size:14px;color:#625f5d;line-height:1.5}
+.carousel-container .carousel-arrow{inset:auto auto 4px 58.64%;transform:none;border:1px solid #7c756b;background:none;color:var(--ink);width:46px;height:46px;box-shadow:none}
+.carousel-container .carousel-arrow.next{left:calc(58.64% + 55px)}
+.carousel-container .carousel-arrow:hover{background:var(--ink);color:white}
+.story-controls{position:absolute;display:flex;align-items:center;bottom:6px;right:0;gap:14px;height:44px}
+.story-count{font:600 12px var(--body);color:#564733;letter-spacing:.08em}
+.story-controls .carousel-dots{display:flex;gap:0;margin:0;padding:0}
+.story-controls .carousel-dot,.story-controls .carousel-dot.active{height:44px;width:31px;background:none;display:grid;place-items:center;transform:none;border:none}
+.story-controls .carousel-dot::after{content:'';width:85%;height:3px;background:#c7beb1}
+.story-controls .carousel-dot.active::after{background:var(--bronze)}
+
+.process-band{padding:var(--pad) var(--side) 0;text-align:left}
+.process-band>h2,.process-band>.lead{max-width:var(--wide);margin:0 auto 18px}
+.process-band h2,.close-band h2,.qa-section-header h2{font-size:var(--heading);line-height:1.05;letter-spacing:-.05em}
+.process-steps{display:block;margin-top:54px}
+.process-steps::before{display:none}
+.process-step{padding:38px 0;display:grid;grid-template-columns:64px 30% 1fr;align-items:start;text-align:left;border-top:1px solid var(--rule)}
+.process-step h3{padding:4px 32px 0 0;font-size:21px;line-height:1.3;text-wrap:balance}
+.process-step p{margin:0;max-width:68ch;font-size:17px;line-height:1.75;color:#454543}
+.process-step strong{color:#715735;font-weight:700;white-space:nowrap}
+.step-marker{justify-content:flex-start;margin:0}
+.step-num{font:400 36px/1 'Bebas Neue',sans-serif;border:0;width:auto;height:auto;color:var(--bronze);background:none}
+.process-step:not(:last-child)::after{content:'';position:absolute;background:#ad976f;width:1px;left:12px;top:86px;bottom:0}
+.amplify-block{margin:52px calc(-1 * var(--side)) 0;max-width:none;padding:var(--pad) var(--side);background:#f1eee8;border:0;border-radius:32px 32px 0 0}
+.amplify-heading{font-size:clamp(30px,3.25vw,46px);letter-spacing:-.04em;text-align:left;max-width:var(--wide);text-wrap:balance}
+.amplify-split{max-width:var(--wide);margin:auto;border-top:1px solid #d2cabe;padding-top:44px;grid-template-columns:1.25fr 1fr}
+.amplify-col p{font-size:16px;line-height:1.67;color:#42413f}
+.amplify-col .takeaway{font-weight:600;color:var(--ink);margin-top:24px}
+.amplify-stat{font:400 112px/.96 'Bebas Neue',sans-serif;color:var(--bronze);letter-spacing:-.015em}
+.amplify-col .finding{display:grid;grid-template-columns:62px 1fr;column-gap:18px;margin:24px 0;position:relative;font-size:15px}
+.finding strong{font:400 34px/1 'Bebas Neue',sans-serif;color:var(--bronze)}
+.finding strong::after{content:'';margin-top:6px;display:block;width:100%;height:4px;border-radius:4px;background:linear-gradient(to right,var(--bronze) var(--rate),#d7d0c6 var(--rate))}
+.booking-section{padding:var(--pad) var(--side);scroll-margin-top:62px}
+.booking-embed{padding:0;border:0;box-shadow:none;max-width:var(--wide);display:grid;grid-template-columns:1fr 1.42fr;column-gap:7%;text-align:left}
+.booking-copy{align-self:end}
+.booking-founder{border-radius:50%;display:block;object-fit:cover;object-position:50% 12%;margin-bottom:32px}
+.booking-embed h3{font-size:clamp(36px,4.2vw,54px);letter-spacing:-.052em;line-height:1.06;text-wrap:balance;margin:0 0 25px}
+.booking-embed .booking-intro-copy,.booking-embed .booking-question-line{text-align:left;line-height:1.65;font-size:16px;max-width:43ch;margin:0;color:#494949}
+.booking-embed .booking-question-line{font-size:14px;margin-top:24px}
+.fd-scheduler-shell{grid-area:1/2/3/3;align-self:center;border-radius:20px;background:white;box-shadow:0 12px 40px #29261f12;outline:1px solid #ded8ce;overflow:hidden}
+.fd-scheduler-shell.is-unavailable{min-height:285px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--offwhite);padding:32px}
+.fd-scheduler-shell.is-unavailable .cta-btn{width:min(310px,100%);text-align:center}
+.fd-scheduler-shell.is-unavailable .cta-btn:not(.calendar-link){background:none;box-shadow:none;border:1px solid var(--rule);color:var(--ink);padding:16px 12px}
+.fd-scheduler-shell.is-unavailable .cta-btn:not(.calendar-link)::before,.fd-scheduler-shell.is-unavailable .cta-btn:not(.calendar-link)::after{display:none}
+.fd-scheduler-placeholder{gap:12px}
+.fd-scheduler-placeholder::before{content:'';display:block;width:16px;height:16px;border-radius:50%;border:2px solid #cfc4b4;border-right-color:#474136}
+.qa-wrapper{padding:var(--pad) var(--side)}
+.qa-section{max-width:var(--wide);display:grid;grid-template-columns:.72fr 1.28fr;column-gap:6%}
+.qa-section-header{grid-area:1/1/7/2;text-align:left}
+.qa-section-header h2{position:sticky;top:110px}
+.qa-item{grid-column:2;margin:0;background:none;box-shadow:none;border-radius:0;border-top:1px solid var(--rule)}
+.qa-header,.qa-header:hover{background:none;color:var(--ink);font-size:clamp(16px,1.45vw,19px);letter-spacing:-.022em;line-height:1.45;padding:24px 5px 24px 0;gap:24px}
+.qa-header:hover,.qa-header[aria-expanded=true],.qa-item:last-child .qa-header{color:#80623b}
+.qa-item:last-child{border-block:1px solid #b6a586}
+.qa-body,.qa-body.open{padding:0;background:none}
+.qa-body p{font-size:16px;line-height:1.68;padding-bottom:12px}
+.qa-body a{overflow-wrap:anywhere}
+.qa-toggle{display:grid;place-items:center;background:none;flex:none;color:#836434;width:24px;height:24px;border:0}
+.qa-toggle svg{display:none}
+.qa-toggle::before,.qa-toggle::after{content:'';grid-area:1/1;width:18px;height:1.6px;background:currentColor}
+.qa-toggle::after{transform:rotate(90deg);transition:scale .2s}
+[aria-expanded=true] .qa-toggle::after{scale:0}
+#main .qa-header:focus-visible{outline-offset:-2px}
+.close-band{padding:var(--pad) var(--side);border-radius:32px 32px 0 0;background:radial-gradient(ellipse at top,#514a40 0%,#2a2928 40%,#202022 80%)}
+.close-band h2{font-size:clamp(37px,5.2vw,78px);max-width:17ch;margin:0 auto 24px;text-wrap:balance}
+.close-band .micro-testimonial{margin-inline:auto;max-width:460px}
+.close-band .micro-testimonial-text{color:#ebe3d1;margin-bottom:12px}
+.related-row{display:grid;grid-template-columns:.72fr 1.28fr;gap:6%;padding:72px max(var(--side),calc(50vw - 560px));text-align:left}
+.related-row h2{font:650 clamp(24px,2.7vw,38px)/1.2 var(--body);letter-spacing:-.035em;text-transform:none;color:var(--ink)}
+.related-links{display:grid;grid-template-columns:1fr;gap:0}
+.related-links a{border:0;border-top:1px solid var(--rule);border-radius:0;background:none;justify-content:space-between;align-items:center;gap:16px;line-height:1.5;padding:16px 0;font-size:16px;font-weight:500;transition:color .24s}
+.related-links a::after{content:"↗";font-size:20px;color:var(--bronze);transition:transform .25s}
+.related-links a:hover{color:var(--bronze);background:none}
+.related-links a:hover::after{transform:translate(3px,-3px)}
+.quick-book{display:none}
+#main .gallery-open{position:absolute;z-index:4;inset:14px 14px auto auto;width:42px;height:42px;border-radius:50%;background:#17171985;backdrop-filter:blur(10px);color:white;border:1px solid #ffffff8a;display:grid;place-items:center;cursor:zoom-in}
+#main .gallery-open:hover{background:#151519d9}
+.card-mini-slide img,[data-portfolio] img{cursor:zoom-in}
+.work-viewer{border:0;position:fixed;inset:0;margin:auto;width:100%;max-width:none;height:100%;max-height:none;background:#171719f5;color:white;padding:0}
+.work-viewer::backdrop{background:#121212c4}
+.work-viewer[open]{display:grid;grid-template-columns:68px 1fr 68px;align-items:center;padding:64px 2vw 30px;gap:12px}
+.work-viewer figure{grid-area:1/2;min-width:0;text-align:center}
+.work-viewer img{display:block;width:100%;height:calc(100dvh - 170px);object-fit:contain}
+.work-viewer figcaption{margin:16px auto 0;font:500 14px/1.35 var(--body);color:white}
+.work-viewer form{position:absolute;right:22px;top:16px}
+.work-viewer button{color:white;font:400 26px/1 var(--body);border-radius:50%;width:46px;height:46px;display:grid;place-items:center;background:#ffffff0c;border:1px solid #ffffff75;cursor:pointer}
+.work-viewer .back{grid-area:1/1;justify-self:center}
+.work-viewer .forward{grid-area:1/3;justify-self:center}
+.work-viewer button:hover{background:#fff3}
+body:has(.work-viewer[open]){overflow:hidden}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #main .video-review-card:hover{transform:translateY(-7px);box-shadow:0 20px 45px #28201824}
+ .card-mini-carousel:hover .card-mini-slide img{transform:scale(1.035)}
+ .client-logos-bar:hover .client-logo-track,.trust-bar:hover .logo-carousel-track{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes speaker-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+ @keyframes speaker-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes speaker-unfold{from{clip-path:inset(7% 0 8% round 24px);opacity:.15}to{clip-path:inset(0 round 16px);opacity:1}}
+ @keyframes speaker-draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+ @keyframes speaker-spin{to{transform:rotate(360deg)}}
+ .hero h1.visible span,.hero-visual{animation:speaker-rise .78s var(--curve) both}
+ .hero h1.visible span:nth-child(2){animation-delay:90ms}.hero h1.visible span:last-child{animation-delay:180ms}
+ .answer-inner.visible .def-lines span+span{animation:speaker-rise .65s var(--curve) both}
+ .answer-inner.visible .def-lines span:nth-child(3){animation-delay:.12s}.answer-inner.visible .def-lines span:nth-child(4){animation-delay:.24s}
+ .emily-note-inner.visible .emily-note-signature{animation:speaker-wipe 1.5s .3s both}
+ .emily-note-inner.visible .emily-note-photo,.is-open .layer-art,.planner-art.visible{animation:speaker-unfold .95s var(--curve) both}
+ .process-step.visible::after{transform-origin:top;animation:speaker-draw .9s both}
+ .amplify-col.visible .finding strong::after{animation:speaker-wipe 1.15s var(--curve) both}
+ .fd-scheduler-placeholder::before{animation:speaker-spin 1s linear infinite}
+}
+
+@media(max-width:1100px){
+ .layer-expanded-inner{grid-template-columns:.8fr 1.2fr}
+ .layer-art{grid-row:1/3;min-height:256px}
+ .layer-subitems{grid-column:1/-1;margin-top:34px}
+ .story-controls{gap:7px}.story-controls .carousel-dot,.story-controls .carousel-dot.active{width:25px}
+}
+@media(max-width:980px){
+ .hero{max-width:600px}.hero h1{font-size:min(8.5vw,52px);max-width:none}.hero .hero-visual{width:100%;max-width:600px}
+ .hero-visual img{aspect-ratio:1.14;object-position:center 12%}
+ .hero .micro-testimonial{padding:0;border:0}
+ .planner,.pain-split,.emily-note-inner{gap:36px}
+ .pain-split{grid-template-columns:1fr}
+ .pain-band .stat-rings{gap:12px;grid-template-columns:1.3fr 1fr 1fr}
+ .stat-ring{flex-direction:column;text-align:center}
+ .emily-note-photo{width:min(100%,510px);aspect-ratio:1.15}.emily-note-content{max-width:580px}
+ .process-step{grid-template-columns:52px 29% 1fr}.process-step h3{font-size:19px}
+ .amplify-split{grid-template-columns:1fr;gap:22px}
+ .amplify-split .amplify-col{padding:0 0 28px;border-right:none}
+ .amplify-split .amplify-col:last-child{padding:0}
+ .booking-embed{display:flex;flex-direction:column;align-items:center;max-width:620px}
+ .booking-copy{align-self:center;text-align:center}.booking-founder{margin:0 auto 20px;width:78px;height:78px}
+ .booking-embed .booking-intro-copy{text-align:center;margin:0 auto 30px}
+ .qa-section{display:block}.qa-section-header{margin-bottom:32px}.qa-section-header h2{position:static}
+ .carousel-card{grid-template-columns:48% 52%}.carousel-card-info{padding-left:8%}
+ .carousel-container .carousel-arrow{left:52.16%}.carousel-container .carousel-arrow.next{left:calc(52.16% + 52px)}
+}
+@media(max-width:768px){
+ .hero{padding-top:105px}.hero h1{font-size:clamp(24px,8.5vw,50px);margin-bottom:16px}
+ .hero-copy{margin-bottom:10px}.hero .hero-visual{margin-top:21px}
+ .trust-bar{padding:27px 0 32px}.logo-carousel-track{gap:40px}.logo-carousel-track img{height:28px}
+ .answer-inner{display:block}.answer-band h2{margin-bottom:22px}
+ .def-title,.def-lines,.def-end{display:block}.def-title{font-size:clamp(28px,7.7vw,38px)}
+ .def-lines{margin-top:21px}.def-lines span+span{padding:16px 0;grid-template-columns:38px auto;font-size:18px}
+ .def-end,.answer-band .def-credit{font-size:15px;line-height:1.65;margin-top:12px;padding-top:20px}
+ .answer-band .def-credit{padding-top:2px;border:none;color:#665f56}
+ .pain-band,.close-band,.amplify-block{border-radius:22px 22px 0 0}
+ .planner{grid-template-columns:1fr;gap:30px}.planner h2{font-size:clamp(28px,7.5vw,36px)}
+ .planner .lead{font-size:16px}.planner-art{width:min(100%,460px);margin:auto}
+ .pain-band .stat-rings{grid-template-columns:1fr;gap:17px;padding:25px 0;margin-top:34px}
+ .stat-ring{flex-direction:row;gap:16px;text-align:left}
+ .stat-ring svg{width:clamp(90px,25vw,124px)}
+ .stat-ring figcaption{max-width:none;font-size:15px}
+ .pain-split{margin-top:28px;gap:30px}.pain-split-right p{font-size:15px;line-height:1.65;padding-block:18px}
+ .layer-expanded-inner{display:flex;flex-direction:column;padding:32px 20px}
+ .layer-art{order:-1;min-height:0;aspect-ratio:1.39;width:min(100%,435px);align-self:center;margin-bottom:26px}
+ .layer-art img{max-height:90%}
+ [data-layer="1"] .layer-art img{width:auto;height:88%;margin:0}
+ [data-layer="2"] .layer-art img{max-height:100%}
+ [data-layer="3"] .layer-art img{max-height:84%;width:auto}
+ [data-layer="4"] .layer-art img{width:66%}
+ .layer-subitems{grid-template-columns:1fr;margin:0;row-gap:22px}
+ .layer-expanded-inner .layer-subtitle{margin-bottom:22px;font-size:15px}
+ .layer-subitem{padding-top:16px}.layer-deliverable p,.layer-subitem p,.layer-expanded-inner>.layer-speaker-copy{font-size:15px}
+ .layer-subitem h4{font-size:16px;margin-bottom:8px}
+ #main .video-review-card-body .video-review-quote{font-size:15px}
+ .client-logos-bar{padding:36px 0 38px}.client-logos-label{padding-inline:28px;line-height:1.55}
+ .emily-note-content p{font-size:16px}
+ .carousel-container{margin-top:46px;padding:34px 0 65px;max-width:500px}
+ .carousel-card{display:flex;flex-direction:column}
+ .carousel-card-media{width:100%;min-height:0;aspect-ratio:1.48}
+ .carousel-card-info{padding:24px 0 6px}.carousel-card-role{font-size:clamp(20px,5.2vw,26px);line-height:1.3}
+ .carousel-card-name{margin-top:10px;font-size:15px}.carousel-card-title{font-size:13px}
+ .carousel-container .carousel-arrow{left:0;bottom:0}.carousel-container .carousel-arrow.next{left:52px}
+ .story-controls{bottom:0;gap:8px}
+ .story-controls .carousel-dot,.story-controls .carousel-dot.active{width:clamp(22px,6.2vw,30px)}
+ .process-steps{margin-top:30px}.process-step{grid-template-columns:46px 1fr;padding:26px 0;row-gap:16px}
+ .process-step h3{font-size:19px;padding:0;align-self:center;margin:0}.process-step p{grid-column:1/-1;font-size:16px;line-height:1.65}
+ .process-step::after{display:none}
+ .process-band>.lead{font-size:16px}
+ .amplify-block{margin-top:16px}.amplify-heading{margin-bottom:30px;font-size:29px}
+ .amplify-split{padding-top:28px}.amplify-col p{font-size:15px}.amplify-stat{font-size:86px}
+ .amplify-col .finding{grid-template-columns:48px 1fr;gap:16px}
+ .booking-embed h3{font-size:34px}.booking-embed .booking-intro-copy{font-size:15px}
+ .fd-scheduler-shell{width:100%}.fd-scheduler-shell.is-unavailable{min-height:0;padding:24px 14px;gap:12px}
+ .qa-header{gap:16px;padding-block:20px}.qa-body p{font-size:15px}
+ .related-row{display:block;padding:48px var(--side) 68px}.related-row h2{margin-bottom:22px}.related-links a{font-size:15px}
+ .close-band .cta-btn{padding-inline:16px}
+ .work-viewer[open]{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:20px;padding:64px 14px 20px}
+ .work-viewer figure{width:100%}.work-viewer img{height:calc(100dvh - 244px)}
+ .quick-book:not([hidden]){display:block;position:fixed;z-index:60;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);border:1px solid #f5ead452;border-radius:26px;padding:16px 22px;background:#242426f5;color:var(--gold);font:700 11px/1.2 var(--display);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;text-decoration:none;box-shadow:0 5px 18px #0003}
+}
+@media(max-width:375px){.story-count{display:none}.hero h1{font-size:8.1vw}.qa-header{font-size:15px}}
+@media(prefers-reduced-motion:reduce){
+ #main .logo-carousel-track,#main .client-logo-track{animation:none}
+ #main .reveal{opacity:1;transform:none;transition:none}
+}
+
+.work-viewer button[hidden]{display:none}
+
+</style>
 </head>
 <body>
 <header class="fd-glass-header" data-cs-navigation="custom"><svg class="fd-glass-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="fd-nav-distortion" x="-20%" y="-50%" width="140%" height="200%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.001 0.005" numOctaves="1" seed="17" result="noise"/><feGaussianBlur in="noise" stdDeviation="3" result="softMap"/><feDisplacementMap in="SourceGraphic" in2="softMap" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><div class="fd-nav-blur"></div><nav class="fd-nav-bar" aria-label="Main navigation"><span class="fd-nav-glass" aria-hidden="true"><span class="fd-nav-refraction"></span></span><a class="fd-nav-home" href="/" aria-label="FORDIVINE home"><img src="/shared/nav-fd.png" alt="FD" width="1345" height="855"></a><div class="fd-nav-links" id="fd-navigation"><span class="fd-nav-switch" aria-hidden="true"></span><a class="fd-nav-link" href="/discover">Services</a><a class="fd-nav-link" href="/crowned-stories">Crowned Stories</a><a class="fd-nav-link" href="/about-us">About</a><a class="fd-nav-link" href="#book">Inquire</a></div><button class="fd-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="fd-navigation"><span class="fd-nav-button-bg"></span><span class="fd-nav-line"></span><span class="fd-nav-line"></span><span class="fd-nav-line"></span></button></nav></header>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <main id="main">
+<div class="reading-progress" aria-hidden="true"></div>
 <section class="hero-shell hero-beams-live" aria-label="Personal branding for established speakers">
   <canvas id="hero-beams-canvas" aria-hidden="true"></canvas>
   <div class="wrap hero">
     <div class="hero-copy-block">
-      <h1 class="reveal reveal-delay-1">Personal Branding <span>for Established</span> Speakers</h1>
+      <h1 class="reveal reveal-delay-1"><span>Personal Branding</span> <span>for <b>Established</b></span> <span>Speakers</span></h1>
       <p class="hero-copy reveal reveal-delay-2">Personal branding for speakers that helps active speakers and proven founders become a Crowned Authority.</p>
       <p class="hero-offer reveal reveal-delay-2">FORDIVINE takes established speakers and proven experts through <strong>The Signature Experience</strong> to become a Crowned Authority.</p>
       <a href="#book" class="cta-btn on-dark reveal reveal-delay-2" data-cta-label="Hero CTA">Schedule Discovery Call</a>
@@ -667,8 +974,8 @@ a{color:inherit}
 <section class="answer-band" id="the-short-answer">
   <div class="answer-inner reveal">
     <h2>The Short Answer</h2>
-    <p>Personal branding for speakers is the work of becoming a Crowned Authority, which means knowing your audience and avatar, owning your message, and showing it through your digital presence, content and a website that converts. FORDIVINE does this through The Signature Experience for established speakers and proven founders stepping onto bigger stages, so event planners and audiences see what you speak about and why to book you.</p>
-    <p style="margin-top:18px">FORDIVINE is a personal branding agency founded by Emily Ford for established, purpose-driven businesswomen.</p>
+    <p class="definition"><span class="def-title">Personal branding for speakers is the work of becoming a <strong>Crowned Authority,</strong></span> <span class="def-lines"><span>which means</span> <span>knowing your audience and avatar,</span> <span>owning your message,</span> <span>and showing it through your digital presence, content and a website that converts.</span></span> <span class="def-end">FORDIVINE does this through The Signature Experience for established speakers and proven founders stepping onto bigger stages, so event planners and audiences see what you speak about and why to book you.</span></p>
+    <p class="def-credit">FORDIVINE is a personal branding agency founded by Emily Ford for established, purpose-driven businesswomen.</p>
   </div>
 </section>
 
@@ -696,7 +1003,7 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <div class="video-review-quote concise"><p>"I wasn't getting any speaking opportunities before honing in my brand and marketing.</p><p>Now I got requested to be the MAIN Keynote Speaker at a women's event of 300+ medical professionals!"</p></div>
+        <div class="video-review-quote concise"><p>"I wasn't getting any speaking opportunities before honing in my brand and marketing.</p><p class="outcome">Now I got requested to be the MAIN Keynote Speaker at a women's event of 300+ medical professionals!"</p></div>
         <p class="proof-card-links"><a href="https://www.fordivine.com/crowned-stories/stephanie-byerly">Dr. Stephanie Byerly's case study</a></p>
         <div class="video-review-author">Dr. Stephanie Byerly</div>
         <div class="video-review-role">Trauma Coach, Anesthesiologist</div>
@@ -733,7 +1040,7 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <div class="video-review-quote"><p>"I was juggling 5 different brands/companies and they all felt outdated, chaotic, and definitely not representing who I am today.</p><p>My brands now are attracting high-ticket clients and I got 2 new paid speaking opportunities right away in my inbox because of my brand messaging.</p><p>Plus, I can proudly say I no longer feel overwhelmed with all of this."</p></div>
+        <div class="video-review-quote"><p>"I was juggling 5 different brands/companies and they all felt outdated, chaotic, and definitely not representing who I am today.</p><p class="outcome">My brands now are attracting high-ticket clients and I got 2 new paid speaking opportunities right away in my inbox because of my brand messaging.</p><p>Plus, I can proudly say I no longer feel overwhelmed with all of this."</p></div>
         <div class="video-review-author">Melanie Mitro</div>
         <div class="video-review-role">NWM Top Leader, Speaker, Pod Host</div>
       </div>
@@ -757,7 +1064,7 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <div class="video-review-quote concise"><p>"You gave me the courage and the confidence to realize I am worthy of speaking as an authority online and on stages.</p><p>Now I am getting wayyy more inbound customers and partnerships because people know what I stand for."</p></div>
+        <div class="video-review-quote concise"><p>"You gave me the courage and the confidence to realize I am worthy of speaking as an authority online and on stages.</p><p class="outcome">Now I am getting wayyy more inbound customers and partnerships because people know what I stand for."</p></div>
         <div class="video-review-author">Amy Lacey</div>
         <div class="video-review-role">Founder of Livyond, Keynote Speaker</div>
       </div>
@@ -769,9 +1076,11 @@ a{color:inherit}
 </section>
 
 <section class="pain-band" id="why-event-planners-need-to-understand-you-quickly">
-  <p class="pain-label reveal">Why Event Planners Need to Understand You Quickly</p>
+  <div class="planner"><div><p class="pain-label reveal">Why Event Planners Need to Understand You Quickly</p>
   <h2 class="reveal">When a planner considers you, they start with whatever they can scan in a few minutes.</h2>
-  <p class="lead reveal">They open your website, skim your bio, and check your one sheet before comparing you with other speakers.</p>
+  <p class="lead reveal">They open your website, skim your bio, and check your one sheet before comparing you with other speakers.</p></div>
+    <div class="planner-art reveal" data-portfolio><img src="/crowned-stories/stephanie-byerly/images/stephanie-digital-hq-optimized.webp" width="1539" height="873" alt="Dr. Stephanie Byerly’s UNNUMB homepage" loading="lazy" decoding="async"><img src="/crowned-stories/stephanie-byerly/images/stephanie-media-kit-cover-20260928-1440.webp" width="1440" height="810" alt="Cover of Dr. Stephanie Byerly’s speaker media kit" loading="lazy" decoding="async"></div>
+  </div>
   <div class="stat-rings" data-stat-rings>
     <figure class="stat-ring" data-stat-ring data-value="28.9" data-tone="no">
       <svg viewBox="0 0 160 160" role="img" aria-label="28.9% answered no when asked whether a stranger would understand what they do within five seconds, n = 727">
@@ -827,6 +1136,7 @@ a{color:inherit}
       </div>
       <div class="layer-expanded" id="layer-panel-1" inert>
         <div class="layer-expanded-inner">
+          <div class="layer-art" data-portfolio><img src="/crowned-stories/stephanie-byerly/images/brand-strategy-mobile.webp" width="819" height="1110" alt="Inside Dr. Byerly’s brand strategy, from audience to market position" loading="lazy" decoding="async"></div>
           <p class="layer-subtitle">Strategy That Makes the Entire Brand Make Sense</p>
           <div class="layer-deliverable">
             <span class="layer-deliverable-label">Main Deliverable</span>
@@ -849,6 +1159,7 @@ a{color:inherit}
       </div>
       <div class="layer-expanded" id="layer-panel-2" inert>
         <div class="layer-expanded-inner">
+          <div class="layer-art" data-portfolio><img src="/crowned-stories/stephanie-byerly/images/stephanie-brand-mockup-optimized.webp" width="1035" height="587" alt="UNNUMB identity on stationery, tags and a phone" loading="lazy" decoding="async"></div>
           <p class="layer-subtitle">A visual Identity That Makes Your Brand Magnetic</p>
           <div class="layer-deliverable">
             <span class="layer-deliverable-label">Main Deliverable</span>
@@ -871,6 +1182,7 @@ a{color:inherit}
       </div>
       <div class="layer-expanded" id="layer-panel-3" inert>
         <div class="layer-expanded-inner">
+          <div class="layer-art" data-portfolio><img src="/crowned-stories/stephanie-byerly/images/stephanie-instagram-after-original-v1.webp" width="880" height="1788" alt="Dr. Stephanie Byerly’s Instagram profile and posts" loading="lazy" decoding="async"><img src="/crowned-stories/michelle-roby/images/michelle-instagram-after-original-v1.webp" width="880" height="1788" alt="Michelle Roby’s Instagram profile and posts" loading="lazy" decoding="async"></div>
           <p class="layer-subtitle">Content That Puts Your Brand Into Motion</p>
           <div class="layer-deliverable">
             <span class="layer-deliverable-label">Main Deliverable</span>
@@ -893,6 +1205,7 @@ a{color:inherit}
       </div>
       <div class="layer-expanded" id="layer-panel-4" inert>
         <div class="layer-expanded-inner">
+          <div class="layer-art" data-portfolio><img src="/crowned-stories/stephanie-byerly/images/stephanie-digital-hq-optimized.webp" width="1539" height="873" alt="Dr. Stephanie Byerly’s UNNUMB homepage" loading="lazy" decoding="async"><img src="/crowned-stories/stephanie-byerly/images/stephanie-brand-vault-desktop-optimized.webp" width="1368" height="620" alt="Inside Dr. Stephanie Byerly’s Brand Vault" loading="lazy" decoding="async"></div>
           <p class="layer-subtitle">Infrastructure That Keeps Your Brand Working 24/7/365</p>
           <div class="layer-deliverable">
             <span class="layer-deliverable-label">Main Deliverables</span>
@@ -957,7 +1270,7 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <div class="video-review-quote"><p>"This was THE BEST investment I made because it allowed me to successfully launch my own seminar and personal development business using my new brand plan and marketing strategy.</p><p>As of July 1st, I finally retired from my government role of 30+ years with peace of mind now stepping into my second act."</p></div>
+        <div class="video-review-quote"><p class="outcome">"This was THE BEST investment I made because it allowed me to successfully launch my own seminar and personal development business using my new brand plan and marketing strategy.</p><p>As of July 1st, I finally retired from my government role of 30+ years with peace of mind now stepping into my second act."</p></div>
         <div class="video-review-author">Jessica Cross</div>
         <div class="video-review-role">Govt. Manager, Event Host, Speaker</div>
       </div>
@@ -993,7 +1306,7 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <div class="video-review-quote"><p>"I avoided taking my personal brand seriously because I didn't want to look cheap and was so busy with my corporate job.</p><p>Everything they made helped me relaunch my podcast, publish my first book, and go all in with my consulting business.</p><p>Oh, and I left my job sooner than planned because of this!"</p></div>
+        <div class="video-review-quote"><p>"I avoided taking my personal brand seriously because I didn't want to look cheap and was so busy with my corporate job.</p><p class="outcome">Everything they made helped me relaunch my podcast, publish my first book, and go all in with my consulting business.</p><p>Oh, and I left my job sooner than planned because of this!"</p></div>
         <p class="proof-card-links"><a href="https://www.fordivine.com/crowned-stories/beth-clifford">Read Beth Clifford's story</a></p>
         <div class="video-review-author">Beth Clifford</div>
         <div class="video-review-role">Sales Consultant, Author, Podcast Host</div>
@@ -1018,7 +1331,7 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <div class="video-review-quote concise"><p>"I am now getting so many podcast and partnership inquiries in my inbox because the public now sees me as the expert authority in the Behavioral Services profession."</p></div>
+        <div class="video-review-quote concise"><p class="outcome">"I am now getting so many podcast and partnership inquiries in my inbox because the public now sees me as the expert authority in the Behavioral Services profession."</p></div>
         <div class="video-review-author">Dr. Luiza Andakyan</div>
         <div class="video-review-role">Owner of Adamant Behavioral Services</div>
       </div>
@@ -1113,7 +1426,7 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <div class="video-review-quote"><p>"The Lord gave me visions on helping more women in other ways outside of Real Estate for quite some time but didn't know how to make it all come to life.</p><p>The team helped me birth multiple new company brands, a full strategy, and have it all be in one ecosystem."</p></div>
+        <div class="video-review-quote"><p>"The Lord gave me visions on helping more women in other ways outside of Real Estate for quite some time but didn't know how to make it all come to life.</p><p class="outcome">The team helped me birth multiple new company brands, a full strategy, and have it all be in one ecosystem."</p></div>
         <div class="video-review-author">Amber Harvalias</div>
         <div class="video-review-role">Top Realtor, Pod Host, Founder of Becoming Her</div>
       </div>
@@ -1149,7 +1462,7 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <div class="video-review-quote"><p>"Forever I would hide on social media and not make content. I had major imposter syndrome and paralysis by analysis.</p><p>Seeing my brand ecosystem for the first time had me crying my head off (with happy tears!!)</p><p>And now my content is getting me brand partnerships and clients! 'La Pura Vida!'."</p></div>
+        <div class="video-review-quote"><p>"Forever I would hide on social media and not make content. I had major imposter syndrome and paralysis by analysis.</p><p>Seeing my brand ecosystem for the first time had me crying my head off (with happy tears!!)</p><p class="outcome">And now my content is getting me brand partnerships and clients! 'La Pura Vida!'."</p></div>
         <div class="video-review-author">Greta Elena-Bosch</div>
         <div class="video-review-role">Wellness + Mental Health Advocate</div>
       </div>
@@ -1185,7 +1498,7 @@ a{color:inherit}
       </div>
       <div class="video-review-card-body">
         <div class="review-stars">★★★★★</div>
-        <div class="video-review-quote"><p>"I knew my reach and business growth was limited running a local medspa with no personal brand and I wanted to expand.</p><p>Having a full brand plan and clarity is life changing. I love educating and supporting women in the beauty world and I could have never done this on my own."</p></div>
+        <div class="video-review-quote"><p>"I knew my reach and business growth was limited running a local medspa with no personal brand and I wanted to expand.</p><p class="outcome">Having a full brand plan and clarity is life changing. I love educating and supporting women in the beauty world and I could have never done this on my own."</p></div>
         <div class="video-review-author">Mary Elizabeth</div>
         <div class="video-review-role">MedSpa Owner, Beauty Educator</div>
       </div>
@@ -1266,9 +1579,10 @@ a{color:inherit}
     <button class="carousel-arrow next" id="carouselNext" aria-label="Next">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
     </button>
+    <div class="story-controls"><span class="story-count" aria-live="polite" aria-atomic="true"></span><div class="carousel-dots" id="carouselDots"></div></div>
   </div>
 
-  <div class="carousel-dots" id="carouselDots"></div>
+  
   </div>
 </section>
 
@@ -1279,28 +1593,33 @@ a{color:inherit}
     <article class="process-step reveal" id="what-happens-and-your-part">
       <div class="step-marker"><span class="step-num">01</span></div>
       <h3>What Happens and Your Part</h3>
-      <p>From there, the team builds all 4 Layers, from The Foundation through The Engine. This is primarily a done-for-you service, and you bring a few key conversations and intake forms, plus your decisions and voice.</p>
+      <p>From there, the team builds all <strong>4 Layers</strong>, from The Foundation through The Engine. This is primarily a done-for-you service, and you bring a few key conversations and intake forms, plus your decisions and voice.</p>
     </article>
     <article class="process-step reveal reveal-delay-1" id="timing">
       <div class="step-marker"><span class="step-num">02</span></div>
       <h3>Timing</h3>
-      <p>FORDIVINE's process is designed around 12 weeks. We do not guarantee a completion date, because timing depends on your input, review, refinement and scope.</p>
+      <p>FORDIVINE's process is designed around <strong>12 weeks</strong>. We do not guarantee a completion date, because timing depends on your input, review, refinement and scope.</p>
     </article>
     <article class="process-step reveal reveal-delay-2" id="what-it-costs">
       <div class="step-marker"><span class="step-num">03</span></div>
       <h3>What It Costs</h3>
-      <p>FORDIVINE's turn-key personal branding services start at $5k and can be up to $20k+, depending on what your personal brand needs, and we do have payment plans. See <a href="https://www.fordivine.com/resources/personal-branding-agency-cost">what a personal branding agency costs</a>.</p>
+      <p>FORDIVINE's turn-key personal branding services start at <strong>$5k</strong> and can be up to <strong>$20k+</strong>, depending on what your personal brand needs, and we do have <strong>payment plans</strong>. See <a href="https://www.fordivine.com/resources/personal-branding-agency-cost">what a personal branding agency costs</a>.</p>
     </article>
   </div>
   <div class="amplify-block" id="how-a-clearer-brand-amplifies-your-speaking-and-your-book">
     <h3 class="amplify-heading reveal">How a Clearer Brand Amplifies Your Speaking and Your Book</h3>
     <div class="amplify-split">
       <article class="amplify-col reveal">
-        <p>A Crowned Authority brand helps event planners, media producers and audiences see what you speak about. In <a href="https://media.muckrack.com/documents/6.9.2025_state_of_journalism.pdf">Muck Rack's 2025 State of Journalism survey</a> of 1,515 journalists, 71% reported immediately disregarding pitches that look overly promotional or advertorial, while 69% said pitches clearly tailored to their beat are worth their time and 44% valued access to a credible source. A clear Crowned Authority brand and point of view give producers and journalists a clear angle.</p>
+        <p>A Crowned Authority brand helps event planners, media producers and audiences see what you speak about. In <a href="https://media.muckrack.com/documents/6.9.2025_state_of_journalism.pdf">Muck Rack's 2025 State of Journalism survey</a> of 1,515 journalists,</p>
+        <p class="finding" style="--rate:71%"><strong>71%</strong> <span>reported immediately disregarding pitches that look overly promotional or advertorial, while</span></p>
+        <p class="finding" style="--rate:69%"><strong>69%</strong> <span>said pitches clearly tailored to their beat are worth their time and</span></p>
+        <p class="finding" style="--rate:44%"><strong>44%</strong> <span>valued access to a credible source.</span></p>
+        <p class="takeaway">A clear Crowned Authority brand and point of view give producers and journalists a clear angle.</p>
       </article>
       <article class="amplify-col reveal reveal-delay-1">
         <strong class="amplify-stat">53%</strong>
-        <p>In the <a href="https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf">2025 Edelman and LinkedIn B2B Thought Leadership Impact Report</a> (1,934 global business executives), 53% of B2B buyers agreed that when thought leadership is high quality, how well known the vendor is matters much less. One distinct point of view across your brand, content and website builds that authority, including for authors.</p>
+        <p>In the <a href="https://www.edelman.com/sites/g/files/aatuss191/files/2025-07/2025%20Edelman-LinkedIn%20B2B%20Thought%20Leadership%20Impact%20Report_FINAL.pdf">2025 Edelman and LinkedIn B2B Thought Leadership Impact Report</a> (1,934 global business executives), 53% of B2B buyers agreed that when thought leadership is high quality, how well known the vendor is matters much less.</p>
+        <p class="takeaway">One distinct point of view across your brand, content and website builds that authority, including for authors.</p>
       </article>
     </div>
   </div>
@@ -1308,8 +1627,9 @@ a{color:inherit}
 
 <section class="booking-section" id="book">
   <div class="booking-embed reveal">
+    <div class="booking-copy"><img class="booking-founder" src="/personal-branding-for-speakers/assets/founder-emily-420.webp" loading="lazy" decoding="async" width="96" height="96" alt="">
     <h3>Schedule a Discovery Call</h3>
-    <p class="booking-intro-copy">If you are an established speaker or proven expert whose presence no longer matches the stages you want, schedule a discovery call and we will look at where your brand stands.</p>
+    <p class="booking-intro-copy">If you are an established speaker or proven expert whose presence no longer matches the stages you want, schedule a discovery call and we will look at where your brand stands.</p></div>
     <div class="fd-scheduler-shell" id="iclosed-scheduler-shell" aria-live="polite">
       <div class="fd-scheduler-placeholder">Preparing your discovery calendar</div>
     </div>
@@ -1401,6 +1721,13 @@ a{color:inherit}
     <a href="https://www.fordivine.com/about-us">About FORDIVINE</a>
   </div>
 </section>
+<a class="quick-book" href="#book" data-cta-label="Mobile discovery" hidden>Schedule Discovery Call</a>
+<dialog class="work-viewer" aria-label="Client work">
+  <form method="dialog"><button type="submit" aria-label="Close gallery" autofocus>×</button></form>
+  <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+  <button class="back" type="button" aria-label="Previous image">←</button>
+  <button class="forward" type="button" aria-label="Next image">→</button>
+</dialog>
 </main>
 
 <footer class="fd-site-footer">
@@ -1438,9 +1765,15 @@ a{color:inherit}
     link.href = 'mailto:Hello@fordivine.com?subject=Discovery%20Call%20Request';
     link.setAttribute('aria-label', 'Schedule a Discovery Call by email');
     link.className = 'cta-btn';
-    link.innerHTML = '<svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" style="vertical-align:middle;margin-right:8px"><rect x="1" y="1" width="16" height="12" rx="2"/><path d="M2 2l7 6 7-6"/></svg>Schedule a Discovery Call';
     shell.classList.add('is-unavailable');
-    shell.replaceChildren(link);
+    var direct = document.createElement('a');
+    direct.className = 'cta-btn calendar-link';
+    direct.href = widget.dataset.url;
+    direct.target = '_blank';
+    direct.rel = 'noopener';
+    direct.textContent = 'Open calendar ↗';
+    link.textContent = 'Request a call by email';
+    shell.replaceChildren(direct,link);
   }
   window.addEventListener('error', function(event) {
     if (event.target instanceof HTMLScriptElement && event.target.hasAttribute('data-iclosed-widget')) bookingFallback();
@@ -1568,7 +1901,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
       beam.color = color;
     }
     function resize(rect) {
-      instance.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      instance.dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       instance.width = Math.max(1, rect.width);
       instance.height = Math.max(1, rect.height);
       canvas.width = Math.round(instance.width * instance.dpr);
@@ -1622,7 +1955,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
   var heroShell = document.querySelector('.hero-beams-live');
   var heroInstance = createInstance(heroCanvas, heroShell, 'hero');
   if (heroInstance) instances.push(heroInstance);
-  ['.trust-bar', '.answer-band', '.pain-band', '.client-logos-bar', '.emily-note-section', '.close-band'].forEach(function(selector) {
+  ['.close-band'].forEach(function(selector) {
     var section = document.querySelector(selector);
     var canvas = createSectionCanvas(section);
     var instance = createInstance(canvas, section, 'section');
@@ -1647,7 +1980,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     raf = requestAnimationFrame(loop);
     instances.forEach(function(instance) {
       if (!instance.visible) return;
-      var targetFps = instance.mode === 'section' ? 30 : 45;
+      var targetFps = instance.mode === 'section' ? 20 : 30;
       var interval = 1000 / targetFps;
       if (timestamp - instance.lastFrame < interval) return;
       instance.lastFrame = timestamp;
@@ -1675,6 +2008,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
 
   if (!rows.length) return;
   var openState = new Map();
+  var pinned = new WeakSet();
   var clickLock = false;
   function openRow(row) {
     if (openState.get(row)) return;
@@ -1699,13 +2033,13 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
   var openObserver = new IntersectionObserver(function(entries) {
     if (clickLock) return;
     entries.forEach(function(entry) {
-      if (entry.isIntersecting) openRow(entry.target);
+      if (entry.isIntersecting && !pinned.has(entry.target)) openRow(entry.target);
     });
   }, { root: null, rootMargin: '-25% 0px -55% 0px', threshold: 0 });
   var closeObserver = new IntersectionObserver(function(entries) {
     if (clickLock) return;
     entries.forEach(function(entry) {
-      if (!entry.isIntersecting) {
+      if (!entry.isIntersecting && !pinned.has(entry.target) && !entry.target.contains(document.activeElement)) {
         var rect = entry.target.getBoundingClientRect();
         if (rect.top > window.innerHeight * 0.4) {
           var openCount = 0;
@@ -1727,6 +2061,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
       }
     });
     trigger.addEventListener('click', function() {
+      pinned.add(row);
       clickLock = true;
       if (openState.get(row)) closeRow(row); else openRow(row);
       setTimeout(function() { clickLock = false; }, 700);
@@ -1781,6 +2116,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     });
   }
   function updateDots() {
+    document.querySelector('.story-count').textContent = String(current+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
     dotsWrap.querySelectorAll('.carousel-dot').forEach(function(d, i) { d.classList.toggle('active', i === current); d.setAttribute('aria-current',String(i === current)); });
   }
   function goTo(index, animate) {
@@ -1790,7 +2126,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
     track.style.transition = animate === false || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : 'transform 0.55s cubic-bezier(0.16,1,0.3,1)';
     track.style.transform = 'translateX(-' + (current * 100) + '%)';
     cards.forEach(function(card, i) { card.setAttribute('aria-hidden',String(i !== current)); });
-    viewport.style.height = cards[current].offsetHeight + 'px';
+    viewport.style.height = track.offsetHeight + 'px';
     updateDots();
     if (busy) setTimeout(function() { busy = false; }, 580);
   }
@@ -1806,7 +2142,7 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
   }, { passive: true });
   window.addEventListener('resize', function() { goTo(current, false); });
   if ('ResizeObserver' in window) {
-    var storyObserver = new ResizeObserver(function(){ viewport.style.height = cards[current].offsetHeight + 'px'; });
+    var storyObserver = new ResizeObserver(function(){ viewport.style.height = track.offsetHeight + 'px'; });
     cards.forEach(function(card){ storyObserver.observe(card); });
   }
   buildDots();
@@ -1898,5 +2234,97 @@ document.querySelectorAll('.qa-header').forEach(function(header) {
 })();
 </script>
 
+<script>
+(() => {
+  const root = document.querySelector('#main');
+  const dialog = root.querySelector('.work-viewer');
+  const quick = root.querySelector('.quick-book');
+  const progress = root.querySelector('.reading-progress');
+  const hero = root.querySelector('.hero-shell');
+  const book = root.querySelector('#book');
+  const mobile = matchMedia('(max-width:768px)');
+  const mid = root.querySelector('.pillars-cta');
+  let tick = false;
+  function paint() {
+    tick = false;
+    const pct = Math.max(0, Math.min(1,scrollY / Math.max(1,document.documentElement.scrollHeight - innerHeight)));
+    const bounds = mid.getBoundingClientRect();
+    const hide = !mobile.matches || dialog.open || hero.getBoundingClientRect().bottom > 0 ||
+      book.getBoundingClientRect().top < innerHeight + 24 ||
+      (bounds.bottom > 0 && bounds.top < innerHeight) ||
+      !!document.querySelector('.fd-nav-toggle[aria-expanded="true"]') || Array.from(root.querySelectorAll('video')).some(v => !v.paused && v.getBoundingClientRect().bottom > 0 && v.getBoundingClientRect().top < innerHeight);
+    progress.style.transform = 'scaleX(' + pct + ')';
+    if (quick.hidden !== hide) quick.hidden = hide;
+  }
+  function update() {
+    if (!tick) { tick = true; requestAnimationFrame(paint); }
+  }
+  addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',update);
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(root);
+  const toggle = document.querySelector('.fd-nav-toggle');
+  if (toggle) new MutationObserver(update).observe(toggle,{attributes:true,attributeFilter:['aria-expanded']});
+  document.addEventListener('play',update,true);
+  document.addEventListener('pause',update,true);
+  update();
+
+  if (!dialog.showModal) return;
+  const photo = dialog.querySelector('img');
+  const status = dialog.querySelector('figcaption');
+  const arrows = dialog.querySelectorAll('.back,.forward');
+  let items = [], index = 0, origin;
+  function show(n) {
+    index = (n + items.length) % items.length;
+    const image = items[index];
+    photo.src = image.currentSrc || image.src;
+    photo.alt = image.alt;
+    status.textContent = (items.length > 1 ? (index + 1) + ' / ' + items.length + '   ·   ' : '') + image.alt;
+  }
+  function open(group, image, control) {
+    items = Array.from(group.querySelectorAll('img'));
+    origin = control;
+    arrows.forEach(b => b.hidden = items.length < 2);
+    show(Math.max(0,items.indexOf(image)));
+    dialog.showModal();
+    update();
+  }
+  root.querySelectorAll('[data-mini-carousel],[data-portfolio]').forEach(group => {
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'gallery-open';
+    const name = group.closest('.video-review-card')?.querySelector('.video-review-author')?.textContent ||
+      group.closest('.layer-row')?.querySelector('.layer-name')?.textContent || 'speaker materials';
+    control.setAttribute('aria-label','Enlarge ' + name + ' images');
+    control.setAttribute('aria-haspopup','dialog');
+    control.innerHTML = '<svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3h5v5m-5 0 5-5M8 17H3v-5m5 0-5 5"/></svg>';
+    group.append(control);
+    let x=0,y=0;
+    group.addEventListener('pointerdown',e => {x=e.clientX;y=e.clientY;},{passive:true});
+    group.addEventListener('click',e => {
+      if (control.contains(e.target)) {
+        open(group,group.querySelector('.card-mini-slide[aria-hidden="false"] img') || group.querySelector('img'),control);
+      } else if (e.target.matches('img') && Math.hypot(e.clientX-x,e.clientY-y)<8) {
+        open(group,e.target,control);
+      }
+    });
+  });
+  arrows[0].onclick=()=>show(index-1);
+  arrows[1].onclick=()=>show(index+1);
+  dialog.addEventListener('keydown', e => {
+    if (e.key==='ArrowRight') show(index+1);
+    if (e.key==='ArrowLeft') show(index-1);
+  });
+  let start;
+  dialog.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  dialog.addEventListener('touchend',e=>{
+    if (!start || e.touches.length || window.visualViewport?.scale>1) return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)) show(index+(dx<0?1:-1));
+    start=null;
+  },{passive:true});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  dialog.addEventListener('close',()=>{origin?.focus({preventScroll:true});update()});
+})();
+</script>
 </body>
 </html>
