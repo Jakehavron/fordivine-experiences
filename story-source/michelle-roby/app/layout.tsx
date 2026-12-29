@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 const socialTitle = "Michelle Roby's Brand Transformation | FORDIVINE";
-const description = 'See how Michelle Roby turned her business experience with no digital presence into a personal brand that attracted consulting clients and paid speaking inquiries.';
+const description = 'Michelle Roby built Electric Rays Tanning to nine locations. See how her brand work led to her first consulting package and paid speaking inquiries.';
 const socialImage = {url:'/crowned-stories/michelle-roby/images/michelle-media-kit-share.jpg',width:1440,height:809,alt:'Michelle Roby media kit cover featuring her portrait and business leadership expertise'};
 export const metadata: Metadata = {
   metadataBase:new URL('https://www.fordivine.com'),
