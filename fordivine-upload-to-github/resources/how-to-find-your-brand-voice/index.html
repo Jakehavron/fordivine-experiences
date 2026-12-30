@@ -31,6 +31,35 @@
 <link rel="stylesheet" href="/shared/report-article.css">
 <link rel="stylesheet" href="/author/author.css?v=20261218b">
 <link rel="stylesheet" href="/shared/youtube-facade.css?v=20261220">
+<style>
+.hub-lead .article-headline{text-wrap:pretty;text-wrap:balance}
+@media (max-width:900px){
+.article-body h2,.article-body h3,.short-answer.takeaway-card{scroll-margin-top:132px}
+.hub-byline{width:calc(100% - 36px);margin-top:24px}
+}
+@media (max-width:620px){
+.hub-lead{width:calc(100% - 44px)}
+.hub-lead .article-headline{text-wrap:pretty;text-wrap:balance}
+.hub-byline{width:calc(100% - 36px)}
+.article-body .takeaway-card{padding:24px 20px}
+.article-body .short-answer.takeaway-card>p:not(.short-answer__label){margin:0 0 16px}
+.article-body .short-answer.takeaway-card>p:last-child{margin-bottom:0}
+.article-body .table-wrap{overflow-x:visible;margin:24px 0 28px}
+.article-body .table-wrap table,.article-body .table-wrap tbody{display:block;width:100%;min-width:0}
+.article-body .table-wrap thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.article-body .table-wrap tr{display:block;width:100%;margin:0;padding:22px 0;border-bottom:1px solid #D6D1C7}
+.article-body .table-wrap td{display:block;width:auto;padding:0;border:0;position:relative}
+.article-body .table-wrap td:first-child{color:#1C1917;font-size:18px;font-weight:700;line-height:1.25;margin:0 0 6px}
+.article-body .table-wrap td:nth-child(2),.article-body .table-wrap td:nth-child(3){color:#302e29;font-size:17px;font-weight:400;line-height:1.55;margin:0 0 4px}
+.article-body .table-wrap td:last-child{margin-bottom:0}
+.article-body .table-wrap [data-label]::before{content:attr(data-label);position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0;white-space:nowrap}
+.article-body details>summary{min-height:44px}
+.article-body blockquote{padding-left:0;border-left:0}
+.fd-youtube-facade{margin:20px 0 12px}
+.fd-spoke-chart{margin:24px 0 28px}
+.fd-spoke-chart figcaption,.fd-youtube-facade__caption,.report-banner__caption{margin-top:12px}
+}
+</style>
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -273,7 +302,7 @@
 <p>In KPMG&#x27;s 2020 study of 750 executive women at KPMG&#x27;s Women&#x27;s Leadership Summit, &quot;Seventy-five percent of executive women report having personally experienced imposter syndrome at certain points in their career.&quot; (<a href="https://www.prnewswire.com/news-releases/kpmg-study-finds-75-of-female-executives-across-industries-have-experienced-imposter-syndrome-in-their-careers-301148023.html">KPMG via PR Newswire, October 7, 2020</a>) That study surveyed corporate executives, separate from FORDIVINE&#x27;s results.</p>
 <h2 id="does-second-guessing-go-with-lower-voice-scores">Does second guessing go with lower Voice scores?</h2>
 <p>Yes, in this data. Average Voice scores climb steadily as second guessing drops across 727 results.</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">How often people hold back</th><th scope="col">Results</th><th scope="col">Average Voice score (out of 100)</th></tr></thead><tbody><tr><td>Basically every day</td><td>n=251</td><td>29.3</td></tr><tr><td>At least a few times a week</td><td>n=236</td><td>39.7</td></tr><tr><td>About once a week</td><td>n=124</td><td>49.3</td></tr><tr><td>Very rarely</td><td>n=103</td><td>62.8</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">How often people hold back</th><th scope="col">Results</th><th scope="col">Average Voice score (out of 100)</th></tr></thead><tbody><tr><td data-label="How often people hold back">Basically every day</td><td data-label="Results">n=251</td><td data-label="Average Voice score (out of 100)">29.3</td></tr><tr><td data-label="How often people hold back">At least a few times a week</td><td data-label="Results">n=236</td><td data-label="Average Voice score (out of 100)">39.7</td></tr><tr><td data-label="How often people hold back">About once a week</td><td data-label="Results">n=124</td><td data-label="Average Voice score (out of 100)">49.3</td></tr><tr><td data-label="How often people hold back">Very rarely</td><td data-label="Results">n=103</td><td data-label="Average Voice score (out of 100)">62.8</td></tr></tbody></table></div>
 <blockquote><p>&quot;There is a sea of noise out there, and a message aimed at everyone gets lost in it. You have to know exactly who you want to talk to and what you stand for, including the honest take others in your field won&#x27;t say out loud. That honesty is your voice. When it&#x27;s clear, the right person hears it and knows you&#x27;re talking to them.&quot;</p><footer>Emily Ford, Founder &amp; Visionary of FORDIVINE</footer></blockquote>
 <figure class="fd-spoke-chart" data-animate><div class="fd-spoke-chart__plot" role="img" aria-label="Bar chart of average Voice scores out of 100 by how often people hold back from posting because they second guess themselves. Basically every day 29.3 (n=251), at least a few times a week 39.7 (n=236), about once a week 49.3 (n=124), very rarely 62.8 (n=103). All results."><div class="fd-spoke-chart__row"><span class="fd-spoke-chart__label">Basically every day <span class="fd-spoke-chart__n">n=251</span></span><span class="fd-spoke-chart__track"><span class="fd-spoke-chart__bar" style="width:47%;--i:0"></span></span><span class="fd-spoke-chart__value">29.3</span></div><div class="fd-spoke-chart__row"><span class="fd-spoke-chart__label">at least a few times a week <span class="fd-spoke-chart__n">n=236</span></span><span class="fd-spoke-chart__track"><span class="fd-spoke-chart__bar" style="width:63%;--i:1"></span></span><span class="fd-spoke-chart__value">39.7</span></div><div class="fd-spoke-chart__row"><span class="fd-spoke-chart__label">about once a week <span class="fd-spoke-chart__n">n=124</span></span><span class="fd-spoke-chart__track"><span class="fd-spoke-chart__bar" style="width:79%;--i:2"></span></span><span class="fd-spoke-chart__value">49.3</span></div><div class="fd-spoke-chart__row"><span class="fd-spoke-chart__label">very rarely <span class="fd-spoke-chart__n">n=103</span></span><span class="fd-spoke-chart__track"><span class="fd-spoke-chart__bar" style="width:100%;--i:3"></span></span><span class="fd-spoke-chart__value">62.8</span></div></div><figcaption>Bar chart of average Voice scores out of 100 by how often people hold back from posting because they second guess themselves. Basically every day 29.3 (n=251), at least a few times a week 39.7 (n=236), about once a week 49.3 (n=124), very rarely 62.8 (n=103). All results.</figcaption></figure>
 <h2 id="can-you-feel-confident-on-camera-and-still-get-little-response">Can you feel confident on camera and still get little response?</h2>
