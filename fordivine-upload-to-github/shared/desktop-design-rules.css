@@ -1,0 +1,203 @@
+/* Desktop design-rule cleanup. Scoped to min-width so mobile polish PRs keep their max-width blocks. */
+@media (min-width: 621px) {
+  /* 1. Gold left-accent bars -> plain white blocks, optional stone hairline */
+  .article-body blockquote,
+  .article-body blockquote.pull-quote,
+  .article-body p.action,
+  .editorial-example__body {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .article-body blockquote,
+  .article-body blockquote.pull-quote {
+    border-top: 1px solid #D6D1C7;
+    border-bottom: 1px solid #D6D1C7;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  /* 2. Tiny uppercase labels -> sentence case, ~18px, no tracking */
+  .takeaway-card .short-answer__label,
+  .takeaway-card p.short-answer__label,
+  .short-answer__label,
+  .tree-summary,
+  .tree-summary > span:first-child,
+  .tree-summary-meta,
+  .fd-fig__kicker,
+  .stat-card__meta,
+  .resource-label {
+    text-transform: none !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  .takeaway-card p.short-answer__label,
+  p.short-answer__label {
+    color: #171714 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+  }
+
+  .tree-summary,
+  .tree-summary > span:first-child,
+  .tree-summary-meta {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+  }
+
+  .fd-fig__kicker {
+    color: #171714 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+  }
+
+  .stat-card__meta {
+    color: #171714 !important;
+    font-size: 15px !important;
+    font-weight: 650 !important;
+    line-height: 1.4 !important;
+  }
+
+  .resource-label {
+    font-size: 15px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0 !important;
+  }
+
+  /* Keep Return to top visually identical to main; expand only the hit area. */
+  .toc-top,
+  .article-tree-toc .toc-top {
+    position: relative;
+    display: block !important;
+    margin-top: 20px;
+    color: #4b4943;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  .toc-top::after,
+  .article-tree-toc .toc-top::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+
+  /* 3. Gold squiggle / hand-drawn CTA underlines */
+  .copy-accent::after,
+  .crowned-cta-surround .copy-accent::after,
+  .crowned-cta-surround .closing .copy-accent::after,
+  .closing .copy-accent::after,
+  .fd-story-ending .copy-accent::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+  }
+
+  /* 4. Beige / gold-tinted fills -> white + stone hairlines */
+  .fd-compare .compare-table tbody tr:nth-child(even) th,
+  .fd-compare .compare-table tbody tr:nth-child(even) td,
+  .fd-compare .compare-table tbody td,
+  .fd-compare .compare-table tbody th,
+  .article-body .table-wrap tbody tr:nth-child(even) td,
+  .article-body .table-wrap tbody tr:nth-child(even) th {
+    background: #FFFFFF !important;
+  }
+
+  .tree-pill,
+  .tree-nav:not([data-measured]) li.is-active > a,
+  .article-tree-toc li.is-active > a {
+    background: transparent !important;
+  }
+
+  .article-tree-toc li.is-active > a,
+  .tree-nav li.is-active > a {
+    color: #A8926A !important;
+    font-weight: 700 !important;
+  }
+
+  .formula-card span {
+    background: transparent !important;
+    color: #A8926A !important;
+  }
+
+  /* 6. Hairline table headers: dark text, thin rule below. Matches stats tables. */
+  .fd-compare .compare-table thead th {
+    position: sticky;
+    top: 92px;
+    background: #FFFFFF !important;
+    color: #171714 !important;
+    border-bottom: 1px solid #D6D1C7 !important;
+    box-shadow: none !important;
+  }
+
+  .article-body thead th,
+  .article-body .table-wrap thead th {
+    background: #FFFFFF !important;
+    color: #171714 !important;
+    border-bottom: 1px solid #D6D1C7 !important;
+  }
+
+  /* 5. Stats finding cards: thin stone dividers, gold numerals, white */
+  .kf-findings__list {
+    gap: 0 !important;
+  }
+
+  .kf-findings__list > li {
+    padding: 18px 0 !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-top: 1px solid #D6D1C7 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .kf-findings__list > li:last-child {
+    border-bottom: 1px solid #D6D1C7 !important;
+  }
+
+  .kf-findings__list strong,
+  .kf-findings__list > li.kf-findings__lead > strong {
+    color: #A8926A !important;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-card {
+    background: #FFFFFF;
+    border-top: 1px solid #D6D1C7;
+  }
+}
+
+/* 7. Footer logo: keep the 18px wordmark; expand only the desktop hit area. */
+@media (min-width: 621px) {
+  .fd-site-footer .fd-footer-logo,
+  .fd-site-footer .fd-logo-img-wrap,
+  .fd-site-footer .fd-footer-brand > a {
+    position: relative;
+    min-height: 0;
+  }
+
+  .fd-site-footer .fd-footer-logo::after,
+  .fd-site-footer .fd-logo-img-wrap::after,
+  .fd-site-footer .fd-footer-brand > a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
+
