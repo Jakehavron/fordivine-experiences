@@ -234,6 +234,36 @@
   ]
 }
 </script>
+
+<style>
+@media (max-width:900px){
+.article-body h2,.article-body h3,.short-answer.takeaway-card{scroll-margin-top:132px}
+.hub-byline{width:calc(100% - 36px);margin-top:24px}
+}
+@media (max-width:620px){
+.hub-lead{width:calc(100% - 44px)}
+.hub-lead .article-headline{text-wrap:pretty;text-wrap:balance}
+.hub-byline{width:calc(100% - 36px)}
+.article-body .takeaway-card{padding:24px 20px}
+.article-body .short-answer.takeaway-card>p:not(.short-answer__label){margin:0 0 16px}
+.article-body .short-answer.takeaway-card>p:last-child{margin-bottom:0}
+.article-body .table-wrap{overflow-x:visible;margin:24px 0 28px}
+.article-body .table-wrap table,.article-body .table-wrap tbody{display:block;width:100%;min-width:0}
+.article-body .table-wrap thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.article-body .table-wrap tr{display:block;width:100%;margin:0;padding:22px 0;border-bottom:1px solid #D6D1C7}
+.article-body .table-wrap td{display:block;width:auto;padding:0;border:0;position:relative}
+.article-body .table-wrap td:first-child{color:#1C1917;font-size:18px;font-weight:700;line-height:1.25;margin:0 0 6px}
+.article-body .table-wrap td:nth-child(2),.article-body .table-wrap td:nth-child(3),.article-body .table-wrap td:nth-child(4){color:#302e29;font-size:17px;font-weight:400;line-height:1.55;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.article-body .table-wrap td:last-child{margin-bottom:0}
+.article-body .table-wrap [data-label]::before{content:attr(data-label);position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0;white-space:nowrap}
+.article-body details>summary{min-height:44px;display:flex;align-items:center}
+.article-body blockquote{padding-left:0;border-left:0}
+.fd-youtube-facade{margin:20px 0 12px}
+.fd-spoke-chart{margin:24px 0 28px}
+.fd-spoke-chart figcaption,.fd-youtube-facade__caption,.report-banner__caption{margin-top:12px}
+.fd-spoke-chart__value,.fd-spoke-chart__n{font-variant-numeric:tabular-nums}
+}
+</style>
 </head>
 <body>
 <header class="fd-glass-header" data-cs-navigation="custom"><svg class="fd-glass-defs" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false"><defs><filter id="fd-nav-distortion" x="-20%" y="-50%" width="140%" height="200%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.001 0.005" numOctaves="1" seed="17" result="noise"/><feGaussianBlur in="noise" stdDeviation="3" result="softMap"/><feDisplacementMap in="SourceGraphic" in2="softMap" scale="18" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg><div class="fd-nav-blur"></div><nav class="fd-nav-bar" aria-label="Main navigation"><span class="fd-nav-glass" aria-hidden="true"><span class="fd-nav-refraction"></span></span><a class="fd-nav-home" href="https://www.fordivine.com/discover" aria-label="FORDIVINE home"><img src="/shared/nav-fd.png" alt="FD" width="1345" height="855"></a><div class="fd-nav-links" id="fd-navigation"><span class="fd-nav-switch" aria-hidden="true"></span><a class="fd-nav-link" href="https://www.fordivine.com/discover">Services</a><a class="fd-nav-link" href="https://www.fordivine.com/crowned-stories">Crowned Stories</a><a class="fd-nav-link" href="https://www.fordivine.com/about-us">About</a><a class="fd-nav-link" href="https://www.fordivine.com/discover#book">Inquire</a></div><button class="fd-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="fd-navigation"><span class="fd-nav-button-bg"></span><span class="fd-nav-line"></span><span class="fd-nav-line"></span><span class="fd-nav-line"></span></button></nav></header>
@@ -284,7 +314,7 @@
 </figure>
 <h2 id="does-having-a-brand-bible-go-with-a-stronger-personal-brand-identity">Does having a Brand Bible go with a stronger personal brand identity?</h2>
 <p>Yes, in this data. Average Identity scores separated cleanly by whether people kept a documented Brand Bible.</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">Answer to the Brand Bible question</th><th scope="col">Results</th><th scope="col">Average Identity score (out of 100)</th></tr></thead><tbody><tr><td>Yes</td><td>n=80</td><td>69.6</td></tr><tr><td>Kind of</td><td>n=227</td><td>44.5</td></tr><tr><td>No</td><td>n=420</td><td>28.6</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Answer to the Brand Bible question</th><th scope="col">Results</th><th scope="col">Average Identity score (out of 100)</th></tr></thead><tbody><tr><td data-label="Answer to the Brand Bible question">Yes</td><td data-label="Results">n=80</td><td data-label="Average Identity score (out of 100)">69.6</td></tr><tr><td data-label="Answer to the Brand Bible question">Kind of</td><td data-label="Results">n=227</td><td data-label="Average Identity score (out of 100)">44.5</td></tr><tr><td data-label="Answer to the Brand Bible question">No</td><td data-label="Results">n=420</td><td data-label="Average Identity score (out of 100)">28.6</td></tr></tbody></table></div>
 <p>32 of 80 results with a Brand Bible reached the Strong tier on Identity (75 to 100), compared with 1 of 420 without one. Because the Brand Bible question feeds Identity directly and every answer is a self rating, part of the gap comes from the question itself.</p>
 <blockquote><p>&quot;People buy with their eyes and their intuition before they ever buy with their wallets. That is why we talk about perceived value engineering. Every color, photo, font and line of your bio has to agree about who you have become and the level you work at. A Brand Bible is where that agreement lives, so the value reads the same wherever someone meets you.&quot;</p><footer>Emily Ford, Founder &amp; Visionary of FORDIVINE</footer></blockquote>
 <figure class="fd-spoke-chart" data-animate><div class="fd-spoke-chart__plot" role="img" aria-label="Bar chart of average Identity scores out of 100 by answer to the Brand Bible question. Yes 69.6 (n=80), kind of 44.5 (n=227), no 28.6 (n=420). All results."><div class="fd-spoke-chart__row"><span class="fd-spoke-chart__label">Yes <span class="fd-spoke-chart__n">n=80</span></span><span class="fd-spoke-chart__track"><span class="fd-spoke-chart__bar" style="width:100%;--i:0"></span></span><span class="fd-spoke-chart__value">69.6</span></div><div class="fd-spoke-chart__row"><span class="fd-spoke-chart__label">Kind of <span class="fd-spoke-chart__n">n=227</span></span><span class="fd-spoke-chart__track"><span class="fd-spoke-chart__bar" style="width:64%;--i:1"></span></span><span class="fd-spoke-chart__value">44.5</span></div><div class="fd-spoke-chart__row"><span class="fd-spoke-chart__label">No <span class="fd-spoke-chart__n">n=420</span></span><span class="fd-spoke-chart__track"><span class="fd-spoke-chart__bar" style="width:41%;--i:2"></span></span><span class="fd-spoke-chart__value">28.6</span></div></div><figcaption>Bar chart of average Identity scores out of 100 by answer to the Brand Bible question. Yes 69.6 (n=80), kind of 44.5 (n=227), no 28.6 (n=420). All results.</figcaption></figure>
