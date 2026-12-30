@@ -89,6 +89,33 @@
       ]
     },
     {
+      "source": "/personal-branding-for-speakers",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/personal-branding-for-speakers/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/personal-branding-for-speakers/index.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/author/byline-demo",
       "headers": [
         {
@@ -272,6 +299,11 @@
     {
       "source": "/discover/index.html",
       "destination": "/discover",
+      "permanent": true
+    },
+    {
+      "source": "/personal-branding-for-speakers/index.html",
+      "destination": "/personal-branding-for-speakers",
       "permanent": true
     },
     {
