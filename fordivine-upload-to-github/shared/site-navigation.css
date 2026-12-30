@@ -35,7 +35,7 @@
 .fd-site-footer .fd-footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:40px;max-width:1000px;margin:0 auto 56px;}
 .fd-site-footer .fd-footer-wordmark{height:18px;width:auto;display:block;opacity:0.85;}
 .fd-site-footer .fd-footer-brand .fd-logo-img-wrap .tm{font-size:8px;margin-top:1px;}
-.fd-site-footer .fd-footer-brand .fd-footer-logo{display:flex;align-items:center;gap:2px;text-decoration:none;}
+.fd-site-footer .fd-footer-brand .fd-footer-logo{display:flex;align-items:center;gap:2px;text-decoration:none;min-height:44px;}
 .fd-site-footer .fd-footer-brand .fd-logo-orig{font-family:var(--display);font-weight:800;font-size:13px;color:var(--white);text-decoration:none;text-transform:uppercase;letter-spacing:3px;}
 .fd-site-footer .fd-footer-brand p{font-size:13px;color:rgba(255,255,255,0.72);margin-top:14px;line-height:1.7;font-weight:300;}
 .fd-site-footer .fd-footer-tagline-line{display:block;white-space:nowrap;}
