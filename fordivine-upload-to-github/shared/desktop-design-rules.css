@@ -179,6 +179,39 @@
   }
 }
 
+/* Mobile label cleanup. Max-width so desktop 621px+ stays as shipped in #91. */
+@media (max-width: 620px) {
+  .article-tree-toc .tree-summary,
+  .tree-summary,
+  .tree-summary > span:first-child,
+  .tree-summary-meta {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+  }
+
+  .article-body .takeaway-card .short-answer__label,
+  .article-body .takeaway-card p.short-answer__label,
+  .takeaway-card .short-answer__label,
+  .takeaway-card p.short-answer__label,
+  .short-answer__label,
+  p.short-answer__label,
+  .article-body .takeaway-card h2#at-a-glance-title,
+  h2#at-a-glance-title {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+  }
+
+  .article-body .statement-row__role,
+  .statement-row__role {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+  }
+}
+
 /* 7. Footer logo: keep the 18px wordmark; expand only the desktop hit area. */
 @media (min-width: 621px) {
   .fd-site-footer .fd-footer-logo,
